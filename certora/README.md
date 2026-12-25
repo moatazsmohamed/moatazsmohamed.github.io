@@ -2,7 +2,7 @@
 
 **Your Skills. Your Certificates. Your Future.**
 
-68 certificates with original images and 46 verification links, in Arabic RTL with live search, category filters and a details modal. Includes Moataz Mohamed's full profile info and all links.
+68 certificates with original images and 46 verification links in a dark space-galaxy theme (#020617, stars, glassmorphism, cyan/blue/violet, emerald for verified). Arabic RTL / English LTR toggle (EN // AR), live search, category + verified filters, hologram cards, details modal, copy-credential-ID with toast, skills section, targets & in-progress, full profile info and all links.
 
 - Live: https://moatazsmohamed.github.io/certora/
 - Portfolio: https://mo3taz.me
