@@ -2,7 +2,7 @@
 
 **Your Skills. Your Certificates. Your Future.**
 
-68 certificates with original images and 46 verification links in a dark space-galaxy theme (#020617, stars, glassmorphism, cyan/blue/violet, emerald for verified). Arabic RTL / English LTR toggle (EN // AR), live search, category + verified filters, hologram cards, details modal, copy-credential-ID with toast, skills section, targets & in-progress, full profile info and all links.
+68 certificates with original images and 46 verification links in a 3D Space Command Deck: boot screen, draggable/zoomable orbital galaxy canvas (68 nodes on 5 category rings), ORBIT / MATRIX / DECK views, holographic preview & inspection modal, copy-credential-ID with toast, SFX toggle, add-certificate (local), Arabic RTL / English LTR toggle, live search and filters, skills, targets & in-progress, full profile info and all links.
 
 - Live: https://moatazsmohamed.github.io/certora/
 - Portfolio: https://mo3taz.me
@@ -13,4 +13,4 @@
 - Email: mtzm2225@gmail.com
 - WhatsApp: https://wa.me/201280090726
 
-Single self-contained `index.html` (images embedded), no external libraries.
+Single self-contained `index.html` (images embedded), fonts from Google Fonts.
