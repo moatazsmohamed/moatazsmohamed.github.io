@@ -2,11 +2,11 @@
 
 **Your Skills. Your Certificates. Your Future.**
 
-68 certificates with original images and 46 verification links in a 3D Space Command Deck: boot screen, draggable/zoomable orbital galaxy canvas (68 nodes on 5 category rings), ORBIT / MATRIX / TIMELINE / DECK views, holographic preview & inspection modal, copy-credential-ID with toast, SFX toggle, add-certificate (local), full Arabic RTL / English LTR toggle, live search and filters, skills, targets & in-progress, full profile info and all links.
+69 certificates with original images and 46 verification links in a 3D Space Command Deck: boot screen, draggable/zoomable orbital galaxy canvas (69 nodes on 5 category rings), ORBIT / MATRIX / TIMELINE / DECK views, holographic preview & inspection modal, copy-credential-ID with toast, SFX toggle, add-certificate (local), full Arabic RTL / English LTR toggle, live search and filters, skills, targets & in-progress, full profile info and all links.
 
-New in v2.5: faster skippable boot (click anywhere), TIMELINE chrono arc (newest first, respects search/filters), live radar minimap in ORBIT, AUTO-TOUR (strongest first, camera flies node to node every ~3.5s), Ctrl+K command palette over all 68 certificates plus commands, hologram PNG export from the inspection modal (original image + credential ID + QR), warp hyperspace transitions, and constellation beams between same-category nodes.
+New in v2.5: faster skippable boot (click anywhere), TIMELINE chrono arc (newest first, respects search/filters), live radar minimap in ORBIT, AUTO-TOUR (strongest first, camera flies node to node every ~3.5s), Ctrl+K command palette over all 69 certificates plus commands, hologram PNG export from the inspection modal (original image + credential ID + QR), warp hyperspace transitions, and constellation beams between same-category nodes.
 
-Also: a shareable deep link and locally generated QR code for every certificate, e.g. https://moatazsmohamed.github.io/certora/#cert/introduction-to-css3 — opening the link opens that certificate directly. The certificates PDF now contains all 68 certificates (76 pages, 46 verification links), including Introduction to CSS3 (Johns Hopkins, Dec 25, 2026).
+Also: a shareable deep link and locally generated QR code for every certificate, e.g. https://moatazsmohamed.github.io/certora/#cert/introduction-to-css3 — opening the link opens that certificate directly. The certificates PDF now contains all 69 certificates (76 pages, 46 verification links), including Introduction to CSS3 (Johns Hopkins, Dec 25, 2026) and the ICPC Opening 2027 attendance certificate (BATU ICPC Community, Dec 20, 2026).
 
 - Live: https://moatazsmohamed.github.io/certora/
 - Example certificate: https://moatazsmohamed.github.io/certora/#cert/introduction-to-css3
@@ -14,7 +14,7 @@ Also: a shareable deep link and locally generated QR code for every certificate,
 - LinkedIn: https://www.linkedin.com/in/moataz-mohamed-342b32399
 - GitHub: https://github.com/moatazsmohamed
 - CV: https://drive.google.com/file/d/1fZWQRVc_SyNeFvRbT01HBhLlc5L9pqS4/view?usp=drivesdk
-- Certificates PDF (68 certificates): https://drive.google.com/file/d/1r-SeBsyOUVkPArFVuf97y2ituePLEnfH/view?usp=drivesdk
+- Certificates PDF (69 certificates): https://drive.google.com/file/d/1r-SeBsyOUVkPArFVuf97y2ituePLEnfH/view?usp=drivesdk
 - Email: mtzm2225@gmail.com
 - WhatsApp: https://wa.me/201280090726
 
