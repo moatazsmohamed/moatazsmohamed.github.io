@@ -5,3 +5,9 @@
 @media(max-width:790px){.shell{display:block}aside{position:static;height:auto;padding:10px 15px;border-inline-end:0;border-bottom:1px solid var(--line)}aside .eyebrow,aside .side-note,aside .github-link{display:none}aside nav{display:flex;overflow:auto;white-space:nowrap;gap:4px}aside nav a{font-size:12px;padding:7px 10px}.hero{grid-template-columns:1fr 170px;padding:21px}.top{padding:10px 15px}.top-actions{gap:4px}.top-actions button,.top-actions a{font-size:11px;padding:7px}.two{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.health-list{grid-template-columns:1fr}}
 @media(max-width:470px){.brand small{display:none}.brand>span{font-size:12px}.brand img{width:34px;height:34px}.hero{display:block;position:relative;padding:20px}.hero-content{position:relative;z-index:1}.hero h1{font-size:39px}.lighthouse{position:absolute;inset-inline-end:0;top:10px;width:140px;opacity:.22;pointer-events:none}.project-grid{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}.evidence-links{grid-template-columns:1fr}.metric{grid-template-columns:90px 1fr 32px}.section{margin-top:20px}.snapshot{align-items:flex-start}.brand{gap:5px}main{padding:14px}.stat{padding:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.project{border-top:3px solid var(--project-accent,var(--line))}
+.brand-swatches{display:flex;gap:4px;flex-wrap:wrap}
+.brand-swatch{display:block;width:24px;height:14px;border-radius:3px;border:1px solid var(--line)}
+.project-media{margin:15px 0}
+.brand-preview{width:100%;height:auto;border-radius:8px;display:block;border:1px solid var(--line);margin-bottom:8px}
