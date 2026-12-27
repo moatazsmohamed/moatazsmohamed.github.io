@@ -31,3 +31,7 @@ Push to the default branch. GitHub Pages serves the repository root.
 ## Admin screen
 
 `admin.html` is the private admin screen. Its tables are defined in `sql/`; run those two files against the database the screen points at before using it.
+
+## Publishing checklist
+
+Preview locally before pushing. Verify Arabic/English navigation, narrow-screen layout, project links, sitemap and the certificate pages. Use only disposable accounts and sample data to test administration; client visibility is not an authorization boundary. Do not publish credentials. See [SECURITY.md](SECURITY.md).
