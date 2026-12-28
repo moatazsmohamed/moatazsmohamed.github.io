@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10151b"><meta name="description" content="Alexandria live clock and animated Mediterranean engineering scene by Moataz Mohamed.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; object-src 'none'; base-uri 'none'">
+<title>Alexandria Live · Moataz Mohamed</title><link rel="stylesheet" href="style.css"><script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header><a href="../" class="brand"><span class="mark">MM</span><span>MOATAZ<span class="gold">.</span><small>Developer Intelligence</small></span></a><nav><a href="../" data-en="Developer lab" data-ar="معمل المطوّر">Developer lab</a><a href="https://github.com/moatazsmohamed">GitHub ↗</a><button id="lang" type="button">العربية</button></nav></header>
+<main>
+<section class="intro"><div><p class="eyebrow">PHAROS / 31.20° N · 29.90° E</p><h1 data-en="Alexandria, live." data-ar="الإسكندرية، الآن.">Alexandria, live.</h1><p data-en="A living engineering blueprint of the Mediterranean city." data-ar="مخطط هندسي حيّ مستوحى من مدينتنا على البحر المتوسط.">A living engineering blueprint of the Mediterranean city.</p></div><div class="live"><i></i><span data-en="LOCAL CLOCK ACTIVE" data-ar="الساعة المحلية تعمل">LOCAL CLOCK ACTIVE</span></div></section>
+<section class="stage" aria-label="Alexandria live scene">
+<div class="clock"><div class="eyebrow" data-en="ALEXANDRIA LOCAL TIME" data-ar="توقيت الإسكندرية المحلي">ALEXANDRIA LOCAL TIME</div><time id="clock" dir="ltr">--:--:--</time><div id="date">—</div><div class="meta"><span>Africa/Cairo</span><span id="offset">—</span></div></div>
+<svg id="scene" viewBox="0 0 1000 510" role="img" aria-label="Stylized lighthouse, Qaitbay citadel, sailboat and waves; the sky changes with estimated solar position">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop id="sky-top" stop-color="#10151b"/><stop id="sky-bottom" offset="1" stop-color="#343027"/></linearGradient>
+<linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#20272a"/><stop offset="1" stop-color="#10151b"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#f4c94e" stop-opacity=".6"/><stop offset="1" stop-color="#f4c94e" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#f4c94e" stroke-opacity=".1" stroke-width="1"/></pattern>
+<linearGradient id="beam"><stop stop-color="#f4c94e" stop-opacity=".34"/><stop offset="1" stop-color="#f4c94e" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="1000" height="510" fill="url(#sky)"/><rect width="1000" height="510" fill="url(#grid)"/>
+<g id="stars" fill="#eae7d1"><circle cx="120" cy="91" r="1.7"/><circle cx="240" cy="54" r="1.5"/><circle cx="324" cy="101" r="2"/><circle cx="710" cy="59" r="1.5"/><circle cx="843" cy="91" r="1.8"/><circle cx="920" cy="144" r="1.3"/><circle cx="577" cy="42" r="1.4"/><circle cx="667" cy="130" r="1.5"/></g>
+<path d="M72 328 Q500 -180 928 328" stroke="#f4c94e" stroke-width="1" stroke-dasharray="5 10" opacity=".38" fill="none"/>
+<g id="sun" transform="translate(500 100)"><circle r="78" fill="url(#halo)"/><circle r="28" fill="#f4c94e" stroke="#fff0b2" stroke-width="1.4"/><circle r="38" fill="none" stroke="#f4c94e" stroke-dasharray="3 5" opacity=".65"/></g>
+<g id="moon" transform="translate(800 100)" opacity="0"><circle r="49" fill="url(#halo)" opacity=".4"/><path d="M10 -24 A26 26 0 1 0 23 19 A22 22 0 0 1 10 -24" fill="#f5f0de"/></g>
+<g opacity=".35" stroke="#f4c94e" fill="none"><circle cx="493" cy="260" r="130"/><circle cx="493" cy="260" r="112" stroke-dasharray="3 8"/><path d="M493 111V378 M330 260H655" stroke-dasharray="5 6"/></g>
+<path d="M0 364L44 354 93 362 147 350 204 363 261 348 315 359 367 350 422 362 476 346 535 360 600 348 663 362 725 351 786 361 849 349 902 362 1000 350V396H0Z" fill="#11181b" stroke="#c9b277" stroke-width="2"/>
+<g class="lighthouse" stroke="#f4c94e" fill="#161c20" stroke-linejoin="round" stroke-width="2.4">
+<path d="M377 350V305H401V290H421V305H440L452 238H466L475 186H511L520 238H534L546 305H565V290H584V305H608V350Z"/>
+<path d="M469 186V158H517V186 M464 158L493 132 522 158Z M493 132V119 M452 238H534 M443 286H542 M397 324H588 M481 350V320Q493 305 505 320V350"/>
+<rect x="482" y="164" width="22" height="19" fill="#f4c94e"/><rect x="481" y="205" width="12" height="16" rx="2"/><rect x="496" y="252" width="13" height="18" rx="2"/><rect x="460" y="300" width="10" height="15"/><rect x="519" y="300" width="10" height="15"/>
+<path d="M459 222H526 M450 263H537 M414 338H570" stroke-opacity=".42" stroke-width="1"/>
+</g>
+<g id="beacon" class="beam" transform="translate(493 172)" opacity="0"><path d="M0 0L-360 -56V50Z" fill="url(#beam)" transform="scale(-1 1)"/><path d="M0 0L360 -56V50Z" fill="url(#beam)"/><circle r="47" fill="url(#halo)"/></g>
+<g stroke="#f4c94e" fill="#171d20" stroke-width="2" stroke-linejoin="round"><path d="M702 350V317H720V305H737V317H751V286H769V275H784V286H800V275H815V286H835V317H850V305H868V317H887V350Z"/><path d="M755 297H831 M713 335H874 M779 350V327Q793 315 807 327V350 M774 286V316 M813 286V316"/><path d="M794 275V253H817L794 261" fill="#f4c94e"/></g>
+<rect y="392" width="1000" height="118" fill="url(#water)"/><path d="M0 392H1000" stroke="#f4c94e" opacity=".6"/>
+<g class="waves" fill="none" stroke="#c9b277" stroke-width="1.1" opacity=".5"><path d="M-30 410q40 -12 80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0"/><path d="M-10 437q30 -9 60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0"/><path d="M-20 472q50 -13 100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0"/></g>
+<g class="boat" stroke="#f4c94e" fill="#151b1e" stroke-width="2"><path d="M237 432H307L295 443H249Z M269 430V392L298 430Z M266 408L250 430H266Z"/></g>
+<g fill="#f4c94e" font-family="monospace" font-size="12"><text x="20" y="26">EAST / MEDITERRANEAN</text><text x="980" y="490" text-anchor="end">PHAROS · QAITBAY · ALEXANDRIA</text><text x="980" y="26" text-anchor="end">ORIGINAL VECTOR STUDY</text></g>
+</svg>
+<div class="stage-label" id="phase">—</div>
+</section>
+<section class="metrics"><div><span data-en="Solar elevation" data-ar="ارتفاع الشمس">Solar elevation</span><strong id="elevation">—</strong><small data-en="Estimated from local coordinates" data-ar="تقدير من إحداثيات المدينة">Estimated from local coordinates</small></div><div><span data-en="Sunrise estimate" data-ar="الشروق التقريبي">Sunrise estimate</span><strong id="rise">—</strong><small data-en="Egypt local time" data-ar="بتوقيت مصر">Egypt local time</small></div><div><span data-en="Sunset estimate" data-ar="الغروب التقريبي">Sunset estimate</span><strong id="set">—</strong><small data-en="Egypt local time" data-ar="بتوقيت مصر">Egypt local time</small></div></section>
+<p class="note" data-en="The clock updates every second using your device clock, converted to Africa/Cairo including daylight saving. Solar positions and sunrise/sunset are approximate; the moon is decorative, not a lunar-phase observation." data-ar="الساعة تتحدث كل ثانية اعتمادًا على ساعة جهازك، بتوقيت Africa/Cairo مع التوقيت الصيفي. موضع الشمس والشروق والغروب تقديرية، والقمر عنصر فني وليس رصدًا لطور القمر.">The clock updates every second using your device clock, converted to Africa/Cairo including daylight saving. Solar positions and sunrise/sunset are approximate; the moon is decorative, not a lunar-phase observation.</p>
+<footer><span>Built in Alexandria · <span class="gold">Moataz Mohamed</span></span><a href="https://github.com/moatazsmohamed">GitHub Profile ↗</a></footer>
+</main>
+<noscript>This live clock requires JavaScript. GitHub README snapshots remain available from the profile.</noscript>
+</body></html>
