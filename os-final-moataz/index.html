@@ -250,6 +250,12 @@ function score(){
   $("barFill").style.width=(done/Q.length*100)+"%";
   return {done,ok};
 }
+function stayAtQuestion(){
+  const quiz=$("quiz");
+  if(!quiz||quiz.classList.contains("hidden"))return;
+  const y=quiz.getBoundingClientRect().top+window.scrollY-10;
+  window.scrollTo({top:Math.max(0,y),behavior:"auto"});
+}
 function render(){
   list=filtered();
   if(sec==="sched"){$("quiz").classList.add("hidden");$("sched").classList.remove("hidden");return}
@@ -285,7 +291,7 @@ function render(){
     const cls=(p===pos?"cur ":"")+(a===undefined?"":(a===Q[j].ans?"done-ok":"done-no"));
     return '<button class="'+cls+'" data-p="'+p+'" title="'+Q[j].secAr+' '+Q[j].n+'">'+Q[j].n+"</button>";
   }).join("");
-  document.querySelectorAll("#grid button").forEach(b=>b.onclick=()=>{pos=+b.dataset.p;render();window.scrollTo({top:0,behavior:"smooth"})});
+  document.querySelectorAll("#grid button").forEach(b=>b.onclick=()=>{pos=+b.dataset.p;render();stayAtQuestion()});
   const s=score(), r=$("result");
   if(s.done===Q.length){
     r.classList.remove("hidden");
@@ -296,14 +302,14 @@ document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
   document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));
   t.classList.add("on");sec=t.dataset.sec;customList=null;pos=0;render();
 });
-$("nextBtn").onclick=()=>{if(pos<list.length-1){pos++;render();window.scrollTo({top:0,behavior:"smooth"})}};
-$("prevBtn").onclick=()=>{if(pos>0){pos--;render()}};
+$("nextBtn").onclick=()=>{if(pos<list.length-1){pos++;render();stayAtQuestion()}};
+$("prevBtn").onclick=()=>{if(pos>0){pos--;render();stayAtQuestion()}};
 $("retryWrong").onclick=()=>{
   const wrong=Q.map((q,i)=>i).filter(i=>answers[i]!==undefined&&answers[i]!==Q[i].ans);
   if(!wrong.length){alert("مفيش غلطات لسه، جاوب الأول يا معتز");return}
   wrong.forEach(i=>delete answers[i]);save();
   document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));
-  sec="all";customList=wrong;pos=0;render();window.scrollTo({top:0,behavior:"smooth"});
+  sec="all";customList=wrong;pos=0;render();stayAtQuestion();
 };
 $("resetBtn").onclick=()=>{if(confirm("تبدأ من الأول وتمسح إجاباتك؟")){answers={};save();customList=null;pos=0;render()}};
 document.addEventListener("keydown",e=>{
@@ -312,7 +318,7 @@ document.addEventListener("keydown",e=>{
   const a=["a","b","c","d"].indexOf(e.key.toLowerCase());
   const idx=k>=0?k:a;
   if(idx>=0){const b=document.querySelectorAll(".opt")[idx];if(b)b.click();}
-  if(e.key==="Enter"&&pos<list.length-1){pos++;render();window.scrollTo({top:0,behavior:"smooth"})}
+  if(e.key==="Enter"&&pos<list.length-1){pos++;render();stayAtQuestion()}
 });
 render();
 </script>
