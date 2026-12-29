@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>QAEDA.db — قاعدة | Database Final · Second-Year IT</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2307182E'/%3E%3Cellipse cx='50' cy='28' rx='30' ry='12' fill='%2300C2FF'/%3E%3Cpath d='M20 28v42c0 7 13 12 30 12s30-5 30-12V28' fill='none' stroke='%2300D9A6' stroke-width='7'/%3E%3C/svg%3E"><meta name="description" content="QAEDA.db — قاعدة: منصة مراجعة Database لطلبة سنة تانية تكنولوجيا المعلومات، جامعة برج العرب التكنولوجية. 99 اختيارات + 99 مقالي + 126 سؤال من الدرايف + اختبار وامتحان بوقت + شرح ورسومات ومسائل. By Eng. Moataz Mohamed.">
+<title>QAEDA.db — قاعدة | Database Final · Second-Year IT</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2307182E'/%3E%3Cellipse cx='50' cy='28' rx='30' ry='12' fill='%2300C2FF'/%3E%3Cpath d='M20 28v42c0 7 13 12 30 12s30-5 30-12V28' fill='none' stroke='%2300D9A6' stroke-width='7'/%3E%3C/svg%3E"><meta name="theme-color" content="#07182E"><meta property="og:title" content="QAEDA.db — قاعدة | Database Final"><meta property="og:description" content="99 اختيارات + 99 مقالي + 126 من الدرايف + اختبار وامتحان، ترجمة وشرح ورسومات ومسائل. By Eng. Moataz Mohamed — سنة تانية IT، جامعة برج العرب التكنولوجية."><meta property="og:type" content="website"><meta name="description" content="QAEDA.db — قاعدة: منصة مراجعة Database لطلبة سنة تانية تكنولوجيا المعلومات، جامعة برج العرب التكنولوجية. 99 اختيارات + 99 مقالي + 126 سؤال من الدرايف + اختبار وامتحان بوقت + شرح ورسومات ومسائل. By Eng. Moataz Mohamed.">
 <style>
 :root{--bg:#EAF4FF;--ink:#0B1F3A;--navy:#07182E;--cyan:#00C2FF;--teal:#00D9A6;--yellow:#FFD23F;--coral:#FF6B4A;--card:#FFFDF7;--green:#16A34A;--red:#DC2626}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background-image:linear-gradient(#0b1f3a14 1px,transparent 1px),linear-gradient(90deg,#0b1f3a14 1px,transparent 1px);background-size:26px 26px}
@@ -85,7 +85,62 @@ nav#tabs{position:sticky;top:82px;z-index:40;background:#DDEEFFE8;padding:8px 0;
 .tab small{background:var(--gold);border-radius:999px;padding:1px 8px;color:#000}
 footer .brandfoot{font-size:30px;font-weight:1000;direction:ltr}footer .brandfoot b{color:var(--brand)}footer .brandfoot i{color:var(--gold);font-style:normal}
 @media(max-width:560px){.roadmap{grid-template-columns:1fr 1fr;gap:9px}.road{padding:13px}.road h3{font-size:18px}.road p{font-size:14px}.brandby{display:none}.logoname{font-size:22px}nav#tabs{top:78px}}
-</style></head><body><div class="wrap">
+</style>
+<style id="qaeda-v3-css">
+:root{--qscale:1}
+#scrollbar{position:fixed;top:0;right:0;height:5px;width:0;background:linear-gradient(90deg,#00D9A6,#00C2FF,#FFD23F);z-index:200;transition:width .1s}
+.q{font-size:calc(clamp(20px,5.4vw,27px)*var(--qscale))}
+.opt{font-size:calc(16px*var(--qscale));transition:transform .12s,box-shadow .12s}
+.opt:hover{transform:translateY(-2px)}
+.opt:focus-visible,.tab:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #FF6B4A;outline-offset:2px}
+.card,.diagram{animation:qin .28s ease}
+@keyframes qin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.card,.diagram{animation:none}*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+#dash{margin-top:14px;background:#ffffff14;border:2px dashed #8FE3FF;border-radius:18px;padding:12px 14px;position:relative;z-index:2}
+#dash .drow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;font-weight:900}
+#dash .dbar{height:14px;background:#ffffff33;border:2px solid #000;border-radius:999px;overflow:hidden;margin-top:9px}
+#dash .dbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#00D9A6,#00C2FF);transition:width .4s}
+#dash button{font:inherit;font-weight:900;background:var(--yellow);border:2.5px solid #000;border-radius:999px;padding:7px 15px;box-shadow:3px 3px 0 #000;cursor:pointer}
+#tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+#tools .tbtn{font:inherit;font-weight:900;background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:9px 14px;box-shadow:3px 3px 0 var(--ink);cursor:pointer}
+#tools .tbtn.on{background:var(--ink);color:#FFD23F}
+#search{flex:1 1 220px;font:inherit;font-weight:800;border:2.5px solid var(--ink);border-radius:999px;padding:9px 16px;box-shadow:3px 3px 0 var(--ink);background:#fff;color:var(--ink)}
+#searchMsg{font-weight:900;align-self:center}
+#dock{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:150;display:none;gap:7px;background:#07182Ee8;border:2.5px solid #000;border-radius:999px;padding:7px;box-shadow:5px 5px 0 #000;backdrop-filter:blur(8px)}
+#dock.show{display:flex}
+#dock button{font:inherit;font-weight:1000;border:2px solid #000;border-radius:999px;padding:9px 14px;background:#fff;cursor:pointer;min-height:44px}
+#dock #dockStar.on{background:#FFD23F}
+#dock #dockNext{background:#00D9A6}
+#toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%) translateY(16px);z-index:160;background:#07182E;color:#C9FFE9;border:2.5px solid #00D9A6;border-radius:16px;padding:11px 18px;font-weight:900;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%)}
+#grid button.star{box-shadow:inset 0 0 0 3px #FFD23F}
+#exam-grid button.flag{background:#FFD23F!important;color:#000}
+.brandtools{display:flex;gap:6px}
+.brandtools button{font:inherit;font-weight:1000;background:#fff;color:#07182E;border:2px solid #000;border-radius:999px;padding:6px 11px;cursor:pointer;box-shadow:2px 2px 0 #000}
+.keys{font-size:13px;font-weight:800;opacity:.85;margin-top:8px}
+/* ===== Dark mode ===== */
+body.dark{--bg:#0A1626;--ink:#EAF4FF;--card:#12263F;background-color:#0A1626;color:#EAF4FF;background-image:linear-gradient(#ffffff10 1px,transparent 1px),linear-gradient(90deg,#ffffff10 1px,transparent 1px)}
+body.dark .card,body.dark .diagram,body.dark .road{background:#12263F;color:#EAF4FF;border-color:#000}
+body.dark .road p,body.dark .sec-head p{color:#BFE9FF}
+body.dark .opt,body.dark .tab,body.dark #tools .tbtn,body.dark #search,body.dark .toc a{background:#1B3556;color:#EAF4FF}
+body.dark .opt.right{background:#0E4D33}body.dark .opt.wrong{background:#5B1F1F}
+body.dark .qar{background:#3A3413;color:#FFF3C4}
+body.dark .explain{background:#123B2E;color:#C9FFE9}
+body.dark .ansbox{background:#1B3556;color:#EAF4FF}
+body.dark .aar{color:#FFD9EC}
+body.dark table{background:#1B3556;color:#EAF4FF}
+body.dark .grid button{background:#1B3556;color:#EAF4FF}
+body.dark .grid button.done-ok{background:#0E4D33}body.dark .grid button.done-no{background:#5B1F1F}
+body.dark nav#tabs{background:#0A1626E8}
+body.dark .toolbar button{background:#1B3556;color:#EAF4FF}
+body.dark .toolbar button.on{background:#FFD23F;color:#000}
+body.dark .score{color:#EAF4FF}
+body.dark pre{background:#07182E;color:#8FE3FF}
+body.dark .box{color:#07182E}
+@media print{#dock,#toast,#scrollbar,nav#tabs,.toolbar,#tools,.roadmap,.brandtools{display:none!important}body{background:#fff}}
+</style>
+</head><body><div class="wrap">
 <div class="brandbar"><div class="logo"><span class="logomark"><svg width="34" height="34" viewBox="0 0 100 100"><ellipse cx="50" cy="26" rx="32" ry="13" fill="#07182E"/><path d="M18 26v44c0 8 14 14 32 14s32-6 32-14V26" fill="none" stroke="#07182E" stroke-width="8"/><path d="M18 48c0 8 14 14 32 14s32-6 32-14" fill="none" stroke="#07182E" stroke-width="6"/></svg></span><span><span class="logoname">QAEDA<b>.db</b></span><span class="logotag">قاعدة · Database Final</span></span></div><span class="brandby">By Eng. Moataz Mohamed</span></div>
 <header><div class="identity"><span class="made">By Eng. Moataz Mohamed</span><span class="badge">Second-Year IT</span><span class="badge alt">Database Final</span></div>
 <svg class="cyl" width="92" height="104" viewBox="0 0 92 104"><ellipse cx="46" cy="16" rx="40" ry="14" fill="#00C2FF" stroke="#000" stroke-width="3"/><path d="M6 16v72c0 8 18 14 40 14s40-6 40-14V16" fill="#0E4D7A" stroke="#000" stroke-width="3"/><path d="M6 40c0 8 18 14 40 14s40-6 40-14M6 64c0 8 18 14 40 14s40-6 40-14" fill="none" stroke="#00C2FF" stroke-width="3"/></svg>
@@ -380,4 +435,148 @@ $('#exam-prev').onclick=()=>{if(exam){exam.i=(exam.i-1+exam.qs.length)%exam.qs.l
 $('#exam-next').onclick=()=>{if(exam){exam.i=(exam.i+1)%exam.qs.length;examRender()}};
 $('#exam-submit').onclick=()=>finishExam(false);
 examBestShow();
-</script></body></html>
+</script>
+<script id="qaeda-v3">
+(function(){
+"use strict";
+var LS='qaeda-v3',pref={dark:false,scale:1,stars:{a:[],b:[],c:[]},last:null,streak:0};
+try{var sv=JSON.parse(localStorage.getItem(LS)||'null');if(sv)pref=Object.assign(pref,sv)}catch(e){}
+function saveP(){try{localStorage.setItem(LS,JSON.stringify(pref))}catch(e){}}
+function el(tag,cls,html){var d=document.createElement(tag);if(cls)d.className=cls;if(html!=null)d.innerHTML=html;return d}
+var toastT=null;
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('show')},2600)}
+
+/* scroll progress */
+document.body.appendChild(el('div','', ''));document.body.lastChild.id='scrollbar';
+var toastEl=el('div','','');toastEl.id='toast';document.body.appendChild(toastEl);
+addEventListener('scroll',function(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;document.getElementById('scrollbar').style.width=(m>0?h.scrollTop/m*100:0)+'%'},{passive:true});
+
+/* dark + font tools in brand bar */
+var bar=document.querySelector('.brandbar');
+var bt=el('span','brandtools','<button id="darkBtn" title="وضع ليلي (D)">🌙</button><button id="fontDown" title="تصغير الخط">A−</button><button id="fontUp" title="تكبير الخط">A+</button>');
+if(bar)bar.appendChild(bt);
+function applyPref(){document.body.classList.toggle('dark',!!pref.dark);document.documentElement.style.setProperty('--qscale',pref.scale);
+ var db=document.getElementById('darkBtn');if(db)db.textContent=pref.dark?'☀️':'🌙';}
+document.getElementById('darkBtn').onclick=function(){pref.dark=!pref.dark;saveP();applyPref();toast(pref.dark?'🌙 الوضع الليلي اشتغل':'☀️ الوضع النهاري')};
+document.getElementById('fontUp').onclick=function(){pref.scale=Math.min(1.35,Math.round((pref.scale+0.1)*100)/100);saveP();applyPref()};
+document.getElementById('fontDown').onclick=function(){pref.scale=Math.max(0.85,Math.round((pref.scale-0.1)*100)/100);saveP();applyPref()};
+applyPref();
+
+/* dashboard in header */
+var dash=el('div','','');dash.id='dash';
+dash.innerHTML='<div class="drow"><span id="dashTxt">📈 تقدمك الكلي</span><button id="continueBtn">▶️ كمّل من آخر مكان</button></div><div class="dbar"><i id="dashBar"></i></div><div class="keys">⌨️ اختصارات: 1–4 للإجابة · الأسهم للتنقل · S نجمة · / بحث · D ليلي · اسحب يمين/شمال على السؤال</div>';
+var stats=document.querySelector('header .stats');if(stats)stats.after(dash);
+function dashUpdate(){
+ var done=Object.keys(picked.a).length+Object.keys(revealed.b).length+Object.keys(picked.c).length;
+ var total=D.a.length+D.b.length+D.c.length,pct=Math.round(done/total*100);
+ var ok=D.a.filter(function(q){return picked.a[q.n]===q.ans}).length+D.c.filter(function(q){return picked.c[q.n]===q.ans}).length;
+ var stars=pref.stars.a.length+pref.stars.b.length+pref.stars.c.length;
+ document.getElementById('dashTxt').innerHTML='📈 تقدمك الكلي: '+done+' من '+total+' ('+pct+'%) · ✅ صح '+ok+' · ⭐ '+stars+' سؤال مميز'+(pref.streak>=3?' · 🔥 سلسلة '+pref.streak:'');
+ document.getElementById('dashBar').style.width=pct+'%';
+}
+document.getElementById('continueBtn').onclick=function(){
+ if(!pref.last){toast('لسه مفيش مكان محفوظ — ابدأ أي قسم وهكملك منه بعد كده');return}
+ goView(pref.last.view,pref.last.n);toast('▶️ رجعناك لآخر سؤال وقفت عنده');
+};
+function goView(v,n){
+ var tab=document.querySelector('[data-v="'+v+'"]');if(tab)tab.click();
+ if(n!=null){var list=curList();var i=list.findIndex(function(q){return q.n===n});if(i>-1){idx=i;render();grid()}}
+ var qa=document.getElementById('view-qa');if(qa)qa.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* search + stars filter row */
+var tools=el('div','','');tools.id='tools';
+tools.innerHTML='<input id="search" type="search" placeholder="🔍 دور برقم السؤال أو كلمة (عربي/English) واضغط Enter…"><button class="tbtn" id="starOnly">⭐ المميزة بس</button><span id="searchMsg"></span>';
+var qaSec=document.getElementById('view-qa');var toolbar=qaSec.querySelector('.toolbar');toolbar.after(tools);
+var starOnly=false;
+document.getElementById('starOnly').onclick=function(){
+ starOnly=!starOnly;this.classList.toggle('on',starOnly);
+ if(starOnly){var first=pref.stars[view][0];if(first==null){toast('⭐ مفيش أسئلة مميزة في القسم ده لسه — علّم على الصعب بالنجمة');starOnly=false;this.classList.remove('on');return}goView(view,first)}
+};
+function doSearch(){
+ var q=document.getElementById('search').value.trim().toLowerCase();var msg=document.getElementById('searchMsg');
+ if(!q){msg.textContent='';return}
+ var list=D[view],hit=null;
+ if(/^\d+$/.test(q))hit=list.find(function(x){return x.n===+q});
+ if(!hit)hit=list.find(function(x){return (x.q+' '+(x.qAr||'')+' '+(x.answer||'')).toLowerCase().indexOf(q)>-1});
+ if(!hit){msg.textContent='❌ مش لاقيها في القسم ده';return}
+ msg.textContent='✅ سؤال '+hit.n;goView(view,hit.n);
+}
+document.getElementById('search').addEventListener('keydown',function(e){if(e.key==='Enter')doSearch()});
+document.getElementById('search').addEventListener('input',function(){if(this.value.trim().length>=3)doSearch()});
+
+/* floating dock */
+var dock=el('div','','');dock.id='dock';
+dock.innerHTML='<button id="dockPrev" title="اللي قبله">→</button><button id="dockStar" title="علّم بنجمة (S)">⭐</button><button id="dockCopy" title="انسخ السؤال">📋</button><button id="dockTop" title="فوق">⬆️</button><button id="dockNext" title="اللي بعده">اللي بعده ←</button>';
+document.body.appendChild(dock);
+function curQ(){var l=curList();return l[idx]||null}
+document.getElementById('dockNext').onclick=function(){go(1)};
+document.getElementById('dockPrev').onclick=function(){go(-1)};
+document.getElementById('dockTop').onclick=function(){scrollTo({top:0,behavior:'smooth'})};
+function toggleStar(){var q=curQ();if(!q)return;var arr=pref.stars[view],i=arr.indexOf(q.n);
+ if(i>-1){arr.splice(i,1);toast('⭐ اتشالت النجمة من سؤال '+q.n)}else{arr.push(q.n);toast('⭐ سؤال '+q.n+' اتعلّم — هتلاقيه في «المميزة بس»')}
+ saveP();decorate()}
+document.getElementById('dockStar').onclick=toggleStar;
+document.getElementById('dockCopy').onclick=function(){var q=curQ();if(!q)return;
+ var txt='QAEDA.db — سؤال '+q.n+'\n'+q.q+(q.qAr?'\n🌐 '+q.qAr:'')+(q.opts?'\n'+q.opts.map(function(o,i){return 'ABCD'[i]+') '+o}).join('\n'):'');
+ if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){toast('📋 السؤال اتنسخ')},function(){toast('معرفتش أنسخ هنا')});
+ else toast('النسخ مش متاح في المتصفح ده')};
+
+/* decorate after every render/grid */
+function decorate(){
+ dashUpdate();
+ var qaVisible=!qaSec.classList.contains('hide');
+ dock.classList.toggle('show',qaVisible);
+ var q=qaVisible?curQ():null;
+ document.getElementById('dockStar').classList.toggle('on',!!(q&&pref.stars[view].indexOf(q.n)>-1));
+ if(q){pref.last={view:view,n:q.n};saveP()}
+ document.querySelectorAll('#grid button').forEach(function(b){
+   var n=+b.textContent;b.classList.toggle('star',pref.stars[view].indexOf(n)>-1)});
+}
+var _render=render;render=function(){_render();decorate()};
+var _grid=grid;grid=function(){_grid();decorate()};
+document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){setTimeout(decorate,0)})});
+
+/* streak */
+document.getElementById('qcard').addEventListener('click',function(e){
+ if(!e.target.closest('button.opt'))return;
+ setTimeout(function(){var fb=document.querySelector('#qcard .feedback');
+  if(!fb)return;
+  if(fb.classList.contains('ok')){pref.streak=(pref.streak||0)+1;if(pref.streak%5===0)toast('🔥 '+pref.streak+' صح ورا بعض! كمّل كده')}
+  else pref.streak=0;
+  saveP();dashUpdate()},0);
+});
+
+/* swipe */
+function swipe(elm,onL,onR){if(!elm)return;var x=null,y=null;
+ elm.addEventListener('touchstart',function(e){x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
+ elm.addEventListener('touchend',function(e){if(x==null)return;var dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;x=null;
+  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6){dx<0?onL():onR()}},{passive:true})}
+swipe(document.getElementById('qcard'),function(){go(1)},function(){go(-1)});
+swipe(document.getElementById('exam-card'),
+ function(){if(exam){exam.i=(exam.i+1)%exam.qs.length;examRender()}},
+ function(){if(exam){exam.i=(exam.i-1+exam.qs.length)%exam.qs.length;examRender()}});
+
+/* exam flag-for-review */
+var flagBtn=el('button','','🚩 علّم للمراجعة');flagBtn.id='exam-flag';
+var examNav=document.querySelector('#exam-play .navbtns');
+if(examNav)examNav.insertBefore(flagBtn,document.getElementById('exam-submit'));
+flagBtn.onclick=function(){if(!exam)return;exam.flags=exam.flags||{};exam.flags[exam.i]=!exam.flags[exam.i];
+ toast(exam.flags[exam.i]?'🚩 اتعلّم — ارجعله قبل ما تسلّم':'اتشالت العلامة');examDecorate()};
+function examDecorate(){if(!exam)return;exam.flags=exam.flags||{};
+ document.querySelectorAll('#exam-grid button').forEach(function(b,k){b.classList.toggle('flag',!!exam.flags[k])});
+ flagBtn.textContent=(exam.flags[exam.i]?'🚩 متعلّم للمراجعة':'🚩 علّم للمراجعة')}
+var _examRender=examRender;examRender=function(){_examRender();examDecorate()};
+
+/* extra keys */
+document.addEventListener('keydown',function(e){
+ if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
+ if(e.key==='/'){e.preventDefault();var s=document.getElementById('search');if(qaSec.classList.contains('hide'))goView(pref.last?pref.last.view:'a',null);setTimeout(function(){s.focus()},50)}
+ else if(e.key==='s'||e.key==='S'){if(!qaSec.classList.contains('hide'))toggleStar()}
+ else if(e.key==='d'||e.key==='D'){document.getElementById('darkBtn').click()}
+});
+
+decorate();
+})();
+</script>
+</body></html>
