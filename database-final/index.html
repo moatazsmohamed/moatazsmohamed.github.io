@@ -300,7 +300,42 @@ body.dark table{background:#12345C}
 @media(max-width:760px){.hero-grid{grid-template-columns:1fr;gap:20px}.hero-visual{max-width:520px}.roadmap{grid-template-columns:1fr 1fr}.brandmotto{display:none}nav#tabs{top:84px;border-radius:24px}}
 @media(max-width:560px){header{padding:22px 16px 20px;border-radius:28px}.stats{grid-template-columns:1fr 1fr}.roadmap{grid-template-columns:1fr 1fr;gap:10px}.road{padding:15px 13px}.road h3{font-size:17px}.road p{font-size:13.5px}.brandby{display:none}.logoname{font-size:24px}.card{padding:18px 14px}h1 .qaeda{letter-spacing:-2px}}
 @media(prefers-reduced-motion:reduce){.cursor{animation:none}}
-</style></head><body><div class="wrap">
+</style>
+<style id="qaeda-understand-v7">
+/* ===== QAEDA.db understanding layer v7 ===== */
+#view-understand .u-lead{background:linear-gradient(120deg,#04101F,#0A2444);color:#DCEEFF;border:1px solid #1E4A73;border-radius:22px;padding:18px;margin:0 0 14px;line-height:1.9;box-shadow:0 14px 30px #04101f2b}
+#view-understand .u-lead b{color:#FFC93C}#view-understand .u-badge{display:inline-block;background:#FFC93C;color:#04101F;border-radius:999px;padding:3px 12px;font-weight:1000;font-size:13px;margin-bottom:8px}
+#view-understand .u-map{display:flex;align-items:stretch;gap:7px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+#view-understand .u-map span{background:#EAF6FF;border:1.5px solid #BFE3F7;border-radius:15px;padding:10px 12px;font-weight:1000;text-align:center;color:#0A2444}
+#view-understand .u-map span.y{background:#FFF3D6;border-color:#F2D48A}#view-understand .u-map span.g{background:#E6FAF1;border-color:#8FE3C3}
+#view-understand .u-map i{align-self:center;font-style:normal;font-weight:1000;color:#00A6D6;font-size:20px}
+#view-understand .u-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:12px 0}
+#view-understand .u-card{background:#FBFDFF;border:1.5px solid var(--line);border-radius:18px;padding:14px;line-height:1.8}
+#view-understand .u-card h3{margin:0 0 5px;font-size:18px;color:var(--navy2)}#view-understand .u-card p{margin:4px 0}
+#view-understand .u-card .ask{background:#FFF8E6;border:1px dashed #E8C96A;border-radius:12px;padding:7px 10px;font-weight:800}
+#view-understand .u-wrap{overflow-x:auto;border:1.5px solid var(--line);border-radius:16px;margin:12px 0;-webkit-overflow-scrolling:touch}
+#view-understand table.u-table{direction:rtl;min-width:640px;margin:0;border-radius:0}
+#view-understand table.u-table th,#view-understand table.u-table td{text-align:right;vertical-align:top;line-height:1.75}
+#view-understand table.u-table td:first-child{font-weight:900;background:#EAF6FF}
+#view-understand .u-callout{background:#E6FAF1;border:1.5px solid #8FE3C3;border-radius:16px;padding:12px 14px;line-height:1.85;margin:12px 0}
+#view-understand .u-warn{background:#FFF8E6;border:1.5px dashed #E8C96A;border-radius:16px;padding:12px 14px;line-height:1.85;margin:12px 0}
+#view-understand .u-steps{counter-reset:ustep;display:grid;gap:10px;margin:12px 0;padding:0;list-style:none}
+#view-understand .u-steps li{position:relative;background:#FBFDFF;border:1.5px solid var(--line);border-radius:16px;padding:13px 52px 13px 14px;line-height:1.85}
+#view-understand .u-steps li:before{counter-increment:ustep;content:counter(ustep);position:absolute;right:13px;top:13px;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#7DEBFF;display:grid;place-items:center;font-weight:1000}
+#view-understand .u-check{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+#view-understand .u-check div{background:#FFF8E6;border:1.5px solid #F2D48A;border-radius:15px;padding:11px 13px;line-height:1.8}
+#view-understand details{background:#FBFDFF;border:1.5px solid var(--line);border-radius:15px;padding:12px 14px;margin:9px 0;line-height:1.85}
+#view-understand summary{cursor:pointer;font-weight:1000;color:var(--navy2)}
+#view-understand .u-mini{font-size:14px;color:var(--muted);font-weight:800}
+body.dark #view-understand .u-card,body.dark #view-understand .u-steps li,body.dark #view-understand details{background:#12345C;color:#EAF4FF;border-color:#1E4A73}
+body.dark #view-understand .u-card h3,body.dark #view-understand summary{color:#7DEBFF}
+body.dark #view-understand .u-card .ask,body.dark #view-understand .u-check div,body.dark #view-understand .u-warn{background:#3A3413;color:#FFF3C4;border-color:#8A6200}
+body.dark #view-understand .u-callout{background:#0B3D2E;color:#C9FFE9;border-color:#14665A}
+body.dark #view-understand table.u-table td:first-child{background:#0B3350}
+body.dark #view-understand .u-mini{color:#A9C6DE}
+@media(max-width:640px){#view-understand .u-grid,#view-understand .u-check{grid-template-columns:1fr}#view-understand .u-map span{flex:1 1 27%;padding:9px 6px;font-size:14px}#view-understand table.u-table{min-width:560px;font-size:13.5px}}
+</style>
+</head><body><div class="wrap">
 <div class="brandbar"><div class="logo"><span class="logomark"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="qg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00C2FF"/><stop offset="1" stop-color="#00D9A6"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#qg)"/><ellipse cx="50" cy="27" rx="29" ry="12" fill="#04101F"/><path d="M21 27v38c0 7 13 12 29 12s29-5 29-12V27" fill="none" stroke="#04101F" stroke-width="8" stroke-linecap="round"/><path d="M21 46c0 7 13 12 29 12s29-5 29-12" fill="none" stroke="#04101F" stroke-width="6"/><path d="M62 70l14 14" stroke="#FFD23F" stroke-width="10" stroke-linecap="round"/></svg></span><span class="logotext"><span class="logoname">QAEDA<b>.db</b></span><span class="logotag">قاعدة · Database Final</span></span></div><span class="brandmotto">QUERY · LEARN · PASS</span><span class="brandby">By Eng. Moataz Mohamed</span></div>
 <header>
 <div class="hero-grid"><div class="hero-copy">
@@ -325,7 +360,7 @@ body.dark table{background:#12345C}
 <div class="brandstrip"><span>QUERY</span><i>◆</i><span>LEARN</span><i>◆</i><span>PASS</span><i>◆</i><b>اسأل · افهم · عدّي</b><i>◆</i><span>QAEDA.db</span></div>
 
 <div class="roadmap" aria-label="خريطة الموقع">
-<button class="road" onclick="document.querySelector('[data-v=learn]').click()"><span class="no">01 · LEARN</span><h3>📊 الشرح والرسومات</h3><p>8 موضوعات مرسومة: تخزين، جداول، Normalization، ERD، SQL.</p></button>
+<button class="road" onclick="document.querySelector('[data-v=learn]').click()"><span class="no">01 · LEARN</span><h3>📊 الشرح والرسومات</h3><p>8 موضوعات مرسومة + تبويب فهم سريع: خريطة المادة، علامات، مقارنات وأمثلة.</p></button>
 <button class="road" onclick="document.querySelector('[data-v=a]').click()"><span class="no">02 · QUIZ</span><h3>✅ اختيارات وصح/غلط</h3><p>99 سؤال تفاعلي، نتيجة فورية، ترجمة وشرح لكل سؤال.</p></button>
 <button class="road" onclick="document.querySelector('[data-v=b]').click()"><span class="no">03 · ESSAY</span><h3>✍️ مقالي محلول</h3><p>99 سؤال مقالي بالإجابة المكتوبة والشرح المصري.</p></button>
 <button class="road" onclick="document.querySelector('[data-v=prob]').click()"><span class="no">04 · SOLVE</span><h3>🧩 مسائل محلولة</h3><p>6 مسائل خطوة بخطوة لحد 3NF وSQL وعلاقات M:N.</p></button>
@@ -334,6 +369,7 @@ body.dark table{background:#12345C}
 </div>
 <nav id="tabs">
 <button class="tab on" data-v="learn">📊 الشرح والرسومات</button>
+<button class="tab" data-v="understand">🧠 فهم سريع</button>
 <button class="tab" data-v="a">✅ اختيارات وصح/غلط <small>99</small></button>
 <button class="tab" data-v="b">✍️ مقالي <small>99</small></button>
 <button class="tab" data-v="c">📂 من الدرايف <small>126</small></button>
@@ -343,7 +379,7 @@ body.dark table{background:#12345C}
 
 <section id="view-learn">
 <div class="sec-head"><span class="no">01</span><div><h2>الشرح والرسومات</h2><p>ابدأ من هنا: الفكرة في صورة، وبعدها ادخل على الأسئلة</p></div></div>
-<div class="toc"><a href="#learn-1">سلّم التخزين</a><a href="#learn-2">Data ← Knowledge</a><a href="#learn-3">الجدول والمفاتيح</a><a href="#learn-4">أنواع البيانات</a><a href="#learn-5">Normalization</a><a href="#learn-6">ERD</a><a href="#learn-7">SQL</a><a href="#learn-8">COUNT وNULL</a></div>
+<div class="toc"><a href="#understand-1" onclick="document.querySelector('[data-v=understand]').click();setTimeout(function(){document.getElementById('understand-1').scrollIntoView({behavior:'smooth'})},60);return false;">🧠 فهم سريع</a><a href="#learn-1">سلّم التخزين</a><a href="#learn-2">Data ← Knowledge</a><a href="#learn-3">الجدول والمفاتيح</a><a href="#learn-4">أنواع البيانات</a><a href="#learn-5">Normalization</a><a href="#learn-6">ERD</a><a href="#learn-7">SQL</a><a href="#learn-8">COUNT وNULL</a></div>
 <div class="diagram" id="learn-1"><h2>1) سلّم التخزين</h2><div class="flow"><span class="box">Bit<br><small>0 أو 1</small></span><span class="arr">→ ×8</span><span class="box y">Byte<br><small>حرف واحد</small></span><span class="arr">→ ×1024</span><span class="box g">KB</span><span class="arr">→ ×1024</span><span class="box p">MB</span><span class="arr">→ ×1024</span><span class="box">GB</span></div><p>الكمبيوتر بيشتغل Binary (أساس 2)، وأقرب قوة لـ1000 هي 2¹⁰ = <b>1024</b>، عشان كده كل خطوة ×1024 مش ×1000.</p></div>
 
 <div class="diagram" id="learn-2"><h2>2) Data ← Information ← Knowledge</h2><div class="flow"><span class="box">Data<br><small>أرقام خام: 5, 9, 2</small></span><span class="arr">→ تنظيم</span><span class="box y">Information<br><small>تقرير مبيعات الشهر</small></span><span class="arr">→ قرار</span><span class="box g">Knowledge<br><small>اطلب بضاعة أكتر</small></span></div><p><b>Database = Data + Base</b>: مكان منظم نخزن فيه البيانات ونبحث ونحميها. والـ<b>DBMS</b> هو البرنامج اللي بيديرها، و<b>SQL</b> هي اللغة اللي بنكلمه بيها.</p></div>
@@ -392,6 +428,148 @@ WHERE City = 'Alexandria';</pre></div>
 
 <div class="diagram" id="learn-8"><h2>8) فخ COUNT وNULL</h2><div class="flow"><span class="box">500 صف</span><span class="arr">→</span><span class="box y">60 فيهم Tax = 0</span><span class="arr">+</span><span class="box p">40 فيهم NULL</span></div>
 <p><code>COUNT(*)</code> = <b>500</b> (بيعد الكل) · <code>COUNT(TaxAmount)</code> = <b>460</b> (الصفر بيتحسب، وNULL بس اللي بيتنطط). وأي حساب فيه NULL نتيجته NULL، فبنستخدم <code>COALESCE(Discount, 0)</code>.</p></div>
+</section>
+
+
+<!-- QAEDA-UNDERSTAND-V7 -->
+<section id="view-understand" class="hide">
+<div class="sec-head"><span class="no">🧠</span><div><h2>فهم سريع — المادة كلها في صفحة واحدة</h2><p>لو وقتك ضيق: امشِ بالترتيب ده، وبعدها ادخل الأسئلة. كل قسم مرقّم وليه رابط سريع.</p></div></div>
+<div class="u-lead"><span class="u-badge">QAEDA-UNDERSTAND-V7 · خطة فهم</span><br>الفكرة المركزية: <b>نحوّل الواقع لجداول نظيفة، نربطها بمفاتيح، وبعدين نسألها بـSQL.</b> أغلب أسئلة الامتحان بتلف حوالين الجملة دي: إيه الكيان؟ إيه المفتاح؟ العلاقة كام لكام؟ الجدول في أنهي Normal Form؟ والاستعلام بيصفّي إمتى وبيجمّع إمتى؟</div>
+<div class="toc" aria-label="فهرس فهم سريع">
+<a href="#understand-1">1 · خريطة المادة</a><a href="#understand-2">2 · لو شفت كذا يبقى كذا</a><a href="#understand-3">3 · مقارنات جنب بعض</a><a href="#understand-4">4 · أمثلة محسوسة</a><a href="#understand-5">5 · مثال محلول جديد</a><a href="#understand-6">6 · أخطاء تخسر درجات</a><a href="#understand-7">7 · اختبر فهمك</a>
+</div>
+
+<div class="diagram" id="understand-1"><h2>1) خريطة المادة في صفحة واحدة</h2>
+<div class="u-map"><span>Data<br><small>حقائق خام</small></span><i>←</i><span class="y">Table<br><small>صفوف وأعمدة</small></span><i>←</i><span>PK / FK<br><small>هوية وربط</small></span><i>←</i><span class="g">ERD<br><small>علاقات</small></span><i>←</i><span>Normalization<br><small>منع التكرار</small></span><i>←</i><span class="y">SQL<br><small>اسأل وعدّل</small></span></div>
+<div class="u-grid">
+<div class="u-card"><h3>أ) الأساسيات والتخزين</h3><p>Bit ← Byte ← KB ← MB، والفرق بين Data وInformation وKnowledge، ودور DBMS.</p><p class="ask">علامة السؤال: smallest unit / raw facts / program that manages…</p></div>
+<div class="u-card"><h3>ب) الجدول والمفاتيح</h3><p>العمود Attribute، والصف Record. الـPK هوية الصف، والـFK رابط لجدول تاني.</p><p class="ask">علامة السؤال: uniquely identifies / references another table…</p></div>
+<div class="u-card"><h3>ج) ERD والعلاقات</h3><p>بنرسم الكيانات قبل الجداول: 1:1 و1:M وM:N، ومين الأب ومين الابن.</p><p class="ask">علامة السؤال: crow’s foot / cardinality / junction table…</p></div>
+<div class="u-card"><h3>د) Normalization</h3><p>بنفك الجدول المكرر لجداول صغيرة مترابطة لحد 3NF عشان نمنع Anomalies.</p><p class="ask">علامة السؤال: repeating group / partial / transitive dependency…</p></div>
+<div class="u-card"><h3>هـ) أنواع البيانات والقيود</h3><p>نختار نوع يناسب المعنى: فلوس DECIMAL، تليفون VARCHAR، تاريخ DATE، وقيود زي NOT NULL وCHECK وUNIQUE.</p><p class="ask">علامة السؤال: best data type / constraint prevents…</p></div>
+<div class="u-card"><h3>و) SQL</h3><p>خمس عائلات، وتصفية WHERE، وتجميع GROUP BY، وشرط بعد التجميع HAVING، وربط JOIN.</p><p class="ask">علامة السؤال: write a query / count / total per group…</p></div>
+</div>
+<div class="u-callout"><b>طريقة حل أي سؤال:</b> حدّد الكيان والجدول الأول، بعدين المفتاح، بعدين العلاقة أو الاعتماد، وفي الآخر اختار الأمر أو النوع. متبدأش من الاختيارات؛ ابدأ من «إيه الحاجة اللي بنوصفها؟».</div>
+</div>
+
+<div class="diagram" id="understand-2"><h2>2) لو شفت كذا… يبقى كذا</h2>
+<p class="u-mini">دي علامات مميزة سريعة، بس اقرأ السؤال كله: الكلمة الواحدة ممكن تخدع لو السياق مختلف.</p>
+<div class="u-wrap"><table class="u-table"><tr><th>لو شفت</th><th>يبقى غالبًا</th><th>ليه؟ مثال صغير</th></tr>
+<tr><td>قيمة فريدة، مش فاضية، وبتعرّف الصف نفسه</td><td><b>Primary Key (PK)</b></td><td>StudentID = 101 لطالب واحد بس، ومينفعش يتكرر أو يبقى NULL.</td></tr>
+<tr><td>قيمة بتتكرر في جدول وبتشاور على PK في جدول تاني</td><td><b>Foreign Key (FK)</b></td><td>طلبات كتير فيها CustomerID = 5، وكلها لعميل واحد في Customers.</td></tr>
+<tr><td>أكتر من قيمة في خانة واحدة: Math, Physics</td><td><b>مش 1NF</b></td><td>دي Repeating Group؛ كل خانة لازم قيمة ذرية واحدة Atomic.</td></tr>
+<tr><td>PK مركب، وعمود يعتمد على جزء منه بس</td><td><b>Partial Dependency → مش 2NF</b></td><td>في (OrderID, ProductID): اسم المنتج يعتمد على ProductID لوحده.</td></tr>
+<tr><td>سلسلة A → B → C وكلهم في نفس الجدول</td><td><b>Transitive Dependency → مش 3NF</b></td><td>StudentID → DeptID → DeptName؛ اسم القسم يعتمد على القسم مش الطالب مباشرة.</td></tr>
+<tr><td>رجل غراب Crow’s Foot عند طرف</td><td><b>الطرف ده Many، والـFK عنده</b></td><td>قسم واحد ليه طلاب كتير؛ DeptID بيتحط في Students.</td></tr>
+<tr><td>شرطة | عند طرف</td><td><b>الطرف ده One</b></td><td>الأب صاحب الـPK اللي الابن بيشاور عليه.</td></tr>
+<tr><td>علاقة M:N بين جدولين</td><td><b>Junction Table</b></td><td>طالب وكورس بينهم Enrollment فيه FK للطالب وFK للكورس وGrade.</td></tr>
+<tr><td>CREATE / ALTER / DROP</td><td><b>DDL</b></td><td>بيغيّر هيكل الجدول نفسه، مش الصفوف اللي جواه.</td></tr>
+<tr><td>INSERT / UPDATE / DELETE</td><td><b>DML</b></td><td>بيغيّر الصفوف والبيانات جوه هيكل موجود.</td></tr>
+<tr><td>SELECT</td><td><b>DQL</b></td><td>بيقرأ ويرجع نتيجة، ومش بيعدّل البيانات.</td></tr>
+<tr><td>GRANT / REVOKE</td><td><b>DCL</b></td><td>صلاحيات: مين يقدر يشوف أو يعدّل إيه.</td></tr>
+<tr><td>COMMIT / ROLLBACK</td><td><b>TCL</b></td><td>تثبيت المعاملة كلها أو التراجع عنها كلها.</td></tr>
+<tr><td>شرط على صف قبل التجميع</td><td><b>WHERE</b></td><td>استبعد الطلبات الملغية الأول، وبعدين جمّع الباقي.</td></tr>
+<tr><td>شرط على COUNT أو SUM بعد التجميع</td><td><b>HAVING</b></td><td>هات العملاء اللي عدد طلباتهم 3 أو أكتر.</td></tr>
+<tr><td>قيمة مجهولة أو مش موجودة</td><td><b>NULL — وتتفحص بـIS NULL</b></td><td>NULL مش صفر ومش نص فاضي؛ <code>= NULL</code> مش هتدي النتيجة المطلوبة.</td></tr>
+</table></div></div>
+
+<div class="diagram" id="understand-3"><h2>3) مقارنات جنب بعض</h2>
+<h3>3.1 Data ولا Information ولا Knowledge؟</h3>
+<div class="u-wrap"><table class="u-table"><tr><th>المفهوم</th><th>معناه</th><th>نفس المثال</th></tr>
+<tr><td>Data</td><td>حقائق خام من غير سياق كفاية</td><td>40، 55، 90</td></tr>
+<tr><td>Information</td><td>بيانات اتنظمت وبقى ليها معنى</td><td>درجات الطالب في 3 مواد، ومتوسطه 61.7</td></tr>
+<tr><td>Knowledge</td><td>فهم يساعد على قرار أو تصرف</td><td>الطالب ضعيف في مادة الـ40، فركّز عليها قبل الفاينال</td></tr></table></div>
+
+<h3>3.2 عائلات SQL الخمسة</h3>
+<div class="u-wrap"><table class="u-table"><tr><th>العائلة</th><th>بتشتغل على</th><th>أوامرها</th><th>تشبيه سريع</th></tr>
+<tr><td>DDL</td><td>الهيكل</td><td>CREATE · ALTER · DROP</td><td>تبني أو تهد أوضة</td></tr>
+<tr><td>DML</td><td>الصفوف</td><td>INSERT · UPDATE · DELETE</td><td>تحط أو تعدّل عفش جوه الأوضة</td></tr>
+<tr><td>DQL</td><td>القراءة</td><td>SELECT</td><td>تبص وتسأل: إيه اللي جوه؟</td></tr>
+<tr><td>DCL</td><td>الصلاحيات</td><td>GRANT · REVOKE</td><td>تدي أو تسحب مفتاح الأوضة</td></tr>
+<tr><td>TCL</td><td>المعاملة</td><td>COMMIT · ROLLBACK</td><td>تثبّت العملية كلها أو ترجع فيها</td></tr></table></div>
+
+<h3>3.3 1NF ولا 2NF ولا 3NF؟</h3>
+<div class="u-wrap"><table class="u-table"><tr><th>المستوى</th><th>السؤال اللي تسأله</th><th>الغلط اللي بيمنعه</th></tr>
+<tr><td>1NF</td><td>كل خانة فيها قيمة واحدة؟</td><td>قائمة مواد أو أرقام تليفون في خانة واحدة</td></tr>
+<tr><td>2NF</td><td>كل عمود يعتمد على الـPK كله، مش جزء منه؟</td><td>اسم المنتج مكرر مع كل طلب لأنه يعتمد على ProductID بس</td></tr>
+<tr><td>3NF</td><td>كل عمود يعتمد على الـPK مباشرة، مش على عمود تاني؟</td><td>اسم القسم مكرر مع كل طالب لأنه يعتمد على DeptID</td></tr></table></div>
+<div class="u-callout"><b>جملة تحفظك:</b> في 3NF كل عمود غير مفتاحي يعتمد على <b>المفتاح، وكل المفتاح، ولا حاجة غير المفتاح</b>.</div>
+
+<h3>3.4 COUNT(*) ولا COUNT(column)؟ وNULL فين؟</h3>
+<p>لو عمود Tax فيه 3 قيم: <b>0، NULL، 20</b>:</p>
+<div class="u-wrap"><table class="u-table"><tr><th>التعبير</th><th>النتيجة</th><th>السبب</th></tr>
+<tr><td><code>COUNT(*)</code></td><td>3</td><td>بيعد الصفوف كلها، حتى اللي فيها NULL.</td></tr>
+<tr><td><code>COUNT(Tax)</code></td><td>2</td><td>بيعد القيم غير الـNULL بس؛ الصفر قيمة حقيقية وبيتحسب.</td></tr>
+<tr><td><code>SUM(Tax)</code></td><td>20</td><td>الدوال التجميعية بتتجاهل NULL هنا: 0 + 20.</td></tr>
+<tr><td><code>AVG(Tax)</code></td><td>10</td><td>المتوسط على قيمتين معروفين: (0 + 20) ÷ 2، مش على 3.</td></tr></table></div>
+<div class="u-warn"><b>افتكر:</b> صفر يعني «عارف إن القيمة صفر»، وNULL يعني «مش عارف / مش موجودة». الخلط بينهم بيغيّر العد والمتوسط.</div>
+</div>
+
+<div class="diagram" id="understand-4"><h2>4) أمثلة محسوسة للمفاهيم الصعبة</h2>
+<div class="u-grid">
+<div class="u-card"><h3>DBMS = أمين مكتبة</h3><p>الكتب هي البيانات، والمكتبة المنظمة هي Database، وأمين المكتبة هو DBMS: يضيف ويدوّر ويحمي ويمنع الفوضى.</p></div>
+<div class="u-card"><h3>Entity / Attribute / Record</h3><p>الطالب Entity، واسمه وعمره Attributes، وصف طالب بعينه Record.</p></div>
+<div class="u-card"><h3>PK = رقم قومي</h3><p>بيعرّف شخص واحد بس. الاسم ممكن يتكرر، لكن الرقم القومي لا.</p></div>
+<div class="u-card"><h3>FK = رقم القسم في بطاقة الطالب</h3><p>طلاب كتير ممكن يشاوروا على نفس القسم، فالقيمة تتكرر عادي في Students.</p></div>
+<div class="u-card"><h3>Composite Key = مقعد في رحلة</h3><p>رقم المقعد 12 لوحده مش فريد، ورقم الرحلة لوحده مش فريد؛ الاتنين مع بعض يعرّفوا الحجز.</p></div>
+<div class="u-card"><h3>Referential Integrity</h3><p>مينفعش طلب يشاور على CustomerID مش موجود، زي ما ينفعش تبعت جواب لعنوان وهمي.</p></div>
+<div class="u-card"><h3>Anomaly = معلومة محبوسة</h3><p>لو اسم القسم مكتوب مع كل طالب واتغيّر، لازم تعدّله في صفوف كتير؛ ولو حذفت آخر طالب ممكن تضيع بيانات القسم.</p></div>
+<div class="u-card"><h3>Junction = كشف تسجيل</h3><p>الطالب بياخد كورسات كتير والكورس فيه طلاب كتير؛ كشف التسجيل في الوسط وبيحمل الدرجة.</p></div>
+<div class="u-card"><h3>Index = فهرس كتاب</h3><p>بدل ما تقرأ الكتاب كله، الفهرس يوصّلك للصفحة بسرعة؛ بس بياخد مساحة وبيحتاج تحديث.</p></div>
+<div class="u-card"><h3>View = شباك عرض</h3><p>بتشوف نسخة مرتبة أو مختصرة من البيانات من غير ما تنسخ الجدول الأصلي كله.</p></div>
+<div class="u-card"><h3>Transaction = تحويل بنكي</h3><p>خصم من حساب وإضافة لحساب تاني لازم يحصلوا مع بعض؛ لو واحدة فشلت نعمل ROLLBACK.</p></div>
+<div class="u-card"><h3>JOIN = تجميع بطاقتين</h3><p>الطلب فيه CustomerID بس، واسم العميل في Customers؛ الـJOIN يركّب الصفين على الرقم المشترك.</p></div>
+</div></div>
+
+<div class="diagram" id="understand-5"><h2>5) مثال محلول إضافي خطوة بخطوة: مكتبة لحد 3NF + SQL</h2>
+<p class="en"><b>LibraryLoan</b>(MemberID, MemberName, MemberCity, BookID, BookTitle, AuthorID, AuthorName, BorrowDate, DueDate)</p>
+<p>افترض إن نفس العضو ممكن يستعير نفس الكتاب تاني في تاريخ مختلف. يبقى مفتاح الاستعارة الواحدة مركب: <code>(MemberID, BookID, BorrowDate)</code>.</p>
+<ol class="u-steps">
+<li><b>1NF:</b> كل خانة فيها قيمة واحدة، ومفيش قائمة كتب في خانة واحدة؛ فالجدول يحقق 1NF من ناحية الذرية.</li>
+<li><b>اكتشف الاعتماد الجزئي:</b> <code>MemberID → MemberName, MemberCity</code> و<code>BookID → BookTitle, AuthorID</code>. دول يعتمدوا على جزء من المفتاح المركب، فالجدول مش 2NF.</li>
+<li><b>2NF:</b> افصل العضو والكتاب عن الاستعارة. جدول Loans يحتفظ بالروابط وتواريخ الاستعارة بس، لأن DueDate بيوصف عملية الاستعارة كلها.</li>
+<li><b>اكتشف الاعتماد المتعدي:</b> <code>BookID → AuthorID → AuthorName</code>. اسم المؤلف يعتمد على AuthorID، فلو فضل في Books يبقى مش 3NF.</li>
+<li><b>3NF:</b> افصل Authors، وخلي Books فيه AuthorID كـFK بس. كده اسم المؤلف يتكتب مرة واحدة ويتعدل في مكان واحد.</li>
+</ol>
+<div class="u-wrap"><table class="u-table"><tr><th>الجدول النهائي</th><th>الأعمدة</th></tr>
+<tr><td>Members</td><td>MemberID [PK], MemberName, MemberCity</td></tr>
+<tr><td>Authors</td><td>AuthorID [PK], AuthorName</td></tr>
+<tr><td>Books</td><td>BookID [PK], BookTitle, AuthorID [FK]</td></tr>
+<tr><td>Loans</td><td>MemberID [FK], BookID [FK], BorrowDate, DueDate — والـPK هو أول 3 أعمدة مع بعض</td></tr></table></div>
+<h3>نفس المثال بـSQL: مين استعار 3 مرات أو أكتر؟</h3>
+<pre>SELECT MemberID, COUNT(*) AS LoanCount
+FROM Loans
+GROUP BY MemberID
+HAVING COUNT(*) &gt;= 3;</pre>
+<p><b>اقرأها بالترتيب المنطقي:</b> هات صفوف Loans، جمّعها حسب العضو، احسب عدد كل مجموعة، وبعدين HAVING يصفّي المجموعات. عشان كده الشرط على COUNT مكانه HAVING مش WHERE.</p>
+<div class="u-callout"><b>مراجعة سريعة للحل:</b> MemberName راح مع MemberID، وBookTitle راح مع BookID، وAuthorName راح مع AuthorID، وDueDate فضل في Loans لأنه بيوصف الاستعارة نفسها.</div>
+</div>
+
+<div class="diagram" id="understand-6"><h2>6) أخطاء شائعة تخسر درجات</h2>
+<div class="u-check">
+<div>❌ <code>WHERE Discount = NULL</code><br>✅ <code>WHERE Discount IS NULL</code></div>
+<div>❌ اعتبار الصفر زي NULL<br>✅ الصفر قيمة معروفة وبيتحسب في COUNT(column)</div>
+<div>❌ شرط على SUM أو COUNT في WHERE<br>✅ استخدم HAVING بعد GROUP BY</div>
+<div>❌ رقم التليفون INT<br>✅ VARCHAR عشان الصفر الأول و+ والشرطات</div>
+<div>❌ الفلوس FLOAT<br>✅ DECIMAL عشان الدقة ومنع أخطاء التقريب</div>
+<div>❌ الـPK يتكرر أو يبقى NULL<br>✅ الـPK فريد ومش فاضي</div>
+<div>❌ وضع FK عند الطرف One<br>✅ الـFK عند الطرف Many</div>
+<div>❌ ربط M:N مباشرة<br>✅ اعمل Junction Table فيه FK للطرفين</div>
+<div>❌ الخلط بين Partial وTransitive<br>✅ الجزئي من جزء المفتاح، والمتعدي عبر عمود تاني</div>
+<div>❌ تخزين العمر أو الإجمالي المحسوب<br>✅ خزّن تاريخ الميلاد والسعر والكمية واحسب النتيجة</div>
+<div>❌ نسيان إن JOIN مع Many بيكرر الصف الأب<br>✅ راجع عدد الصفوف بعد الربط، ومتستخدمش DISTINCT كترقيع أعمى</div>
+<div>❌ الخلط بين DELETE وDROP<br>✅ DELETE يحذف صفوف، وDROP يحذف الجدول وهيكله</div>
+</div></div>
+
+<div class="diagram" id="understand-7"><h2>7) اختبر فهمك في دقيقتين</h2>
+<p>جاوب في دماغك الأول، وبعدين افتح الإجابة.</p>
+<details><summary>1) أمر GRANT يتبع أنهي عائلة؟</summary><p><b>DCL</b> لأنه بيدي صلاحية، مش بيغيّر هيكل ولا صفوف.</p></details>
+<details><summary>2) جدول مفتاحه (StudentID, CourseID)، وفيه CourseName. دي مشكلة أنهي مستوى؟</summary><p>مش <b>2NF</b>: اسم الكورس يعتمد على CourseID لوحده، وده Partial Dependency.</p></details>
+<details><summary>3) عمود فيه 0 وNULL و20. قيمة COUNT(column) كام؟</summary><p><b>2</b>: الصفر والـ20 بيتحسبوا، وNULL بس اللي بيتنطط.</p></details>
+<details><summary>4) قسم واحد ليه طلاب كتير. الـFK يتحط فين؟</summary><p>في <b>Students</b> عند الطرف Many، وبيشاور على PK القسم.</p></details>
+<details><summary>5) عايز العملاء اللي مجموع مشترياتهم أكبر من 10000. الشرط في WHERE ولا HAVING؟</summary><p><b>HAVING</b> لأن الشرط على SUM بعد التجميع حسب العميل.</p></details>
+<div class="u-callout"><b>لو الخمسة صح:</b> ادخل اختبار سريع 20 سؤال. <b>لو غلطت في واحدة:</b> ارجع للقسم اللي غلطت فيه من الفهرس فوق، وبعدين جرّب تاني.</div>
+</div>
 </section>
 
 <section id="view-qa" class="hide"><div class="sec-head"><span class="no">02–03</span><div><h2>الأسئلة التفاعلية</h2><p>جاوب بنفسك أو افتح وضع المحلول · ترجم كل حاجة بزرار واحد · تقدمك بيتحفظ</p></div></div>
@@ -538,6 +716,7 @@ document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');
  const v=t.dataset.v;
  $('#view-learn').classList.toggle('hide',v!=='learn');
+ $('#view-understand').classList.toggle('hide',v!=='understand');
  $('#view-prob').classList.toggle('hide',v!=='prob');
  $('#view-exam').classList.toggle('hide',v!=='exam');
  $('#view-qa').classList.toggle('hide',!(v==='a'||v==='b'||v==='c'));
