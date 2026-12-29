@@ -383,6 +383,70 @@ img,svg{max-width:100%}
 #dock button{padding:8px 11px}
 }
 </style>
+<style id="qaeda-mobile-fix-v9">
+/* QAEDA-MOBILE-FIX-V9: compact bar + no hero clipping on phones */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media(max-width:760px){
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+*,*::before,*::after{min-width:0}
+.wrap{width:100%;max-width:100%;margin:0 auto;padding:8px 8px 76px}
+.brandbar{position:static;top:auto;width:100%;max-width:100%;padding:6px 8px;gap:6px;border-radius:16px;margin-bottom:10px;flex-wrap:nowrap}
+.logo{gap:7px;flex:1 1 auto;overflow:hidden}
+.logomark{width:34px;height:34px;flex:0 0 34px;border-radius:10px}
+.logotext{min-width:0}
+.logoname{font-size:18px;white-space:nowrap;line-height:1.05}
+.logotag{font-size:10px;white-space:nowrap;margin-top:1px}
+.brandmotto,.brandby{display:none!important}
+.brandtools{display:flex;gap:4px;flex:0 0 auto}
+.brandtools button{padding:4px 7px;font-size:13px;line-height:1.25;border-width:1.5px;box-shadow:none}
+header{width:100%;max-width:100%;padding:16px 12px 16px;border-radius:22px;overflow:hidden}
+.hero-grid{display:block;width:100%;max-width:100%}
+.hero-copy,.hero-visual{width:100%;max-width:100%}
+.hero-visual{margin-top:14px;display:grid;gap:10px}
+.identity{gap:5px}
+.made{font-size:11.5px;padding:5px 9px;white-space:nowrap}
+.badge{font-size:10px;padding:5px 8px;letter-spacing:.5px;white-space:nowrap}
+.kicker{margin-top:14px;font-size:12.5px;line-height:1.6}
+h1{max-width:100%}
+h1 .qaeda{font-size:clamp(40px,13vw,54px);letter-spacing:-1px;overflow-wrap:anywhere}
+h1 .arbrand{font-size:clamp(20px,6vw,25px);line-height:1.45}
+.brandline{width:100%;max-width:100%;white-space:normal;overflow:visible;overflow-wrap:anywhere;word-break:break-word;line-height:1.7;font-size:11.5px;padding:10px 11px;text-align:left;direction:ltr}
+.sub{width:100%;max-width:100%;font-size:15px;line-height:1.8;overflow-wrap:break-word}
+.uni{width:100%;max-width:100%;padding:11px 12px;margin-top:14px}
+.uni .en-name{font-size:15px;line-height:1.5;overflow-wrap:anywhere;text-align:left}
+.uni .ar-name{font-size:15px;line-height:1.6}
+.uni .prog{font-size:12.5px;line-height:1.6;overflow-wrap:anywhere;text-align:left}
+.sqlwin,.minitable{transform:none;width:100%;max-width:100%}
+.sqlhead{padding:8px 11px;font-size:11.5px}
+.sqlbody{padding:12px 13px;font-size:13px;line-height:1.75;overflow-wrap:anywhere}
+.mt-row{grid-template-columns:42px minmax(0,1fr) auto;gap:7px;padding:9px 11px;font-size:12.5px}
+.chips{gap:5px}.chips span{font-size:11.5px;padding:5px 10px}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:14px;width:100%}
+.stat{padding:8px 5px;font-size:12.5px;overflow-wrap:anywhere}.stat b{font-size:19px}
+#dash{width:100%;max-width:100%;padding:11px}
+.brandstrip{gap:7px;letter-spacing:1px;font-size:11px;flex-wrap:wrap}
+.roadmap{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+.road{padding:13px 10px}.road h3{font-size:15.5px;overflow-wrap:anywhere}.road p{font-size:12.5px;line-height:1.65}
+nav#tabs{position:static;top:auto;width:100%;max-width:100%;border-radius:20px;padding:5px;gap:4px}
+.tab{padding:8px 10px;font-size:13.5px}
+.card,.diagram{width:100%;max-width:100%;overflow-wrap:anywhere}
+pre,code{max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+table{width:100%;max-width:100%;table-layout:fixed}
+th,td{overflow-wrap:anywhere;word-break:break-word}
+#view-understand .u-wrap{overflow-x:visible}
+#view-understand table.u-table{min-width:0;width:100%}
+img,svg{max-width:100%}
+#dock{max-width:calc(100vw - 14px);flex-wrap:wrap;justify-content:center;padding:5px}
+#dock button{padding:7px 9px;font-size:13px}
+}
+@media(max-width:380px){
+.logotag{display:none}
+.logoname{font-size:17px}
+.brandtools button{padding:4px 6px;font-size:12px}
+.made{font-size:11px}.badge{font-size:9.5px}
+.roadmap{grid-template-columns:minmax(0,1fr)}
+}
+</style>
 </head><body><div class="wrap">
 <div class="brandbar"><div class="logo"><span class="logomark"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="qg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00C2FF"/><stop offset="1" stop-color="#00D9A6"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#qg)"/><ellipse cx="50" cy="27" rx="29" ry="12" fill="#04101F"/><path d="M21 27v38c0 7 13 12 29 12s29-5 29-12V27" fill="none" stroke="#04101F" stroke-width="8" stroke-linecap="round"/><path d="M21 46c0 7 13 12 29 12s29-5 29-12" fill="none" stroke="#04101F" stroke-width="6"/><path d="M62 70l14 14" stroke="#FFD23F" stroke-width="10" stroke-linecap="round"/></svg></span><span class="logotext"><span class="logoname">QAEDA<b>.db</b></span><span class="logotag">قاعدة · Database Final</span></span></div><span class="brandmotto">QUERY · LEARN · PASS</span><span class="brandby">By Eng. Moataz Mohamed</span></div>
 <header>

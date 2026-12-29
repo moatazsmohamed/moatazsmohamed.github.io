@@ -318,6 +318,7 @@ footer{border-top:1px dashed rgba(0,229,255,.3);padding-top:18px}
 </header>
 <nav>
 <button type="button" class="tab on" data-view="explain" onclick="showView('explain',this)">📚 الشرح</button>
+<button type="button" class="tab" data-view="understand" onclick="showView('understand',this)">🧠 فهم سريع</button>
 <button type="button" class="tab" data-view="questions" onclick="showView('questions',this)">❓ الأسئلة (255)</button>
 <button type="button" class="tab" data-view="summary" onclick="showView('summary',this)">⚡ الملخص</button>
 <button type="button" class="tab" data-view="exams" onclick="showView('exams',this)">📝 اختبارات</button>
@@ -329,7 +330,7 @@ footer{border-top:1px dashed rgba(0,229,255,.3);padding-top:18px}
 <h2 class="part" id="explain">📚 الشرح الكامل</h2>
 <p>الشرح بالإنجليزي زي السلايدات، وتحته بالمصري. الترجمة العربية الفصحى مستخبية ورا زرار «ترجم» في كل قسم.</p>
 <div class="toc">
-<a href="#mind-maps">🗺️ خرائط ذهنية</a><a href="#ch1">١ · مقدمة الأمن</a><a href="#encryption-methods">🔐 طرق التشفير</a><a href="#ch2">٢ · التشفير الكلاسيكي</a><a href="#ch3">٣ · الهجمات والوقاية</a>
+<a href="#understand" onclick="showView('understand');return false">🧠 فهم سريع</a><a href="#mind-maps">🗺️ خرائط ذهنية</a><a href="#ch1">١ · مقدمة الأمن</a><a href="#encryption-methods">🔐 طرق التشفير</a><a href="#ch2">٢ · التشفير الكلاسيكي</a><a href="#ch3">٣ · الهجمات والوقاية</a>
 <button type="button" onclick="translateAll(this)">ترجم الكل</button>
 <span id="readCount"></span>
 </div>
@@ -1120,6 +1121,177 @@ footer{border-top:1px dashed rgba(0,229,255,.3);padding-top:18px}
 </div></section>
 
 </section>
+<!-- فهم سريع: طبقة فهم إضافية — خريطة، علامات، مقارنات، أمثلة، أخطاء -->
+<style>
+.u-toc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.u-toc a{flex:1 1 42%;text-align:center;text-decoration:none;color:#dff6ff;border:1px solid rgba(0,255,170,.5);border-radius:12px;padding:10px 6px;font-weight:800;background:rgba(0,60,45,.35)}
+.u-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0}
+table.u{border-collapse:collapse;width:100%;min-width:520px;font-size:15.5px}
+table.u th,table.u td{border:1px solid rgba(0,229,255,.3);padding:8px 10px;text-align:left;vertical-align:top}
+table.u th{background:rgba(0,60,90,.65);color:#7df3ff}
+table.u td.ar-cell{color:#8affd8}
+.u-map{display:grid;gap:10px;margin:10px 0}
+.u-block{border:1px solid rgba(0,229,255,.35);border-radius:14px;padding:12px 14px;background:rgba(0,35,55,.55)}
+.u-block b{color:#7df3ff}
+.u-arrow{text-align:center;color:#00ffaa;font-weight:900;font-size:20px;line-height:1}
+.u-ex{border-inline-start:4px solid #00ffaa;background:rgba(0,60,45,.35);border-radius:10px;padding:9px 12px;margin:8px 0}
+.u-trap{border-inline-start:4px solid #ff8a8a;background:rgba(70,20,30,.4);border-radius:10px;padding:9px 12px;margin:8px 0}
+.u-num{color:#00ffaa;font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<section class="view" id="view-understand">
+<h2 class="part" id="understand">🧠 فهم سريع — المادة كلها في دماغك</h2>
+<p>التبويب ده مش شرح جديد من الصفر: ده ترتيب للمادة اللي في الشرح — خريطة واحدة، علامات تعرف بيها نوع السؤال من أول كلمة، مقارنات جنب بعض، وأمثلة محسوسة. اقراه قبل الأسئلة، وارجع له لو اتلخبطت بين مصطلحين.</p>
+<div class="u-toc">
+<a href="#u1">١ · خريطة المادة</a><a href="#u2">٢ · لو شفت كذا يبقى كذا</a>
+<a href="#u3">٣ · مقارنات جنب بعض</a><a href="#u4">٤ · أمثلة محسوسة</a>
+<a href="#u5">٥ · أمثلة تشفير محلولة</a><a href="#u6">٦ · أخطاء تخسر درجات</a>
+</div>
+
+<section class="sec card" id="u1"><div class="sec-head"><span class="badge">U1</span><h4><span class="u-num">1 ·</span> خريطة المادة في صفحة واحدة</h4><button type="button" class="tr-btn" onclick="toggleTr(this)">ترجم</button></div><div class="sec-body">
+<p class="en" dir="ltr">The whole course answers three questions: <b>What are we protecting and from what?</b> (Ch.1) → <b>How do we hide the message?</b> (Ch.2 classical ciphers) → <b>Who attacks, with what, and how do we stop them?</b> (Ch.3).</p>
+<div class="u-map">
+<div class="u-block"><b>١ · مقدمة الأمن (Ch.1)</b><br><span dir="ltr">Computer security · CIA triad · threat / attack / mechanism / service · passive vs active attacks · network security model · 5 categories of cyber security</span><p class="eg">↳ يعني: بنحمي إيه؟ السرية والسلامة والإتاحة — والهجوم بيحصل إزاي؟</p></div>
+<div class="u-arrow">⬇</div>
+<div class="u-block"><b>٢ · التشفير الكلاسيكي (Ch.2)</b><br><span dir="ltr">Plaintext → cipher + key → ciphertext. Substitution (Caesar · ROT13 · Atbash · Vigenère · Playfair · Hill · homophonic) vs Transposition · product systems · symmetric vs asymmetric</span><p class="eg">↳ يعني: نخفي الرسالة إزاي؟ يا نغيّر الحروف، يا نغيّر ترتيبها.</p></div>
+<div class="u-arrow">⬇</div>
+<div class="u-block"><b>٣ · الهجمات والوقاية (Ch.3)</b><br><span dir="ltr">8 key terms · interruption / interception / modification / fabrication · types of attackers · malware · DoS &amp; DDoS · blended attacks · firewalls &amp; protection · data categories</span><p class="eg">↳ يعني: مين بيهاجم وبإيه؟ ونوقفه إزاي؟ جدار ناري وحماية ونسخ احتياطي.</p></div>
+</div>
+<p class="eg">↳ احفظ السلسلة دي: <b>هدف (CIA) ← تهديد ← هجوم ← آلية حماية</b>، والتشفير هو أشهر آلية. أي سؤال في المادة بيقع في واحدة من التلات خانات دول.</p>
+<p class="tr ar">المادة تجيب عن ثلاثة أسئلة: ما الذي نحميه وممّن؟ (الفصل الأول) ثم كيف نخفي الرسالة؟ (الفصل الثاني: الشفرات الكلاسيكية) ثم من يهاجم وبماذا وكيف نوقفه؟ (الفصل الثالث).</p>
+</div></section>
+
+<section class="sec card" id="u2"><div class="sec-head"><span class="badge">U2</span><h4><span class="u-num">2 ·</span> لو شفت كذا… يبقى كذا</h4><button type="button" class="tr-btn" onclick="toggleTr(this)">ترجم</button></div><div class="sec-body">
+<p class="en" dir="ltr">Read the clue first, answer second. The wording of the question usually names the topic before you calculate anything.</p>
+<div class="u-scroll"><table class="u">
+<tr><th dir="ltr">If you see…</th><th dir="ltr">It is…</th><th>العلامة بالمصري</th></tr>
+<tr><td dir="ltr">“only authorised users can read it”</td><td dir="ltr"><b>Confidentiality</b></td><td class="ar-cell">مين يقدر يشوف؟</td></tr>
+<tr><td dir="ltr">“data was not altered / unchanged”</td><td dir="ltr"><b>Integrity</b></td><td class="ar-cell">اتغيّرت ولا لأ؟</td></tr>
+<tr><td dir="ltr">“system is up and accessible when needed”</td><td dir="ltr"><b>Availability</b></td><td class="ar-cell">شغّالة وقت ما تحتاجها؟</td></tr>
+<tr><td dir="ltr">“potential for violation”</td><td dir="ltr"><b>Threat</b></td><td class="ar-cell">احتمال… لسه ما حصلش</td></tr>
+<tr><td dir="ltr">“an assault / actual attempt”</td><td dir="ltr"><b>Attack</b></td><td class="ar-cell">حصل فعلًا</td></tr>
+<tr><td dir="ltr">“reads / listens, changes nothing, hard to detect”</td><td dir="ltr"><b>Passive attack</b> (release of contents · traffic analysis)</td><td class="ar-cell">بيتفرج بس</td></tr>
+<tr><td dir="ltr">“modifies, replays, pretends, floods”</td><td dir="ltr"><b>Active attack</b> (masquerade · replay · modification · DoS)</td><td class="ar-cell">بيلعب في الرسالة أو الخدمة</td></tr>
+<tr><td dir="ltr">“pretending to be another entity”</td><td dir="ltr"><b>Masquerade</b></td><td class="ar-cell">لابس وش حد تاني</td></tr>
+<tr><td dir="ltr">“captures data and retransmits it later”</td><td dir="ltr"><b>Replay</b></td><td class="ar-cell">بيعيد بث القديم</td></tr>
+<tr><td dir="ltr">“fixed shift, e.g. +3”</td><td dir="ltr"><b>Caesar</b> (monoalphabetic)</td><td class="ar-cell">إزاحة ثابتة</td></tr>
+<tr><td dir="ltr">“shift by 13”</td><td dir="ltr"><b>ROT13</b></td><td class="ar-cell">قيصر بـ13، فكّه هو نفسه</td></tr>
+<tr><td dir="ltr">“A↔Z, B↔Y (reversed alphabet)”</td><td dir="ltr"><b>Atbash</b></td><td class="ar-cell">الأبجدية مقلوبة</td></tr>
+<tr><td dir="ltr">“keyword repeated over the text”</td><td dir="ltr"><b>Vigenère</b> (polyalphabetic)</td><td class="ar-cell">الكلمة المفتاحية بتتحرك</td></tr>
+<tr><td dir="ltr">“pairs of letters + 5×5 square, I/J together”</td><td dir="ltr"><b>Playfair</b> (polygram)</td><td class="ar-cell">أزواج في مربع</td></tr>
+<tr><td dir="ltr">“matrix × block, mod 26”</td><td dir="ltr"><b>Hill</b> (polygram)</td><td class="ar-cell">مصفوفة وأرقام</td></tr>
+<tr><td dir="ltr">“same letters, new order / write rows, read columns”</td><td dir="ltr"><b>Transposition</b></td><td class="ar-cell">الحروف هي هي، الترتيب اتغيّر</td></tr>
+<tr><td dir="ltr">“one letter maps to several symbols”</td><td dir="ltr"><b>Homophonic</b></td><td class="ar-cell">حرف واحد له كذا وش</td></tr>
+<tr><td dir="ltr">“same key both sides” / “public + private key”</td><td dir="ltr"><b>Symmetric</b> / <b>Asymmetric</b></td><td class="ar-cell">مفتاح واحد / مفتاحين</td></tr>
+<tr><td dir="ltr">“needs a host file to spread” / “spreads by itself”</td><td dir="ltr"><b>Virus</b> / <b>Worm</b></td><td class="ar-cell">الفيروس محتاج ملف، الدودة لأ</td></tr>
+<tr><td dir="ltr">“alerts only” / “blocks the traffic”</td><td dir="ltr"><b>IDS</b> / <b>IPS</b></td><td class="ar-cell">ينبّه بس / يوقف فعلًا</td></tr>
+</table></div>
+<p class="tr ar">اقرأ العلامة أولًا ثم أجب: صياغة السؤال غالبًا تسمّي الموضوع قبل أي حساب.</p>
+</div></section>
+
+<section class="sec card" id="u3"><div class="sec-head"><span class="badge">U3</span><h4><span class="u-num">3 ·</span> مقارنات جنب بعض</h4><button type="button" class="tr-btn" onclick="toggleTr(this)">ترجم</button></div><div class="sec-body">
+
+<p class="en" dir="ltr"><b>3.1 Passive vs Active attacks</b></p>
+<div class="u-scroll"><table class="u">
+<tr><th dir="ltr"></th><th dir="ltr">Passive</th><th dir="ltr">Active</th></tr>
+<tr><td dir="ltr">What happens</td><td dir="ltr">Reads / observes only</td><td dir="ltr">Changes data, identity or service</td></tr>
+<tr><td dir="ltr">Examples</td><td dir="ltr">Release of message contents · traffic analysis</td><td dir="ltr">Masquerade · replay · modification of messages · DoS</td></tr>
+<tr><td dir="ltr">Detection</td><td dir="ltr">Very hard — nothing is altered</td><td dir="ltr">Easier to detect, harder to prevent</td></tr>
+<tr><td dir="ltr">Defence focus</td><td dir="ltr">Prevention (encryption)</td><td dir="ltr">Detection + recovery</td></tr>
+</table></div>
+<p class="eg">↳ سلبي = بيتفرج، إيجابي = بيتدخل. عشان كده السلبي صعب يتلاحظ أصلًا.</p>
+
+<p class="en" dir="ltr"><b>3.2 Substitution vs Transposition</b></p>
+<div class="u-scroll"><table class="u">
+<tr><th dir="ltr"></th><th dir="ltr">Substitution</th><th dir="ltr">Transposition</th></tr>
+<tr><td dir="ltr">What changes</td><td dir="ltr">The letters themselves</td><td dir="ltr">Only their positions</td></tr>
+<tr><td dir="ltr">Letter frequencies</td><td dir="ltr">Changed / hidden (partly)</td><td dir="ltr">Exactly the same as plaintext</td></tr>
+<tr><td dir="ltr">Families</td><td dir="ltr">Monoalphabetic · polyalphabetic · polygram · homophonic</td><td dir="ltr">Columnar / matrix reordering</td></tr>
+<tr><td dir="ltr">Examples</td><td dir="ltr">Caesar · Vigenère · Playfair · Hill</td><td dir="ltr">Write rows, read columns by key</td></tr>
+</table></div>
+<p class="eg">↳ الاتنين مع بعض = <span dir="ltr">product system</span>. لو الحروف هي هي بس ملخبطة، ده نقل مش استبدال.</p>
+
+<p class="en" dir="ltr"><b>3.3 Symmetric vs Asymmetric</b></p>
+<div class="u-scroll"><table class="u">
+<tr><th dir="ltr"></th><th dir="ltr">Symmetric (private-key)</th><th dir="ltr">Asymmetric (public-key)</th></tr>
+<tr><td dir="ltr">Keys</td><td dir="ltr">One shared key, both sides</td><td dir="ltr">Two different keys: public + private</td></tr>
+<tr><td dir="ltr">Encrypt / decrypt</td><td dir="ltr">Same key does both</td><td dir="ltr">Public encrypts, private decrypts</td></tr>
+<tr><td dir="ltr">Exam clue</td><td dir="ltr">“same key”</td><td dir="ltr">“different keys”</td></tr>
+</table></div>
+<p class="eg">↳ ده محور «عدد المفاتيح»، غير محور «استبدال ولا نقل». السؤال ممكن يسأل عن أي محور فيهم.</p>
+
+<p class="en" dir="ltr"><b>3.4 Threat vs Attack vs Mechanism vs Service</b></p>
+<div class="u-scroll"><table class="u">
+<tr><th dir="ltr">Term</th><th dir="ltr">Meaning</th><th>بالمصري</th></tr>
+<tr><td dir="ltr"><b>Threat</b></td><td dir="ltr">Potential for violation of security</td><td class="ar-cell">خطر محتمل</td></tr>
+<tr><td dir="ltr"><b>Attack</b></td><td dir="ltr">An assault on system security (the threat carried out)</td><td class="ar-cell">الخطر حصل</td></tr>
+<tr><td dir="ltr"><b>Security mechanism</b></td><td dir="ltr">A process/device designed to detect, prevent or recover from an attack</td><td class="ar-cell">الأداة اللي بتحمي</td></tr>
+<tr><td dir="ltr"><b>Security service</b></td><td dir="ltr">A service that enhances security of data processing / transfers</td><td class="ar-cell">الحماية اللي بتتقدم</td></tr>
+</table></div>
+<p class="eg">↳ الترتيب: تهديد (ممكن) ← هجوم (حصل) ← آلية (أداة) بتقدّم خدمة أمنية. ما تقلبش الآلية والخدمة.</p>
+<p class="tr ar">مقارنات: الهجوم السلبي يقرأ فقط ويصعب اكتشافه، والإيجابي يغيّر البيانات أو الهوية أو الخدمة. الاستبدال يغيّر الحروف، والنقل يغيّر أماكنها فقط. المتماثل مفتاح واحد، وغير المتماثل مفتاحان. التهديد احتمال، والهجوم اعتداء فعلي، والآلية أداة الحماية، والخدمة هي الحماية المقدَّمة.</p>
+</div></section>
+
+<section class="sec card" id="u4"><div class="sec-head"><span class="badge">U4</span><h4><span class="u-num">4 ·</span> أمثلة محسوسة لكل مفهوم صعب</h4><button type="button" class="tr-btn" onclick="toggleTr(this)">ترجم</button></div><div class="sec-body">
+<div class="u-ex"><b dir="ltr">CIA:</b> <span dir="ltr">Your exam grades file — only you may open it (<b>confidentiality</b>), nobody may change a grade (<b>integrity</b>), and the portal must open on results day (<b>availability</b>).</span><p class="eg">↳ ملف درجاتك: محدش يشوفه غيرك، محدش يغيّر درجة، والموقع يفتح يوم النتيجة.</p></div>
+<div class="u-ex"><b dir="ltr">Threat vs attack:</b> <span dir="ltr">An unlocked door is a threat; someone walking in and taking the laptop is the attack.</span><p class="eg">↳ الباب المفتوح تهديد، واللي دخل وسرق هو الهجوم.</p></div>
+<div class="u-ex"><b dir="ltr">Passive vs active:</b> <span dir="ltr">Reading a postcard over someone's shoulder (passive) vs crossing out a word and writing another (active).</span><p class="eg">↳ تقرا الكارت من ورا كتفه = سلبي، تشطب وتكتب غيره = إيجابي.</p></div>
+<div class="u-ex"><b dir="ltr">Masquerade / replay / DoS:</b> <span dir="ltr">Wearing a colleague's ID badge (masquerade); re-sending yesterday's recorded “open the gate” voice note (replay); 500 people blocking the office door so nobody enters (DoS).</span><p class="eg">↳ انتحال = لابس كارنيه غيرك، إعادة = بتشغّل تسجيل قديم، حجب خدمة = زحمة قافلة الباب.</p></div>
+<div class="u-ex"><b dir="ltr">Traffic analysis:</b> <span dir="ltr">You cannot read the sealed letters, but you notice 20 letters a day suddenly go to the same address — the pattern itself is information.</span><p class="eg">↳ مش قاري الجوابات، بس ملاحظ إنها كترت فجأة لعنوان واحد — النمط نفسه معلومة.</p></div>
+<div class="u-ex"><b dir="ltr">Virus vs worm:</b> <span dir="ltr">A virus rides inside a file you open; a worm walks to the next machine by itself over the network.</span><p class="eg">↳ الفيروس راكب جوه ملف، الدودة ماشية لوحدها على الشبكة.</p></div>
+<div class="u-ex"><b dir="ltr">Firewall / IDS / IPS:</b> <span dir="ltr">The gate guard who decides who enters (firewall), the camera that only records and alarms (IDS), the guard who physically stops the intruder (IPS).</span><p class="eg">↳ الجدار الناري بوّاب، IDS كاميرا بتنبّه، IPS حارس بيوقف فعلًا.</p></div>
+<div class="u-ex"><b dir="ltr">Symmetric vs asymmetric:</b> <span dir="ltr">One house key copied for both of you (symmetric) vs a mailbox anyone can drop a letter into but only you can open (asymmetric).</span><p class="eg">↳ مفتاح بيت واحد مع الاتنين، مقابل صندوق بريد الكل يحط فيه وانت بس تفتحه.</p></div>
+<div class="u-ex"><b dir="ltr">Mono- vs poly- vs polygram:</b> <span dir="ltr">Caesar always turns E into H (monoalphabetic); Vigenère turns E into different letters depending on the keyword (polyalphabetic); Playfair/Hill encrypt letters in blocks, so one letter's result depends on its partner (polygram).</span><p class="eg">↳ قيصر: نفس الحرف نفس الناتج دايمًا. فيجينير: الناتج بيتحرك. بلايفير وهيل: الحرف مربوط بشريكه في الكتلة.</p></div>
+<div class="u-ex"><b dir="ltr">Hashing:</b> <span dir="ltr">A fingerprint of the file: change one letter and the fingerprint changes completely — used for integrity, not for hiding the message.</span><p class="eg">↳ الهاش بصمة الملف: تغيير حرف يغيّر البصمة كلها. للسلامة، مش للإخفاء.</p></div>
+<p class="tr ar">أمثلة محسوسة: السرية والسلامة والإتاحة في ملف الدرجات؛ الباب المفتوح تهديد والدخول هجوم؛ قراءة البطاقة سلبي وتعديلها إيجابي؛ الفيروس يحتاج ملفًا والدودة تنتشر وحدها؛ الجدار الناري بوّاب، وIDS ينبّه، وIPS يوقف.</p>
+</div></section>
+
+<section class="sec card" id="u5"><div class="sec-head"><span class="badge">U5</span><h4><span class="u-num">5 ·</span> أمثلة تشفير محلولة خطوة بخطوة (جديدة)</h4><button type="button" class="tr-btn" onclick="toggleTr(this)">ترجم</button></div><div class="sec-body">
+<p class="en" dir="ltr">Fresh worked examples, one per method. <span dir="ltr">A=0 … Z=25</span> everywhere. Cover the answer, solve, then check.</p>
+
+<p class="en" dir="ltr"><b>5.1 Caesar, key k=5 — HELLO</b></p>
+<div class="step" dir="ltr">C = (P + 5) mod 26<br>H=7→12=M · E=4→9=J · L=11→16=Q · L→Q · O=14→19=T<br>HELLO → <b>MJQQT</b> &nbsp;|&nbsp; decrypt: P = (C − 5) mod 26</div>
+<p class="eg">↳ نفس الإزاحة لكل حرف، ولو عدّيت Z ارجع من A بالـmod.</p>
+
+<p class="en" dir="ltr"><b>5.2 ROT13 &amp; Atbash — EXAM</b></p>
+<div class="step" dir="ltr">ROT13: E→R · X→K · A→N · M→Z &nbsp;⇒&nbsp; EXAM → <b>RKNZ</b> (apply ROT13 again to decrypt)<br>Atbash C = 25 − P: E(4)→V(21) · X(23)→C(2) · A(0)→Z(25) · M(12)→N(13) &nbsp;⇒&nbsp; EXAM → <b>VCZN</b></div>
+<p class="eg">↳ ROT13 فكّه هو تشفيره. Atbash: A قصاد Z وB قصاد Y.</p>
+
+<p class="en" dir="ltr"><b>5.3 Vigenère, keyword KEY — ATTACK</b></p>
+<div class="step" dir="ltr">Plain&nbsp;&nbsp;A&nbsp;&nbsp;T&nbsp;&nbsp;T&nbsp;&nbsp;A&nbsp;&nbsp;C&nbsp;&nbsp;K<br>Key&nbsp;&nbsp;&nbsp;&nbsp;K&nbsp;&nbsp;E&nbsp;&nbsp;Y&nbsp;&nbsp;K&nbsp;&nbsp;E&nbsp;&nbsp;Y&nbsp;&nbsp;(K=10, E=4, Y=24, then repeat)<br>Add&nbsp;&nbsp;&nbsp;&nbsp;0+10=10 · 19+4=23 · 19+24=43→17 · 0+10=10 · 2+4=6 · 10+24=34→8<br>Cipher K&nbsp;&nbsp;X&nbsp;&nbsp;R&nbsp;&nbsp;K&nbsp;&nbsp;G&nbsp;&nbsp;I &nbsp;⇒&nbsp; ATTACK → <b>KXRKGI</b></div>
+<p class="eg">↳ لاحظ: حرف A اتشفّر K مرتين عشان وقع على نفس حرف المفتاح، وT طلعت مرة X ومرة R. ده معنى متعدد الأبجدية.</p>
+
+<p class="en" dir="ltr"><b>5.4 Playfair, keyword MONARCHY — HELLO</b></p>
+<div class="step" dir="ltr">M O N A R<br>C H Y B D<br>E F G I K&nbsp;&nbsp;(I/J one cell)<br>L P Q S T<br>U V W X Z<br>HELLO → HE LX LO&nbsp;&nbsp;(double L split by X)<br>HE: rectangle → C F · LX: rectangle → S U · LO: rectangle → P M<br>HELLO → <b>CF SU PM</b></div>
+<p class="eg">↳ المستطيل: كل حرف يروح لصفّه وعمود شريكه. والحرف المكرر في نفس الزوج بنفصله بـX.</p>
+
+<p class="en" dir="ltr"><b>5.5 Hill 2×2, K=[[3,3],[2,5]] — HELP</b></p>
+<div class="step" dir="ltr">C = K·P mod 26, blocks of 2: HE | LP<br>HE=(7,4):&nbsp;&nbsp; 3·7+3·4=33→7=H · 2·7+5·4=34→8=I<br>LP=(11,15): 3·11+3·15=78→0=A · 2·11+5·15=97→19=T<br>HELP → <b>HIAT</b></div>
+<p class="eg">↳ اضرب المصفوفة في عمود الحرفين، ومتسيبش الـmod 26 في أي خطوة.</p>
+
+<p class="en" dir="ltr"><b>5.6 Columnar transposition, keyword KEY — SECURITYNOW</b></p>
+<div class="step" dir="ltr">Pad with X → SECURITYNOWX (12 letters, 3 columns)<br>K E Y&nbsp;&nbsp;→ ranks: E=1, K=2, Y=3<br>S E C<br>U R I<br>T Y N<br>O W X<br>Read columns in rank order 1→2→3: ERYW | SUTO | CINX<br>SECURITYNOW → <b>ERYWSUTOCINX</b></div>
+<p class="eg">↳ اكتب صفوف واقرأ أعمدة بترتيب المفتاح الأبجدي. الحروف نفسها، الترتيب بس اتغيّر — وعشان كده تكرار الحروف ما بيتغيّرش.</p>
+<p class="tr ar">أمثلة محلولة جديدة لكل طريقة: قيصر بإزاحة 5، وROT13 وأتباش، وفينير بكلمة KEY، وبلايفير بكلمة MONARCHY، وهيل بمصفوفة 2×2، والنقل العمودي بكلمة KEY — كلها محسوبة خطوة بخطوة مع A=0 حتى Z=25.</p>
+</div></section>
+
+<section class="sec card" id="u6"><div class="sec-head"><span class="badge">U6</span><h4><span class="u-num">6 ·</span> أخطاء شائعة تخسر درجات</h4><button type="button" class="tr-btn" onclick="toggleTr(this)">ترجم</button></div><div class="sec-body">
+<div class="u-trap"><span dir="ltr"><b>Threat ≠ attack.</b> “Potential” = threat; it only becomes an attack when carried out.</span><p class="eg">↳ كلمة potential في السؤال = تهديد على طول.</p></div>
+<div class="u-trap"><span dir="ltr"><b>Passive is hard to detect, not easy</b> — nothing changes, so there is nothing to notice. Prevention (encryption) is the defence.</span><p class="eg">↳ ما تقلبهاش: السلبي صعب يتلاحظ، فالحل منعه بالتشفير.</p></div>
+<div class="u-trap"><span dir="ltr"><b>Traffic analysis is passive</b> even though the attacker learns something — no data is altered.</span><p class="eg">↳ بيحلّل النمط بس، ما لمسش البيانات = سلبي.</p></div>
+<div class="u-trap"><span dir="ltr"><b>Caesar has 25 useful keys</b> (shifts 1–25); shift 0 / 26 changes nothing. 26 counts the identity.</span><p class="eg">↳ إزاحة صفر مش تشفير. ركّز السؤال عايز 25 ولا 26.</p></div>
+<div class="u-trap"><span dir="ltr"><b>In Vigenère, key letter A = shift 0</b>, and always apply mod 26 after adding.</span><p class="eg">↳ A في المفتاح يعني الحرف يفضل زي ما هو.</p></div>
+<div class="u-trap"><span dir="ltr"><b>Playfair: I/J share one cell</b> (5×5 = 25 cells), split double letters with X, pad an odd final letter with X, wrap around rows/columns.</span><p class="eg">↳ نسيان الـX الفاصلة أو الحشو بيبوّظ الزوج اللي بعده كله.</p></div>
+<div class="u-trap"><span dir="ltr"><b>Hill: A=0 not A=1</b>, multiply matrix × column block, mod 26 every result.</span><p class="eg">↳ بداية العد من صفر، والـmod بعد كل ضرب.</p></div>
+<div class="u-trap"><span dir="ltr"><b>Transposition keeps the exact letters</b> — if your ciphertext has a letter the plaintext doesn't (except padding), you made a mistake.</span><p class="eg">↳ عدّ الحروف قبل وبعد: لازم يطابقوا.</p></div>
+<div class="u-trap"><span dir="ltr"><b>Substitution vs transposition is one axis; symmetric vs asymmetric is another.</b> Don't answer one when asked the other.</span><p class="eg">↳ «كام مفتاح؟» غير «الحرف ولا المكان؟».</p></div>
+<div class="u-trap"><span dir="ltr"><b>Virus needs a host file; a worm spreads alone. IDS alerts; IPS blocks.</b></span><p class="eg">↳ أربع كلمات بيتلخبطوا دايمًا: فيروس/دودة وIDS/IPS.</p></div>
+<div class="u-trap"><span dir="ltr"><b>Hashing is for integrity, not confidentiality</b> — it doesn't hide the message and can't be decrypted back.</span><p class="eg">↳ الهاش مش تشفير ومفيش فك هاش.</p></div>
+<div class="u-trap"><span dir="ltr"><b>Mechanism is the tool, service is what it provides.</b> Encryption (mechanism) provides confidentiality (service).</span><p class="eg">↳ الأداة غير الخدمة: التشفير أداة، السرية خدمة.</p></div>
+<p class="tr ar">أخطاء شائعة: الخلط بين التهديد والهجوم، واعتبار السلبي سهل الاكتشاف، ونسيان mod 26، وبدء العد من 1 في هيل، ونسيان X في بلايفير، والخلط بين الفيروس والدودة وبين IDS وIPS، واعتبار التجزئة تشفيرًا.</p>
+</div></section>
+<p style="text-align:center" dir="ltr"><strong>By Eng. Moataz Mohamed</strong></p>
+</section>
+
 <section class="view" id="view-questions">
 <h2 class="part" id="questions">❓ الأسئلة التفاعلية — 255 سؤال</h2>
 <p>جاوب الأول: دوس على اختيار وهيظهر فورًا صح ولا غلط مع الحل والسبب. الأسئلة المقالية فيها زرار «شوف الحل» بعد ما تحاول، وبعد الحل هيظهر «ليه وإزاي» بالعربي والإنجليزي، ولو وقفت دوس «مفهمتش» وهيطلع لك مثال. النتيجة بتتحفظ على الجهاز.</p>
