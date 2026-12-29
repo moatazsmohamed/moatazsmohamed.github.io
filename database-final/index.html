@@ -158,6 +158,19 @@ body.dark .examplebox{background:#3A3413;color:#FFF3C4}
 .examplebox .exen{background:#ffffff88;border-radius:12px;padding:8px 12px;margin-top:8px}
 body.dark .examplebox .exen{background:#00000033}
 </style>
+
+<style id="qaeda-v5-css">
+#examNameBox{background:#FFF3C4;border:3px solid var(--ink);border-radius:22px;padding:16px;box-shadow:6px 6px 0 var(--ink);margin-bottom:16px}
+body.dark #examNameBox{background:#3A3413;color:#FFF3C4}
+#examNameBox h3{margin:0 0 6px;font-size:21px}
+#examNameBox p{margin:0 0 12px;font-weight:800;line-height:1.7}
+#examName{width:100%;font:inherit;font-size:19px;font-weight:900;border:2.5px solid var(--ink);border-radius:16px;padding:13px 16px;background:#fff;color:#0B1F3A;box-shadow:3px 3px 0 var(--ink)}
+#examName.err{border-color:#DC2626;background:#FEE2E2;animation:shake .35s}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+#examNameMsg{display:none;margin-top:10px;font-weight:1000;color:#DC2626}
+#examNameMsg.show{display:block}
+.result-name{background:#07182E;color:#FFD23F;border:2.5px solid #000;border-radius:16px;padding:11px 16px;font-weight:1000;font-size:21px;margin:12px auto 4px;max-width:520px}
+</style>
 </head><body><div class="wrap">
 <div class="brandbar"><div class="logo"><span class="logomark"><svg width="34" height="34" viewBox="0 0 100 100"><ellipse cx="50" cy="26" rx="32" ry="13" fill="#07182E"/><path d="M18 26v44c0 8 14 14 32 14s32-6 32-14V26" fill="none" stroke="#07182E" stroke-width="8"/><path d="M18 48c0 8 14 14 32 14s32-6 32-14" fill="none" stroke="#07182E" stroke-width="6"/></svg></span><span><span class="logoname">QAEDA<b>.db</b></span><span class="logotag">قاعدة · Database Final</span></span></div><span class="brandby">By Eng. Moataz Mohamed</span></div>
 <header><div class="identity"><span class="made">By Eng. Moataz Mohamed</span><span class="badge">Second-Year IT</span><span class="badge alt">Database Final</span></div>
@@ -687,6 +700,74 @@ finishExam=function(auto){
  });
 };
 render();
+})();
+</script>
+
+<script id="qaeda-v5">
+(function(){
+"use strict";
+function esc3(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+var savedName='';
+try{savedName=localStorage.getItem('qaeda-exam-name')||''}catch(e){}
+
+/* mandatory name box at top of exam home */
+var home=document.getElementById('exam-home');
+var box=document.createElement('div');box.id='examNameBox';
+box.innerHTML='<h3>👤 اسمك قبل ما تبدأ <span style="color:#DC2626">(إجباري)</span></h3>'
+ +'<p>اكتب اسمك الأول، وبعدين اختار اختبار سريع أو امتحان كامل. الاسم هيظهر في نتيجتك.</p>'
+ +'<input id="examName" type="text" maxlength="60" autocomplete="name" placeholder="✍️ اكتب اسمك هنا…" value="'+esc3(savedName)+'">'
+ +'<div id="examNameMsg">⚠️ لازم تكتب اسمك الأول عشان الاختبار يبدأ</div>';
+if(home)home.insertBefore(box,home.firstChild);
+var input=document.getElementById('examName'),msg=document.getElementById('examNameMsg');
+input.addEventListener('input',function(){input.classList.remove('err');msg.classList.remove('show');
+ try{localStorage.setItem('qaeda-exam-name',input.value.trim())}catch(e){}});
+
+function requireName(){
+ var name=input.value.trim();
+ if(!name){
+  input.classList.remove('err');void input.offsetWidth;input.classList.add('err');
+  msg.classList.add('show');input.focus();
+  box.scrollIntoView({behavior:'smooth',block:'center'});
+  return null;
+ }
+ try{localStorage.setItem('qaeda-exam-name',name)}catch(e){}
+ return name;
+}
+
+/* block exam start without a name */
+var _start=startExam;
+startExam=function(kind){
+ var name=requireName();if(!name)return;
+ _start(kind);
+ if(exam)exam.studentName=name;
+ examStatus();
+};
+
+/* show the name during the exam */
+var _status=examStatus;
+examStatus=function(){
+ _status();
+ if(exam&&exam.studentName){
+  var el=document.getElementById('exam-status');
+  if(el&&el.innerHTML.indexOf('👤')===-1)
+   el.innerHTML='👤 <b>'+esc3(exam.studentName)+'</b> · '+el.innerHTML;
+ }
+};
+
+/* show the name big in the result */
+var _finish=finishExam;
+finishExam=function(auto){
+ var name=exam?exam.studentName:null;
+ _finish(auto);
+ if(!exam||!exam.done||!name)return;
+ var card=document.querySelector('#exam-result .card');
+ if(card&&!card.querySelector('.result-name')){
+  var div=document.createElement('div');div.className='result-name';
+  div.innerHTML='🎓 نتيجة: '+esc3(name);
+  var pct=card.querySelector('div[style*="64px"]');
+  if(pct)card.insertBefore(div,pct);else card.appendChild(div);
+ }
+};
 })();
 </script>
 </body></html>
