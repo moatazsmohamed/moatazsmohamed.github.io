@@ -216,6 +216,83 @@ footer{border-top:1px dashed rgba(0,229,255,.3);padding-top:18px}
 @media print{body{background:#fff;color:#111}body::before,#readbar,#toast,#topBtn,nav,.hero .stats,#examCountdown,.tools,.toc,.printrow,.tr-btn,.reveal-btn,.sec-done,.done{display:none!important}.wrap{max-width:none;padding:0}.card,.sum-card{background:#fff;color:#111;border:1px solid #bbb;box-shadow:none;break-inside:avoid}.en,.q-en,.sum-en,.opt,.opt-en{color:#111}.opt{background:#fff;border-color:#999}.hero{background:#fff;box-shadow:none}.hero h1{color:#111;-webkit-text-fill-color:#111}.hero h2,.hero p{color:#111}h2.part,.chapter h3,.group-head h3{color:#111}.chapter,.group-head{background:#f2f2f2}.rv{opacity:1;transform:none}}
 </style>
 
+<style id="v3">
+/* ===== v3: why & how (AR+EN) after solving + مفهمتش example ===== */
+.q .whyhow{display:none}
+.q.revealed .whyhow{display:block}
+.q.revealed .why .tr,.q.revealed .solution .tr{display:block!important}
+.q.revealed .why .eg,.q.revealed .solution .eg{display:block!important}
+.whyhow{margin:14px 0;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,213,79,.55);background:linear-gradient(165deg,rgba(70,52,0,.35),rgba(8,30,45,.85))}
+.whyhow h5{margin:0 0 8px;color:#ffe082;font-size:16.5px}
+.wh-en{text-align:left;color:#eaf7ff;margin:6px 0}
+.wh-ar{color:#ffe9a8;margin:6px 0}
+.whyhow b.tag{color:#7df3ff}
+.wh-ar b.tag{color:#8affd8}
+.idk-btn{margin-top:10px;background:linear-gradient(120deg,#ffd54f,#ffb300);color:#3a2700;border:0;border-radius:999px;padding:11px 22px;font-weight:900;font-size:15.5px;cursor:pointer;font-family:inherit;min-height:48px;transition:filter .13s,transform .13s}
+.idk-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.example{display:none;margin-top:12px;padding:13px 15px;border-radius:14px;border:1px dashed rgba(0,255,170,.6);background:rgba(0,45,35,.45)}
+.example.open{display:block;animation:pop .3s ease}
+.example h6{margin:0 0 7px;color:#8affd8;font-size:15.5px}
+.ex-en{text-align:left;color:#eaf7ff;margin:5px 0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;word-break:break-word}
+.ex-ar{color:#d9fff0;margin:5px 0}
+.ex-tie{color:#ffe9a8;margin:8px 0 0;font-weight:700}
+</style>
+
+<style id="v4">
+/* ===== v4: exams with mandatory name ===== */
+.exam-hero{text-align:center;padding:22px 16px;border:1px solid rgba(0,255,170,.45);border-radius:22px;background:linear-gradient(160deg,rgba(0,60,45,.55),rgba(3,20,35,.92));margin-bottom:14px}
+.exam-hero h3{margin:4px 0;font-size:23px;color:#8affd8}
+.name-box{max-width:480px;margin:16px auto 4px;text-align:start}
+.name-box label{display:block;font-weight:800;color:#ffe9a8;margin-bottom:7px}
+#studentName{width:100%;padding:15px 17px;border-radius:15px;border:2px solid rgba(255,213,79,.65);background:rgba(5,20,35,.95);color:#fff;font-size:18px;font-family:inherit}
+#studentName:focus{outline:none;border-color:#ffd54f;box-shadow:0 0 0 4px rgba(255,213,79,.22)}
+#studentName.err{border-color:#ff5252;box-shadow:0 0 0 4px rgba(255,82,82,.25)}
+#nameErr{color:#ff9e9e;font-weight:800;min-height:1.5em;margin:6px 0 0}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.mode{font-family:inherit;cursor:pointer;text-align:center;color:var(--ink);border:2px solid rgba(0,229,255,.35);background:rgba(0,35,55,.6);border-radius:18px;padding:16px 8px;transition:border-color .13s,transform .13s,background .13s}
+.mode:hover{transform:translateY(-2px)}
+.mode.on{border-color:var(--gr);background:rgba(0,70,50,.55);box-shadow:0 0 0 3px rgba(0,255,170,.18)}
+.mode b{display:block;font-size:21px;color:#7df3ff}
+.mode span{display:block;color:var(--mut);font-size:13.5px;margin-top:3px}
+.big-btn{display:block;width:100%;max-width:480px;margin:12px auto 0;padding:16px;border:0;border-radius:16px;background:linear-gradient(120deg,var(--gr),var(--cy));color:#03202b;font-size:19px;font-weight:900;font-family:inherit;cursor:pointer;min-height:58px;transition:filter .13s,transform .13s,opacity .13s}
+.big-btn:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px)}
+.big-btn:disabled{opacity:.38;cursor:not-allowed}
+.exam-top{position:sticky;top:86px;z-index:15;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:11px 13px;border:1px solid rgba(0,229,255,.4);border-radius:16px;background:rgba(4,18,30,.94);backdrop-filter:blur(6px);margin-bottom:12px}
+#examTimer{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:21px;font-weight:900;color:#8affd8}
+#examTimer.low{color:#ff9e9e;animation:pop .6s ease infinite}
+.exam-who{color:#ffe9a8;font-weight:800}
+.exam-prog{flex:1 1 140px;height:11px;border-radius:999px;background:rgba(120,190,230,.16);overflow:hidden}
+.exam-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--gr));transition:width .3s}
+.exam-q{padding:18px;border:1px solid rgba(0,229,255,.3);border-radius:20px;background:linear-gradient(170deg,rgba(10,30,50,.94),rgba(6,18,32,.94))}
+.exam-q .q-en{font-size:calc(20px*var(--fs))}
+.exam-opt.sel{border-color:var(--cy);background:rgba(0,70,95,.85);box-shadow:0 0 0 2px rgba(0,229,255,.45)}
+.exam-opt.sel .opt-letter{background:var(--cy);color:#03202b}
+.exam-nav{display:flex;gap:9px;margin-top:14px}
+.exam-nav button{flex:1;padding:14px;border-radius:14px;border:1px solid rgba(0,229,255,.5);background:rgba(0,40,60,.85);color:#dff6ff;font-weight:900;font-size:16px;font-family:inherit;cursor:pointer;min-height:54px}
+.exam-nav button:disabled{opacity:.35;cursor:not-allowed}
+.exam-nav .finish{background:linear-gradient(120deg,#ffd54f,#ffb300);color:#3a2700;border:0}
+.exam-nav .finish.warn{background:linear-gradient(120deg,#ff8a65,#ff5252);color:#fff}
+.qgrid{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.qgrid button{width:42px;height:42px;border-radius:12px;border:1px solid rgba(0,229,255,.4);background:rgba(0,35,55,.7);color:#c8f6ff;font-weight:800;font-family:inherit;cursor:pointer}
+.qgrid button.answered{background:rgba(0,90,60,.75);border-color:var(--gr);color:#d9fff0}
+.qgrid button.cur{outline:3px solid var(--cy);outline-offset:1px}
+.result-card{text-align:center;padding:28px 18px;border:2px solid rgba(255,213,79,.65);border-radius:24px;background:linear-gradient(165deg,rgba(70,52,0,.4),rgba(4,25,40,.95));margin-bottom:16px}
+.result-card .r-name{font-size:clamp(24px,6vw,34px);font-weight:900;color:#ffe082;margin:4px 0}
+.result-card .r-score{font-size:clamp(38px,10vw,56px);font-weight:900;color:#7df3ff;line-height:1.15}
+.result-card .r-grade{font-size:21px;font-weight:900;color:#8affd8}
+.result-meta{color:var(--mut);margin:6px 0}
+.review-item{padding:16px;border:1px solid rgba(0,229,255,.25);border-radius:18px;background:rgba(8,24,40,.9);margin-bottom:12px}
+.review-item.ok{border-inline-start:5px solid #00e676}
+.review-item.bad{border-inline-start:5px solid #ff5252}
+.review-item .verdict{font-weight:900}
+.review-item.ok .verdict{color:#69f0ae}.review-item.bad .verdict{color:#ff9e9e}
+.review-item .whyhow{display:block}
+.hist-item{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:11px 14px;border:1px solid rgba(0,229,255,.25);border-radius:14px;margin-bottom:8px;background:rgba(6,22,38,.85)}
+.hist-item b{color:#ffe9a8}.hist-item .h-score{margin-inline-start:auto;font-weight:900;color:#7df3ff}
+.resume-box{padding:15px;border:1px dashed rgba(255,213,79,.7);border-radius:16px;background:rgba(70,52,0,.3);margin-bottom:14px;text-align:center}
+@media(max-width:560px){.modes{grid-template-columns:1fr}.exam-top{top:78px}}
+</style>
+
 </head>
 <body>
 <div id="readbar"></div><div id="toast" role="status" aria-live="polite"></div>
@@ -243,6 +320,7 @@ footer{border-top:1px dashed rgba(0,229,255,.3);padding-top:18px}
 <button type="button" class="tab on" data-view="explain" onclick="showView('explain',this)">📚 الشرح</button>
 <button type="button" class="tab" data-view="questions" onclick="showView('questions',this)">❓ الأسئلة (255)</button>
 <button type="button" class="tab" data-view="summary" onclick="showView('summary',this)">⚡ الملخص</button>
+<button type="button" class="tab" data-view="exams" onclick="showView('exams',this)">📝 اختبارات</button>
 <button type="button" class="fontbtn" onclick="fontStep(-1)" aria-label="تصغير الخط">A−</button>
 <button type="button" class="fontbtn" onclick="fontStep(1)" aria-label="تكبير الخط">A+</button>
 </nav>
@@ -1044,7 +1122,7 @@ footer{border-top:1px dashed rgba(0,229,255,.3);padding-top:18px}
 </section>
 <section class="view" id="view-questions">
 <h2 class="part" id="questions">❓ الأسئلة التفاعلية — 255 سؤال</h2>
-<p>جاوب الأول: دوس على اختيار وهيظهر فورًا صح ولا غلط مع الحل والسبب. الأسئلة المقالية فيها زرار «شوف الحل» بعد ما تحاول. النتيجة بتتحفظ على الجهاز.</p>
+<p>جاوب الأول: دوس على اختيار وهيظهر فورًا صح ولا غلط مع الحل والسبب. الأسئلة المقالية فيها زرار «شوف الحل» بعد ما تحاول، وبعد الحل هيظهر «ليه وإزاي» بالعربي والإنجليزي، ولو وقفت دوس «مفهمتش» وهيطلع لك مثال. النتيجة بتتحفظ على الجهاز.</p>
 <div class="tools">
 <div class="dash">
 <div class="d"><b id="dAns">0 / 133</b><span>جاوبت اختيار</span></div>
@@ -3859,6 +3937,31 @@ footer{border-top:1px dashed rgba(0,229,255,.3);padding-top:18px}
 
 <p style="text-align:center" dir="ltr"><strong>By Eng. Moataz Mohamed</strong></p>
 </section>
+<section class="view" id="view-exams">
+<h2 class="part" id="exams">📝 اختبارات Cyber Security</h2>
+<div id="examArea"></div>
+<div id="examHome">
+<div class="exam-hero">
+<div style="font-size:44px">📝</div>
+<h3>اختبر نفسك قبل الفاينال</h3>
+<p>أسئلة اختيار من متعدد من بنك الأسئلة، متلخبطة كل مرة، بمؤقّت — وبعد التسليم النتيجة باسمك ومراجعة «ليه وإزاي» بالعربي والإنجليزي لكل سؤال.</p>
+<div class="name-box">
+<label for="studentName">✍️ اسمك (إجباري — الاختبار مش هيبدأ منغيره، وهيظهر في النتيجة)</label>
+<input id="studentName" type="text" placeholder="اكتب اسمك هنا…" autocomplete="name" maxlength="60">
+<p id="nameErr" role="alert"></p>
+</div>
+<div class="modes">
+<button type="button" class="mode on" data-mode="quick" onclick="selectMode(this)"><b>⚡ سريع</b><span>10 أسئلة · 10 دقايق</span></button>
+<button type="button" class="mode" data-mode="full" onclick="selectMode(this)"><b>🎯 شامل</b><span>30 سؤال · 30 دقيقة</span></button>
+<button type="button" class="mode" data-mode="final" onclick="selectMode(this)"><b>🏆 محاكاة الفاينال</b><span>50 سؤال · 60 دقيقة</span></button>
+</div>
+<button type="button" class="big-btn" id="startExamBtn" onclick="startExam()" disabled>ابدأ اختبار سريع (10 سؤال · 10 دقيقة) 📝</button>
+</div>
+<div id="resumeBox"></div>
+<h3>🏅 نتائجك اللي فاتت على الجهاز ده</h3>
+<div id="examHistory"></div>
+</div>
+</section>
 <footer>
 Cyber Security · Final · <span dir="ltr">By Eng. Moataz Mohamed</span><br>
 شرح + 255 سؤال تفاعلي + ملخص — ملف واحد بيشتغل أوفلاين من غير نت.<br>
@@ -3972,7 +4075,7 @@ document.addEventListener('DOMContentLoaded',function(){
   updateProgress();
   document.getElementById('search').addEventListener('input',applyFilter);
   var v='explain';try{v=localStorage.getItem('cyber-security-view')||'explain'}catch(e){}
-  if(['explain','questions','summary'].indexOf(v)>-1)showView(v);
+  if(['explain','questions','summary','exams'].indexOf(v)>-1)showView(v);
 });
 </script>
 <script>
@@ -4030,6 +4133,7 @@ function retryWrong(){
     card.querySelectorAll('.opt').forEach(function(o){o.disabled=false;o.classList.remove('picked-wrong','picked-right')});
     var fb=card.querySelector('.feedback');if(fb)fb.className='feedback';
   });
+  document.querySelectorAll('.example.open').forEach(function(e){e.classList.remove('open')});
   saveAnswers();updateProgress();applyFilter();
   toast('رجّعت '+wrong.length+' سؤال غلط — حاول تاني منغير ما تبص على الحل');
   var first=document.querySelector('.q:not(.hidden):not(.answered)');
@@ -4055,7 +4159,7 @@ function translateAll(btn){
   toast(turnOn?'ظهرت الترجمة في كل اللي قدامك':'اختفت الترجمة — جرّب تقرا إنجليزي الأول');
 }
 var _resetAnswers=resetAnswers;
-resetAnswers=function(){_resetAnswers();streak.cur=0;
+resetAnswers=function(){_resetAnswers();streak.cur=0;document.querySelectorAll('.example.open').forEach(function(e){e.classList.remove('open')});
   try{localStorage.setItem('cyber-security-streak',JSON.stringify(streak))}catch(e){}
   dash();toast('بدأت من الأول — بالتوفيق 💪')};
 var FS=[0.92,1,1.12,1.25],fsIdx=1;
@@ -4075,7 +4179,7 @@ function examCountdown(){
 document.addEventListener('DOMContentLoaded',function(){
   applyFs();examCountdown();setInterval(examCountdown,30000);dash();
   var hash=_initialHash;
-  if(['explain','questions','summary'].indexOf(hash)>-1)showView(hash);
+  if(['explain','questions','summary','exams'].indexOf(hash)>-1)showView(hash);
   /* explain: mark-section-read */
   var read=[];try{read=JSON.parse(localStorage.getItem('cyber-security-read')||'[]')}catch(e){}
   var secs=document.querySelectorAll('#view-explain .sec.card');
@@ -4121,6 +4225,383 @@ document.addEventListener('DOMContentLoaded',function(){
     if(!card&&cands.length)card=cands[0].closest('.q');
     if(card){var opt=card.querySelector('.opt[data-letter="'+letter+'"]');if(opt)opt.click()}
   });
+});
+</script>
+
+<script>
+/* ===== v3: why & how in Arabic + English after solving, مفهمتش example per question ===== */
+var TOPICS=[
+[/rot13|rot-13/i,{howEn:'ROT13 is Caesar with shift 13, so applying it twice returns the original text.',howAr:'ROT13 هي قيصر بإزاحة 13، فلو طبقتها مرتين ترجع للنص الأصلي.',exEn:'Example: HELLO → URYYB, and URYYB → HELLO again (13 + 13 = 26).',exAr:'مثال: HELLO تبقى URYYB، ولو عملتها تاني ترجع HELLO لأن 13+13=26.'}],
+[/atbash/i,{howEn:'Atbash mirrors the alphabet: A↔Z, B↔Y, C↔X. There is only one possible key, so it is very weak.',howAr:'Atbash بيعكس الأبجدية: A مكان Z وB مكان Y. مفيش غير مفتاح واحد فهو ضعيف جدًا.',exEn:'Example: ABC → ZYX, and HELLO → SVOOL.',exAr:'مثال: ABC تبقى ZYX، وكلمة HELLO تبقى SVOOL.'}],
+[/playfair/i,{howEn:'Playfair works on pairs (digraphs) in a 5×5 square: same row shift right, same column shift down, otherwise swap columns (rectangle rule).',howAr:'بلايفير بيشتغل على حرفين حرفين في مربع 5×5: نفس الصف يتحرك يمين، نفس العمود ينزل تحت، وغير كده قاعدة المستطيل.',exEn:'Example: with keyword MONARCHY, pair "HI" forms a rectangle, so each letter takes the corner in its own row.',exAr:'مثال: بمفتاح MONARCHY الزوج HI يعمل مستطيل، وكل حرف ياخد الركن اللي في صفه.'}],
+[/\bhill\b/i,{howEn:'Hill cipher multiplies blocks of letters (as numbers) by a key matrix, then takes mod 26.',howAr:'هيل بيضرب مجموعات حروف (كأرقام) في مصفوفة مفتاح وبعدين ياخد باقي القسمة على 26.',exEn:'Example: block (H,I) = (7,8) times the key matrix gives two new numbers → two cipher letters.',exAr:'مثال: الزوج (H,I) يعني (7,8) يضرب في مصفوفة المفتاح يطلع رقمين جداد يبقوا حرفين مشفرين.'}],
+[/vigen/i,{howEn:'Vigenère repeats a keyword and shifts each letter by the key letter (A=0 … Z=25), so the same plain letter can encrypt differently.',howAr:'فيجينير بيكرر كلمة مفتاح ويزيح كل حرف على حسب حرف المفتاح، فالحرف الواحد ممكن يتشفر بكذا شكل.',exEn:'Example: ATTACK with key KEYKEY → KXRKGI (A+K=K, T+E=X, T+Y=R…).',exAr:'مثال: ATTACK بمفتاح KEYKEY تبقى KXRKGI لأن كل حرف اتزاح بمقدار مختلف.'}],
+[/caesar|shift cipher/i,{howEn:'Caesar shifts every letter by the same fixed number k (mod 26). Decryption shifts back by k.',howAr:'قيصر بيزيح كل حرف بنفس الرقم الثابت، وفك التشفير إزاحة عكسية بنفس الرقم.',exEn:'Example: HELLO with shift 3 → KHOOR (H→K, E→H, L→O, O→R).',exAr:'مثال: HELLO بإزاحة 3 تبقى KHOOR، كل حرف مشي 3 خطوات لقدام.'}],
+[/affine/i,{howEn:'Affine: C = (a·P + b) mod 26, where a must be coprime with 26 so decryption exists.',howAr:'الأفاين: C = (a×P + b) باقي 26، ولازم a يكون أولي مع 26 عشان الفك يبقى ممكن.',exEn:'Example: a=5, b=8, letter H=7 → (35+8) mod 26 = 17 → R.',exAr:'مثال: لو a=5 وb=8 وحرف H=7 يبقى الناتج 17 يعني حرف R.'}],
+[/transposition|column|rail fence|permutation/i,{howEn:'Transposition keeps the same letters and only changes their order — write in rows, read in the key order.',howAr:'التبديل الصفي بيخلي نفس الحروف زي ما هي ويغيّر ترتيبها بس: اكتب صفوف واقرأ بترتيب المفتاح.',exEn:'Example: MEET AT NOON in 3 columns, read column 2 then 1 then 3 — same letters, new order.',exAr:'مثال: اكتب الجملة في 3 أعمدة واقرأ العمود الثاني ثم الأول ثم الثالث — نفس الحروف بترتيب جديد.'}],
+[/phishing|social engineering|pretext|baiting/i,{howEn:'Phishing tricks the person, not the machine: a fake message steals credentials. Verify the sender and never rush.',howAr:'التصيد بيخدع الإنسان مش الجهاز: رسالة مزيفة تسرق بيانات الدخول. اتأكد من المرسل ومتستعجلش.',exEn:'Example: "Your account will close today, log in here" from a look-alike address is phishing.',exAr:'مثال: رسالة «حسابك هيتقفل النهاردة، سجل دخول من هنا» من عنوان شبه الحقيقي دي تصيد.'}],
+[/malware|virus|worm|trojan|ransomware|spyware|rootkit|keylogger/i,{howEn:'Malware is harmful software; the type is defined by how it spreads and what it does (virus needs a host, worm spreads alone, trojan disguises itself, ransomware locks for money).',howAr:'البرمجيات الخبيثة برامج ضارة، ونوعها بيتحدد من طريقة انتشارها وشغلها: الفيروس محتاج مضيف، الدودة بتنتشر لوحدها، الحصان بيتنكر، والفدية بتقفل عشان فلوس.',exEn:'Example: a free game that secretly records your keystrokes is a trojan carrying a keylogger.',exAr:'مثال: لعبة مجانية بتسجل ضربات الكيبورد من وراك دي حصان طروادة شايل مسجل مفاتيح.'}],
+[/firewall/i,{howEn:'A firewall filters traffic by rules (allow/deny) between a trusted network and an untrusted one.',howAr:'الجدار الناري بيفلتر الحركة بقواعد سماح ومنع بين شبكة موثوقة وشبكة مش موثوقة.',exEn:'Example: allow web traffic on port 443, block everything else from outside.',exAr:'مثال: اسمح بحركة الويب على بورت 443 وامنع أي حاجة تانية جاية من بره.'}],
+[/denial|ddos|\bdos\b|overload|flooding/i,{howEn:'DoS floods or disables a service so authorized users cannot reach it — it attacks availability.',howAr:'حجب الخدمة بيغرق الخدمة أو يعطلها فالمصرح لهم ما يوصلوش — بيهاجم الإتاحة.',exEn:'Example: 100,000 fake requests per second make the real users wait forever.',exAr:'مثال: 100 ألف طلب وهمي في الثانية يخلي المستخدمين الحقيقيين يستنوا على طول.'}],
+[/replay/i,{howEn:'Replay captures valid data and resends it later to repeat an authorized action.',howAr:'إعادة الإرسال بيلتقط بيانات صحيحة ويبعتها تاني بعدين عشان يكرر عملية مصرح بيها.',exEn:'Example: capturing a "transfer 100" packet and resending it tomorrow moves money again.',exAr:'مثال: التقاط حزمة «حوّل 100» وإعادة إرسالها بكرة يحوّل الفلوس تاني.'}],
+[/masquerade|impersonat|pretend/i,{howEn:'Masquerade is pretending to be another entity, usually with stolen credentials.',howAr:'الانتحال هو التظاهر بشخصية حد تاني، غالبًا ببيانات دخول مسروقة.',exEn:'Example: logging in with a stolen admin password and acting as the admin.',exAr:'مثال: الدخول بكلمة سر أدمن مسروقة والتصرف كأنك الأدمن نفسه.'}],
+[/modification|modify|tamper|fabricat/i,{howEn:'Modification changes message content in transit — it attacks integrity.',howAr:'التعديل بيغيّر محتوى الرسالة وهي ماشية — بيهاجم السلامة.',exEn:'Example: changing "pay 100" to "pay 900" while the message travels.',exAr:'مثال: تغيير «ادفع 100» إلى «ادفع 900» والرسالة في الطريق.'}],
+[/traffic analysis|release of|passive/i,{howEn:'Passive attacks only observe (read contents or analyze traffic patterns) without changing anything, so they are hard to detect.',howAr:'الهجمات السلبية بتراقب بس (تقرأ المحتوى أو تحلل نمط الحركة) منغير ما تغيّر حاجة، فصعب اكتشافها.',exEn:'Example: watching who emails whom and how often, without reading a single message.',exAr:'مثال: مراقبة مين بيبعت لمين وكل قد إيه، منغير قراءة أي رسالة.'}],
+[/active attack/i,{howEn:'Active attacks change data or disrupt service: masquerade, replay, modification and DoS.',howAr:'الهجمات النشطة بتغيّر البيانات أو تعطل الخدمة: انتحال وإعادة إرسال وتعديل وحجب خدمة.',exEn:'Example: editing a grade in transit is active; only reading it would be passive.',exAr:'مثال: تعديل درجة وهي ماشية ده نشط، أما قراءتها بس فده سلبي.'}],
+[/confidentiality|integrity|availability|\bcia\b|privacy/i,{howEn:'CIA: confidentiality = no unauthorized reading (encryption), integrity = no unauthorized change (hashing), availability = service on time for authorized users.',howAr:'السرية يعني مفيش قراءة غير مصرح بيها (تشفير)، والسلامة مفيش تغيير غير مصرح (هاش)، والإتاحة الخدمة شغالة في وقتها للمصرح لهم.',exEn:'Example: a locked diary is confidentiality; a seal that shows tampering is integrity; the library being open is availability.',exAr:'مثال: مذكرات مقفولة دي سرية، وختم يبين العبث دي سلامة، والمكتبة مفتوحة دي إتاحة.'}],
+[/categor|network security|application security|information security|operational|disaster|end-user/i,{howEn:'Categories: network, application, information, operational, disaster recovery/business continuity, and end-user education.',howAr:'الفئات: شبكة وتطبيقات ومعلومات وتشغيل وتعافي من الكوارث وتعليم المستخدمين.',exEn:'Example: patching the app is application security; backups after a fire are disaster recovery.',exAr:'مثال: تحديث التطبيق أمن تطبيقات، والنسخ الاحتياطي بعد حريق تعافي من الكوارث.'}],
+[/threat|vulnerab|exploit|breach|patch/i,{howEn:'Threat = potential violation; vulnerability = the weakness; exploit = code using it; breach = successful unauthorized access; patch = the fix.',howAr:'التهديد احتمال انتهاك، والثغرة هي الضعف، والاستغلال كود بيستخدمها، والاختراق وصول ناجح، والباتش هو الإصلاح.',exEn:'Example: an unpatched server (vulnerability) + public exploit code = a real threat of breach.',exAr:'مثال: سيرفر مش متحدث (ثغرة) + كود استغلال منتشر = تهديد اختراق حقيقي.'}],
+[/mechanism|security service|detect.*prevent|prevent.*recover/i,{howEn:'A security mechanism is the means (detect, prevent, recover); a security service is the enhanced processing it provides.',howAr:'الآلية هي الوسيلة (اكتشاف ومنع واسترداد)، والخدمة الأمنية هي المعالجة المحسّنة اللي بتتقدم بيها.',exEn:'Example: encryption algorithm = mechanism; confidential communication = the service.',exAr:'مثال: خوارزمية التشفير آلية، والاتصال السري هو الخدمة.'}],
+[/attack is|assault|attacker/i,{howEn:'An attack is an actual assault on system security, derived from an intelligent threat; attackers differ mainly by motive.',howAr:'الهجوم اعتداء فعلي على أمن النظام ناتج عن تهديد ذكي، والمهاجمون بيختلفوا أساسًا في الدافع.',exEn:'Example: curiosity (script kiddie) vs money (cybercriminal) vs ideology (hacktivist).',exAr:'مثال: فضول (مبتدئ) قدام فلوس (مجرم) قدام أيديولوجيا (ناشط).'}],
+[/cryptanalysis|brute force|known.plaintext|ciphertext.only/i,{howEn:'Cryptanalysis breaks the cipher without knowing the key, using patterns or brute force over all keys.',howAr:'تحليل الشفرات بيكسر الشفرة منغير ما يعرف المفتاح، بالأنماط أو تجربة كل المفاتيح.',exEn:'Example: Caesar has only 25 keys, so trying all of them breaks it in seconds.',exAr:'مثال: قيصر عنده 25 مفتاح بس، فتجربتهم كلهم تكسره في ثواني.'}],
+[/symmetric|asymmetric|public.key|private.key|same key/i,{howEn:'Symmetric uses the same secret key to encrypt and decrypt; asymmetric uses a public/private key pair.',howAr:'المتماثل بيستخدم نفس المفتاح السري للتشفير والفك، وغير المتماثل زوج مفتاح عام وخاص.',exEn:'Example: one house key copied for both of you = symmetric; a mailbox slot anyone can drop into but only you open = asymmetric.',exAr:'مثال: مفتاح بيت واحد متنسخ ليكم انتم الاتنين ده متماثل، وصندوق بريد أي حد يحط فيه وانت بس تفتحه ده غير متماثل.'}],
+[/hash/i,{howEn:'Hashing gives a fixed-size fingerprint of data; any change changes the hash, so it protects integrity (it is not encryption).',howAr:'الهاش بصمة ثابتة الحجم للبيانات، وأي تغيير يغيّر البصمة فبيحمي السلامة (وهو مش تشفير).',exEn:'Example: change one letter in a file and its hash looks completely different.',exAr:'مثال: غيّر حرف واحد في ملف وهتلاقي الهاش اتغير تمامًا.'}],
+[/plaintext|ciphertext|encipher|decipher|encrypt|decrypt|\bkey\b/i,{howEn:'Five ingredients: plaintext, encryption algorithm, secret key, ciphertext, decryption algorithm. Encipher: plain→cipher; decipher: cipher→plain.',howAr:'خمس عناصر: نص أصلي وخوارزمية تشفير ومفتاح سري ونص مشفر وخوارزمية فك. التشفير من الأصلي للمشفر والفك العكس.',exEn:'Example: "MEET" (plaintext) + key → "PHHW" (ciphertext); with the key you get "MEET" back.',exAr:'مثال: كلمة MEET بالمفتاح تبقى PHHW، وبنفس المفتاح ترجع MEET تاني.'}],
+[/substitution|monoalphabetic|polyalphabetic|polygram|product system/i,{howEn:'Substitution replaces letters; monoalphabetic uses one alphabet, polyalphabetic many, polygram encrypts blocks. Product system = substitution + transposition.',howAr:'الاستبدال بيبدل الحروف؛ الأحادي أبجدية واحدة، والمتعدد كذا أبجدية، والمتعدد الحروف بيشتغل على مجموعات. ونظام المنتج استبدال + تبديل صفي.',exEn:'Example: Caesar is monoalphabetic, Vigenère polyalphabetic, Playfair polygram.',exAr:'مثال: قيصر أحادي، وفيجينير متعدد الأبجدية، وبلايفير متعدد الحروف.'}],
+[/password|mfa|authentication|two.factor|weak/i,{howEn:'Strong unique passwords plus MFA (something you know + something you have) stop most account takeovers.',howAr:'كلمات سر قوية ومختلفة مع تحقق بخطوتين بيوقفوا أغلب سرقات الحسابات.',exEn:'Example: even if your password leaks, the code on your phone still blocks the attacker.',exAr:'مثال: حتى لو كلمة السر اتسربت، الكود اللي على موبايلك يوقف المهاجم.'}],
+[/backup|recovery|update|patch|antivirus|prevention|protect/i,{howEn:'Prevention layers: updates/patches, antivirus, firewall, strong passwords + MFA, training, and tested backups for recovery.',howAr:'طبقات الوقاية: تحديثات وأنتي فيرس وجدار ناري وكلمات سر قوية مع تحقق بخطوتين وتدريب ونسخ احتياطي متجرب للاسترداد.',exEn:'Example: ransomware locks your files, but yesterday\u2019s backup restores them without paying.',exAr:'مثال: الفدية تقفل ملفاتك، بس نسخة امبارح الاحتياطية ترجعها منغير ما تدفع.'}],
+[/cybercrime|cyber.terror|cyber.attack|it security|computer security|cyber ?security/i,{howEn:'Computer/cyber security protects systems to achieve confidentiality, integrity and availability; major threats are cybercrime (money), cyber-attack (political information) and cyberterrorism (fear).',howAr:'الأمن السيبراني بيحمي الأنظمة عشان يحقق السرية والسلامة والإتاحة؛ والتهديدات الكبرى جريمة للفلوس وهجوم لمعلومات سياسية وإرهاب للتخويف.',exEn:'Example: stealing card data to sell = cybercrime; shutting a power grid to panic people = cyberterrorism.',exAr:'مثال: سرقة بيانات كروت للبيع جريمة سيبرانية، وقطع الكهربا لتخويف الناس إرهاب سيبراني.'}],
+[/padding|complete the rectangle|last row/i,{howEn:'Padding letters (often X, Y, Z) fill the last row so the rectangle/grid is complete before reading columns.',howAr:'حروف الحشو (غالبًا X وY وZ) بتكمل آخر صف عشان المستطيل يبقى كامل قبل قراءة الأعمدة.',exEn:'Example: 11 letters in 4 columns need 1 pad letter to make 3 full rows of 4.',exAr:'مثال: 11 حرف في 4 أعمدة محتاجين حرف حشو واحد عشان يبقوا 3 صفوف كاملة.'}],
+[/cyber ?warfare|infiltration|blended|impact reduction/i,{howEn:'Cyberwarfare is state-level digital conflict; infiltration is getting inside a system; a blended attack combines methods; impact reduction limits damage when prevention fails.',howAr:'الحرب السيبرانية صراع رقمي على مستوى دول، والتسلل هو الدخول جوه النظام، والهجوم المختلط بيجمع كذا طريقة، وتقليل الأثر بيحد الضرر لما الوقاية تفشل.',exEn:'Example: phishing email + malware + stolen password together = a blended attack.',exAr:'مثال: إيميل تصيد + برمجية خبيثة + كلمة سر مسروقة مع بعض = هجوم مختلط.'}],
+[/least privilege|only the access/i,{howEn:'Least privilege: give each user/process only the minimum access needed for the job, nothing more.',howAr:'أقل صلاحية: ادي كل مستخدم أو عملية الحد الأدنى بس اللي محتاجه لشغله، ولا زيادة.',exEn:'Example: a cashier can open the till but cannot change prices or delete records.',exAr:'مثال: الكاشير يقدر يفتح الدرج بس ما يقدرش يغيّر الأسعار أو يمسح سجلات.'}],
+[/digital data|data security|stored|storage/i,{howEn:'Digital data is information stored electronically (devices, servers, cloud); where it is stored decides who can reach it and how it must be protected.',howAr:'البيانات الرقمية معلومات متخزنة إلكترونيًا (أجهزة وسيرفرات وسحابة)، ومكان تخزينها بيحدد مين يوصلها وإزاي تتحمي.',exEn:'Example: photos on your phone vs on a public server need very different protection.',exAr:'مثال: صور على موبايلك غير صور على سيرفر عام، الحماية المطلوبة مختلفة تمامًا.'}],
+[/different keys|plain ?text|cipher ?text|coded message|symbols are replaced|enhances security|danger to the security|practice of defending|define attack/i,{howEn:'Match the definition word by word: different keys = asymmetric, plain→cipher = encipher/encryption, coded message = ciphertext, symbols replaced = substitution, processing that enhances security = security service.',howAr:'طابق التعريف كلمة كلمة: مفاتيح مختلفة يعني غير متماثل، ومن الأصلي للمشفر يعني تشفير، والرسالة المرمزة هي النص المشفر، واستبدال الرموز هو الاستبدال، والمعالجة اللي بتحسّن الأمن هي الخدمة الأمنية.',exEn:'Example: "sender and receiver use different keys" can only be asymmetric encryption.',exAr:'مثال: «المرسل والمستقبل بيستخدموا مفاتيح مختلفة» دي ما تنفعش غير تشفير غير متماثل.'}]
+
+];
+var GENERIC={howEn:'Read the question keyword first, recall the exact definition from the lecture, then match it — the distractors usually swap one word of the definition.',howAr:'اقرأ الكلمة المفتاحية في السؤال الأول، وافتكر التعريف الحرفي من المحاضرة، وبعدين طابق — الاختيارات الغلط غالبًا بتبدل كلمة واحدة في التعريف.',exEn:'Example: if the question says "potential", think threat; if it says "actual assault", think attack.',exAr:'مثال: لو السؤال قال «احتمال» فكر تهديد، ولو قال «اعتداء فعلي» فكر هجوم.'};
+function topicFor(card){
+  var q=(card.querySelector('.q-en')||{}).textContent||'';
+  var a=(card.querySelector('.answer')||{}).textContent||'';
+  var hay=q+' '+a;
+  for(var i=0;i<TOPICS.length;i++)if(TOPICS[i][0].test(hay))return TOPICS[i][1];
+  return GENERIC;
+}
+function cleanTxt(el){return el?el.textContent.replace(/\s+/g,' ').trim():''}
+function mk(tag,cls,text,dir){var e=document.createElement(tag);if(cls)e.className=cls;if(dir)e.dir=dir;if(text)e.textContent=text;return e}
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('.q').forEach(function(card){
+    if(card.querySelector('.whyhow'))return;
+    var t=topicFor(card);
+    var answer=cleanTxt(card.querySelector('.answer')).replace(/^✓\s*/,'');
+    var okRow=card.querySelector('.why-row.ok');
+    var sol=card.querySelector('.solution');
+    var whyEn=okRow?cleanTxt(okRow.querySelector('.en')):(sol?cleanTxt(sol.querySelector('.en')||sol.querySelector('.step')):'');
+    var whyAr=okRow?(cleanTxt(okRow.querySelector('.eg'))||cleanTxt(okRow.querySelector('.tr'))):(sol?(cleanTxt(sol.querySelector('.eg'))||cleanTxt(sol.querySelector('.tr'))):'');
+    whyAr=whyAr.replace(/^↳\s*/,'');
+    var panel=mk('div','whyhow');
+    panel.appendChild(mk('h5','','💡 ليه وإزاي؟ · Why & how'));
+    var en=mk('p','wh-en',null,'ltr');
+    en.appendChild(mk('b','tag','Why: '));
+    en.appendChild(document.createTextNode(whyEn||('The answer is "'+answer+'".')));
+    en.appendChild(document.createElement('br'));
+    en.appendChild(mk('b','tag','How: '));
+    en.appendChild(document.createTextNode(t.howEn));
+    panel.appendChild(en);
+    var ar=mk('p','wh-ar',null,'rtl');
+    ar.appendChild(mk('b','tag','ليه: '));
+    ar.appendChild(document.createTextNode(whyAr||('الإجابة الصح هي «'+answer+'» زي ما هي مكتوبة فوق.')));
+    ar.appendChild(document.createElement('br'));
+    ar.appendChild(mk('b','tag','إزاي: '));
+    ar.appendChild(document.createTextNode(t.howAr));
+    panel.appendChild(ar);
+    var btn=mk('button','idk-btn','مفهمتش 🤔 اديني مثال');btn.type='button';
+    btn.setAttribute('aria-expanded','false');
+    var ex=mk('div','example');
+    ex.appendChild(mk('h6','','📌 مثال يقرّب الفكرة · Example'));
+    ex.appendChild(mk('p','ex-en',t.exEn,'ltr'));
+    ex.appendChild(mk('p','ex-ar',t.exAr,'rtl'));
+    if(answer)ex.appendChild(mk('p','ex-tie','اربطها بالسؤال ده: الصح هنا «'+answer+'» — طبّق نفس الفكرة عليه وهتلاقيها ماشية.','rtl'));
+    btn.onclick=function(){
+      var open=ex.classList.toggle('open');
+      btn.textContent=open?'فهمت خلاص ✓ اخفي المثال':'مفهمتش 🤔 اديني مثال';
+      btn.setAttribute('aria-expanded',open?'true':'false');
+    };
+    panel.appendChild(btn);panel.appendChild(ex);
+    var anchor=card.querySelector('.why')||sol;
+    if(anchor)anchor.parentNode.insertBefore(panel,anchor);
+    else card.appendChild(panel);
+  });
+});
+</script>
+
+<script>
+/* ===== v4: exams — name is mandatory before starting and shown in the result ===== */
+var EXAM_MODES={
+  quick:{label:'اختبار سريع',count:10,mins:10},
+  full:{label:'اختبار شامل',count:30,mins:30},
+  final:{label:'محاكاة الفاينال',count:50,mins:60}
+};
+var selectedMode='quick',exam=null,examPool=null,finishWarned=false,cancelWarned=false;
+function buildPool(){
+  if(examPool)return examPool;
+  examPool=[];
+  document.querySelectorAll('.q').forEach(function(card,qi){
+    var optsEl=card.querySelector('.opts');if(!optsEl)return;
+    var ok=card.querySelector('.why-row.ok');
+    examPool.push({
+      qi:qi,
+      q:cleanTxt(card.querySelector('.q-en')),
+      src:cleanTxt(card.querySelector('.src')),
+      answer:cleanTxt(card.querySelector('.answer')).replace(/^✓\s*/,''),
+      whyEn:ok?cleanTxt(ok.querySelector('.en')):'',
+      whyAr:ok?(cleanTxt(ok.querySelector('.eg'))||cleanTxt(ok.querySelector('.tr'))).replace(/^↳\s*/,''):'',
+      opts:Array.prototype.map.call(optsEl.querySelectorAll('.opt'),function(o){
+        return {en:cleanTxt(o.querySelector('.opt-en')),correct:o.classList.contains('correct')};
+      })
+    });
+  });
+  return examPool;
+}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function validName(v){v=(v||'').trim();return v.length>=2&&/[A-Za-z\u0600-\u06FF]/.test(v)}
+function checkName(){
+  var input=document.getElementById('studentName'),btn=document.getElementById('startExamBtn');
+  if(!input||!btn)return false;
+  var ok=validName(input.value);
+  btn.disabled=!ok;
+  if(ok){input.classList.remove('err');document.getElementById('nameErr').textContent=''}
+  return ok;
+}
+function selectMode(btn){
+  selectedMode=btn.dataset.mode;
+  document.querySelectorAll('.mode').forEach(function(m){m.classList.toggle('on',m===btn)});
+  var m=EXAM_MODES[selectedMode];
+  document.getElementById('startExamBtn').textContent='ابدأ '+m.label+' ('+m.count+' سؤال · '+m.mins+' دقيقة) 📝';
+  checkName();
+}
+function saveLive(){
+  try{
+    if(!exam){localStorage.removeItem('cyber-security-exam-live');return}
+    localStorage.setItem('cyber-security-exam-live',JSON.stringify({
+      name:exam.name,modeId:exam.modeId,items:exam.items,answers:exam.answers,
+      cur:exam.cur,startedAt:exam.startedAt,endsAt:exam.endsAt}));
+  }catch(e){}
+}
+function startExam(){
+  var input=document.getElementById('studentName');
+  if(!validName(input.value)){
+    input.classList.add('err');
+    document.getElementById('nameErr').textContent='⚠️ لازم تكتب اسمك الأول — الاختبار مش هيبدأ منغير اسم، والاسم هيظهر في النتيجة.';
+    input.focus();toast('اكتب اسمك الأول ✍️');return;
+  }
+  var name=input.value.trim(),mode=EXAM_MODES[selectedMode],pool=buildPool();
+  try{localStorage.setItem('cyber-security-student-name',name)}catch(e){}
+  var idx=shuffle(pool.map(function(_,i){return i})).slice(0,Math.min(mode.count,pool.length));
+  exam={name:name,modeId:selectedMode,cur:0,answers:{},startedAt:Date.now(),
+    endsAt:Date.now()+mode.mins*60000,
+    items:idx.map(function(pi){return {pi:pi,order:shuffle(pool[pi].opts.map(function(_,i){return i}))}})};
+  finishWarned=false;cancelWarned=false;saveLive();renderExam();startTimer();
+  toast('بالتوفيق يا '+name+' 💪');
+}
+function startTimer(){
+  stopTimer();
+  exam.timerId=setInterval(function(){
+    var left=exam.endsAt-Date.now(),el=document.getElementById('examTimer');
+    if(left<=0){submitExam(true);return}
+    if(el){var s=Math.ceil(left/1000);
+      el.textContent='⏱️ '+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+      el.classList.toggle('low',s<=60)}
+  },500);
+}
+function stopTimer(){if(exam&&exam.timerId){clearInterval(exam.timerId);exam.timerId=null}}
+function answeredCount(){return Object.keys(exam.answers).length}
+function renderExam(){
+  var home=document.getElementById('examHome');if(home)home.style.display='none';
+  var area=document.getElementById('examArea'),pool=buildPool(),mode=EXAM_MODES[exam.modeId];
+  var item=exam.items[exam.cur],q=pool[item.pi],total=exam.items.length;
+  area.innerHTML='';
+  var top=mk('div','exam-top');
+  top.appendChild(mk('span','exam-who','👤 '+exam.name));
+  var timer=mk('span','','⏱️ --:--');timer.id='examTimer';top.appendChild(timer);
+  var prog=mk('div','exam-prog');var fill=document.createElement('i');
+  fill.style.width=Math.round(answeredCount()*100/total)+'%';prog.appendChild(fill);top.appendChild(prog);
+  top.appendChild(mk('span','','جاوبت '+answeredCount()+' من '+total));
+  var cancel=mk('button','chip','إلغاء الاختبار');cancel.type='button';
+  cancel.onclick=function(){
+    if(!cancelWarned){cancelWarned=true;cancel.textContent='متأكد؟ دوس تاني للإلغاء';return}
+    stopTimer();exam=null;saveLive();renderExamHome();toast('اتلغى الاختبار');
+  };
+  top.appendChild(cancel);area.appendChild(top);
+  var card=mk('div','exam-q');
+  card.appendChild(mk('div','src','سؤال '+(exam.cur+1)+' من '+total+' · '+mode.label+(q.src?' · '+q.src:'')));
+  card.appendChild(mk('p','q-en',q.q,'ltr'));
+  var opts=mk('div','opts');
+  item.order.forEach(function(oi,pos){
+    var o=q.opts[oi];
+    var b=mk('button','opt exam-opt'+(exam.answers[exam.cur]===oi?' sel':''));b.type='button';
+    b.appendChild(mk('span','opt-letter','ABCD'[pos]));
+    var main=mk('span','opt-main');main.appendChild(mk('span','opt-en',o.en,'ltr'));b.appendChild(main);
+    b.onclick=function(){exam.answers[exam.cur]=oi;finishWarned=false;saveLive();renderExam()};
+    opts.appendChild(b);
+  });
+  card.appendChild(opts);
+  var nav=mk('div','exam-nav');
+  var prev=mk('button','','→ اللي قبله');prev.type='button';prev.disabled=exam.cur===0;
+  prev.onclick=function(){exam.cur--;finishWarned=false;saveLive();renderExam()};
+  var next=mk('button','','اللي بعده ←');next.type='button';next.disabled=exam.cur===total-1;
+  next.onclick=function(){exam.cur++;finishWarned=false;saveLive();renderExam()};
+  var fin=mk('button','finish'+(finishWarned?' warn':''),finishWarned?('لسه '+(total-answeredCount())+' منغير إجابة — دوس تاني للتسليم'):'سلّم الاختبار ✓');
+  fin.type='button';fin.onclick=finishExam;
+  nav.appendChild(prev);nav.appendChild(next);nav.appendChild(fin);card.appendChild(nav);
+  var grid=mk('div','qgrid');
+  exam.items.forEach(function(_,i){
+    var g=mk('button',(exam.answers[i]!==undefined?'answered ':'')+(i===exam.cur?'cur':''),String(i+1));
+    g.type='button';g.onclick=function(){exam.cur=i;finishWarned=false;saveLive();renderExam()};
+    grid.appendChild(g);
+  });
+  card.appendChild(grid);area.appendChild(card);
+}
+function finishExam(){
+  var left=exam.items.length-answeredCount();
+  if(left>0&&!finishWarned){finishWarned=true;renderExam();toast('لسه '+left+' سؤال منغير إجابة');return}
+  submitExam(false);
+}
+function gradeOf(pct){
+  if(pct>=90)return 'ممتاز 🏆';if(pct>=80)return 'جيد جدًا 🌟';
+  if(pct>=65)return 'جيد 👍';if(pct>=50)return 'مقبول — راجع الغلطات تحت';
+  return 'محتاج مراجعة — راجع الغلطات وحاول تاني 💪';
+}
+function fmtSecs(s){return Math.floor(s/60)+' دقيقة و '+(s%60)+' ثانية'}
+function submitExam(expired){
+  if(!exam)return;
+  stopTimer();
+  var pool=buildPool(),mode=EXAM_MODES[exam.modeId],total=exam.items.length,score=0;
+  exam.items.forEach(function(item,i){
+    var picked=exam.answers[i];
+    if(picked!==undefined&&pool[item.pi].opts[picked].correct)score++;
+  });
+  var pct=Math.round(score*100/total);
+  var secs=Math.max(0,Math.round((Math.min(Date.now(),exam.endsAt)-exam.startedAt)/1000));
+  var result={name:exam.name,mode:mode.label,score:score,total:total,pct:pct,
+    grade:gradeOf(pct),secs:secs,expired:!!expired,date:new Date().toISOString()};
+  try{
+    var hist=JSON.parse(localStorage.getItem('cyber-security-exams')||'[]');
+    hist.unshift(result);localStorage.setItem('cyber-security-exams',JSON.stringify(hist.slice(0,20)));
+  }catch(e){}
+  var doneExam=exam;exam=null;saveLive();
+  renderResult(result,doneExam);
+  toast(expired?'الوقت خلص — اتسلّم الاختبار':'اتسلّم الاختبار ✓');
+}
+function renderResult(r,doneExam){
+  var home=document.getElementById('examHome');if(home)home.style.display='none';
+  var area=document.getElementById('examArea'),pool=buildPool();
+  area.innerHTML='';
+  var card=mk('div','result-card');
+  card.appendChild(mk('div','','📝 نتيجة '+r.mode+' — Cyber Security'));
+  card.appendChild(mk('div','r-name',r.name));
+  card.appendChild(mk('div','r-score',r.score+' / '+r.total));
+  card.appendChild(mk('div','r-grade',r.pct+'% · '+r.grade));
+  card.appendChild(mk('p','result-meta','الوقت: '+fmtSecs(r.secs)+(r.expired?' · الوقت خلص واتسلّم تلقائيًا':'')+' · '+new Date(r.date).toLocaleString('ar-EG')));
+  card.appendChild(mk('p','result-meta','By Eng. Moataz Mohamed'));
+  var row=mk('div','printrow');row.style.justifyContent='center';
+  var again=mk('button','chip','🔁 اختبار جديد');again.type='button';
+  again.onclick=function(){renderExamHome()};
+  var copy=mk('button','chip','📋 انسخ النتيجة');copy.type='button';
+  copy.onclick=function(){
+    var text='📝 نتيجة '+r.mode+' — Cyber Security\nالاسم: '+r.name+'\nالنتيجة: '+r.score+'/'+r.total+' ('+r.pct+'%) · '+r.grade+'\nالوقت: '+fmtSecs(r.secs)+'\nBy Eng. Moataz Mohamed';
+    function done(){toast('اتنسخت النتيجة 📋')}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done,function(){fallbackCopy(text);done()});
+    else{fallbackCopy(text);done()}
+  };
+  var print=mk('button','chip','🖨️ اطبع النتيجة والمراجعة');print.type='button';
+  print.onclick=function(){window.print()};
+  row.appendChild(again);row.appendChild(copy);row.appendChild(print);card.appendChild(row);
+  area.appendChild(card);
+  area.appendChild(mk('h3','','🔍 مراجعة إجاباتك — ليه وإزاي بالعربي والإنجليزي'));
+  doneExam.items.forEach(function(item,i){
+    var q=pool[item.pi],picked=doneExam.answers[i];
+    var isRight=picked!==undefined&&q.opts[picked].correct;
+    var el=mk('div','review-item '+(isRight?'ok':'bad'));
+    el.appendChild(mk('div','verdict',(isRight?'✅ صح':'❌ غلط')+' · سؤال '+(i+1)+(q.src?' · '+q.src:'')));
+    el.appendChild(mk('p','q-en',q.q,'ltr'));
+    el.appendChild(mk('p','','إجابتك: '+(picked!==undefined?q.opts[picked].en:'— ما جاوبتش —'),'rtl'));
+    var ans=mk('div','answer','✓ '+q.answer,'ltr');el.appendChild(ans);
+    el.appendChild(buildWhyHow(el,q));
+    area.appendChild(el);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function fallbackCopy(text){
+  var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);
+  ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();
+}
+function buildWhyHow(el,q){
+  var t=topicFor(el);
+  var panel=mk('div','whyhow');
+  panel.appendChild(mk('h5','','💡 ليه وإزاي؟ · Why & how'));
+  var en=mk('p','wh-en',null,'ltr');
+  en.appendChild(mk('b','tag','Why: '));
+  en.appendChild(document.createTextNode(q.whyEn||('The answer is "'+q.answer+'".')));
+  en.appendChild(document.createElement('br'));
+  en.appendChild(mk('b','tag','How: '));
+  en.appendChild(document.createTextNode(t.howEn));panel.appendChild(en);
+  var ar=mk('p','wh-ar',null,'rtl');
+  ar.appendChild(mk('b','tag','ليه: '));
+  ar.appendChild(document.createTextNode(q.whyAr||('الإجابة الصح هي «'+q.answer+'».')));
+  ar.appendChild(document.createElement('br'));
+  ar.appendChild(mk('b','tag','إزاي: '));
+  ar.appendChild(document.createTextNode(t.howAr));panel.appendChild(ar);
+  var btn=mk('button','idk-btn','مفهمتش 🤔 اديني مثال');btn.type='button';
+  var ex=mk('div','example');
+  ex.appendChild(mk('h6','','📌 مثال يقرّب الفكرة · Example'));
+  ex.appendChild(mk('p','ex-en',t.exEn,'ltr'));
+  ex.appendChild(mk('p','ex-ar',t.exAr,'rtl'));
+  ex.appendChild(mk('p','ex-tie','اربطها بالسؤال ده: الصح هنا «'+q.answer+'».','rtl'));
+  btn.onclick=function(){
+    var open=ex.classList.toggle('open');
+    btn.textContent=open?'فهمت خلاص ✓ اخفي المثال':'مفهمتش 🤔 اديني مثال';
+  };
+  panel.appendChild(btn);panel.appendChild(ex);
+  return panel;
+}
+function renderExamHome(){
+  var home=document.getElementById('examHome');if(home)home.style.display='';
+  var area=document.getElementById('examArea');
+  if(area)area.innerHTML='';
+  renderHistory();renderResume();checkName();
+}
+function renderResume(){
+  var box=document.getElementById('resumeBox');if(!box)return;
+  box.innerHTML='';box.className='';
+  var live=null;try{live=JSON.parse(localStorage.getItem('cyber-security-exam-live')||'null')}catch(e){}
+  if(!live||exam)return;
+  box.className='resume-box';
+  var expired=Date.now()>live.endsAt;
+  box.appendChild(mk('p','','⏸️ عندك '+(EXAM_MODES[live.modeId]?EXAM_MODES[live.modeId].label:'اختبار')+' '+(expired?'وقته خلص':'شغال')+' باسم «'+live.name+'» — جاوبت '+Object.keys(live.answers||{}).length+' من '+live.items.length+'.'));
+  var b=mk('button','chip',expired?'شوف النتيجة':'كمّل الاختبار');b.type='button';
+  b.onclick=function(){
+    exam={name:live.name,modeId:live.modeId,items:live.items,answers:live.answers||{},
+      cur:live.cur||0,startedAt:live.startedAt,endsAt:live.endsAt};
+    finishWarned=false;cancelWarned=false;box.innerHTML='';box.className='';
+    if(Date.now()>exam.endsAt)submitExam(true);
+    else{renderExam();startTimer()}
+  };
+  box.appendChild(b);
+}
+function renderHistory(){
+  var box=document.getElementById('examHistory');if(!box)return;
+  var hist=[];try{hist=JSON.parse(localStorage.getItem('cyber-security-exams')||'[]')}catch(e){}
+  box.innerHTML='';
+  if(!hist.length){box.appendChild(mk('p','result-meta','لسه مفيش نتائج محفوظة على الجهاز ده.'));return}
+  hist.forEach(function(r){
+    var row=mk('div','hist-item');
+    row.appendChild(mk('b','',r.name));
+    row.appendChild(mk('span','',r.mode+' · '+new Date(r.date).toLocaleDateString('ar-EG')));
+    row.appendChild(mk('span','h-score',r.score+'/'+r.total+' · '+r.pct+'%'));
+    box.appendChild(row);
+  });
+  var clear=mk('button','chip','امسح سجل النتائج');clear.type='button';
+  clear.onclick=function(){try{localStorage.removeItem('cyber-security-exams')}catch(e){}renderHistory();toast('اتمسح السجل')};
+  box.appendChild(clear);
+}
+document.addEventListener('DOMContentLoaded',function(){
+  var input=document.getElementById('studentName');
+  if(input){
+    try{input.value=localStorage.getItem('cyber-security-student-name')||''}catch(e){}
+    input.addEventListener('input',checkName);
+    input.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();startExam()}});
+  }
+  renderExamHome();
 });
 </script>
 
