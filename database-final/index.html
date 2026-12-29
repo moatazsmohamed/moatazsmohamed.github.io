@@ -140,6 +140,24 @@ body.dark pre{background:#07182E;color:#8FE3FF}
 body.dark .box{color:#07182E}
 @media print{#dock,#toast,#scrollbar,nav#tabs,.toolbar,#tools,.roadmap,.brandtools{display:none!important}body{background:#fff}}
 </style>
+
+<style id="qaeda-v4-css">
+.whyhow{margin-top:16px;border:3px solid var(--ink);border-radius:20px;overflow:hidden;background:#fff}
+.whyhow .wh-head{background:#07182E;color:#8FE3FF;font-weight:1000;padding:10px 16px;font-size:18px}
+.whyhow .wh-body{padding:14px 16px;line-height:1.9;font-weight:700}
+.whyhow .wh-body h4{margin:10px 0 4px;font-size:17px}
+.whyhow ol{margin:4px 0;padding-inline-start:22px}
+.whyhow .enbox{background:#EAF4FF;border:2px dashed #07182E;border-radius:14px;padding:10px 14px;margin-top:10px}
+body.dark .whyhow{background:#12263F;color:#EAF4FF}
+body.dark .whyhow .enbox{background:#1B3556}
+#notUnderstand{font:inherit;font-weight:1000;background:#FF6B4A;color:#fff;border:2.5px solid #000;border-radius:999px;padding:11px 20px;box-shadow:3px 3px 0 #000;cursor:pointer;margin:14px 16px 16px}
+#notUnderstand:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
+.examplebox{display:none;margin:0 16px 16px;background:#FFF3C4;border:2.5px dashed var(--ink);border-radius:16px;padding:13px 16px;line-height:1.9;font-weight:800}
+.examplebox.show{display:block}
+body.dark .examplebox{background:#3A3413;color:#FFF3C4}
+.examplebox .exen{background:#ffffff88;border-radius:12px;padding:8px 12px;margin-top:8px}
+body.dark .examplebox .exen{background:#00000033}
+</style>
 </head><body><div class="wrap">
 <div class="brandbar"><div class="logo"><span class="logomark"><svg width="34" height="34" viewBox="0 0 100 100"><ellipse cx="50" cy="26" rx="32" ry="13" fill="#07182E"/><path d="M18 26v44c0 8 14 14 32 14s32-6 32-14V26" fill="none" stroke="#07182E" stroke-width="8"/><path d="M18 48c0 8 14 14 32 14s32-6 32-14" fill="none" stroke="#07182E" stroke-width="6"/></svg></span><span><span class="logoname">QAEDA<b>.db</b></span><span class="logotag">قاعدة · Database Final</span></span></div><span class="brandby">By Eng. Moataz Mohamed</span></div>
 <header><div class="identity"><span class="made">By Eng. Moataz Mohamed</span><span class="badge">Second-Year IT</span><span class="badge alt">Database Final</span></div>
@@ -577,6 +595,98 @@ document.addEventListener('keydown',function(e){
 });
 
 decorate();
+})();
+</script>
+
+<script id="qaeda-v4">
+(function(){
+"use strict";
+function esc2(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+
+/* topic bank: keyword -> label + concrete example (AR + EN) */
+var TOPICS=[
+[/normal|1NF|2NF|3NF|anomal|redundan|dependenc/i,'Normalization','جدول طلبات فيه اسم العميل مكرر في كل طلب: لو العميل غيّر رقمه هنعدّل 100 صف وممكن ننسى واحد. الحل: جدول Customers لوحده وجدول Orders فيه CustomerID بس.','An Orders table repeating the customer name on every row: changing a phone number means editing 100 rows. Fix: a separate Customers table, and Orders keeps only CustomerID.'],
+[/primary key|\bPK\b|unique.*identif|candidate key|distinguish/i,'Primary Key','في جدول Students، الـStudentID = 101 لطالب واحد بس ومبيتكررش ومبيبقاش فاضي، فهو الـPK. الاسم مينفعش لأن اتنين ممكن اسمهم أحمد.','In Students, StudentID 101 belongs to one student only, never repeats and is never empty — that is the PK. Name cannot be, because two students can both be Ahmed.'],
+[/foreign key|\bFK\b|referential/i,'Foreign Key','جدول Appointments فيه DoctorID = 7، والرقم ده بيشاور على صف الدكتور رقم 7 في جدول Doctors. لو الدكتور مش موجود أصلًا، قاعدة البيانات ترفض الحجز.','Appointments.DoctorID = 7 points to doctor row 7 in Doctors. If that doctor does not exist, the database rejects the appointment.'],
+[/\bJOIN\b|inner|outer join/i,'JOIN','عايز اسم الطالب واسم الكورس: الاسم في Students والكورس في Courses، فبنعمل JOIN على StudentID المشترك عشان نجمعهم في نتيجة واحدة.','You want student name + course name: names live in Students, courses in Courses, so JOIN on the shared StudentID to combine them.'],
+[/COUNT|SUM|AVG|aggregate|GROUP BY|HAVING/i,'Aggregates','COUNT(*) بيعد كل الصفوف، لكن COUNT(Discount) بينطط الصفوف اللي Discount فيها NULL. عشان كده النتيجتين ممكن يختلفوا.','COUNT(*) counts every row, but COUNT(Discount) skips rows where Discount is NULL — so the two results can differ.'],
+[/NULL|COALESCE|missing value/i,'NULL','طالب لسه مخدش درجة: درجته NULL يعني «مش معروفة»، مش صفر. وحساب زي NULL + 10 نتيجته NULL، فبنستخدم COALESCE(Grade,0).','A student with no grade yet has Grade = NULL, meaning unknown — not zero. NULL + 10 is NULL, so we use COALESCE(Grade, 0).'],
+[/SELECT|WHERE|ORDER BY|DISTINCT|TOP|query|SQL/i,'SQL Query','SELECT Name FROM Students WHERE Age > 20 ORDER BY Name; يعني: هات الاسم بس، من الطلبة اللي سنهم أكبر من 20، ورتبهم أبجديًا.','SELECT Name FROM Students WHERE Age > 20 ORDER BY Name; means: take only Name, from students older than 20, sorted alphabetically.'],
+[/CREATE|ALTER|DROP|DDL|DML|INSERT|UPDATE|DELETE|GRANT|transaction|COMMIT|ROLLBACK/i,'SQL Families','CREATE TABLE بيبني الهيكل (DDL)، وINSERT بيحط بيانات جواه (DML)، وGRANT بيدي صلاحية (DCL). كل أمر له عيلة حسب وظيفته.','CREATE TABLE builds structure (DDL), INSERT puts data in (DML), GRANT gives permission (DCL). Each command belongs to a family by its job.'],
+[/ERD|entity|relationship|cardinality|crow|many.to.many|M:N|junction/i,'ERD & Relationships','طالب بياخد كورسات كتير وكورس فيه طلبة كتير = M:N، فبنعمل جدول وسيط Enrollment فيه StudentID وCourseID والـGrade.','A student takes many courses and a course has many students = M:N, so we add a junction table Enrollment with StudentID, CourseID and Grade.'],
+[/VARCHAR|CHAR|NVARCHAR|DECIMAL|INT|BLOB|data type|TEXT|BOOLEAN|DATE|TIMESTAMP/i,'Data Types','رقم التليفون 01001234567 لو اتخزن كرقم هيضيع الصفر اللي في الأول، فبيتخزن VARCHAR. والسعر DECIMAL عشان الفلوس محتاجة دقة.','Phone 01001234567 stored as a number loses its leading zero, so store it as VARCHAR. Money uses DECIMAL for exact precision.'],
+[/bit|byte|kilobyte|megabyte|gigabyte|storage|binary/i,'Storage Units','حرف واحد = 1 Byte، وكلمة من 5 حروف = 5 Bytes تقريبًا. و1024 Byte = 1 KB لأن الكمبيوتر بيعد Binary.','One character = 1 byte, a 5-letter word ≈ 5 bytes. And 1024 bytes = 1 KB because computers count in binary.'],
+[/DBMS|database system|schema|metadata|data dictionary/i,'DBMS','الـDatabase هي البيانات نفسها، والـDBMS هو البرنامج اللي بيديرها زي MySQL أو SQL Server — زي الفرق بين الكتب وأمين المكتبة.','The database is the data itself; the DBMS is the program managing it, like MySQL — the difference between books and the librarian.'],
+[/index|B-tree|search.*fast|performance/i,'Indexes','من غير Index البحث عن طالب بيلف على كل الصفوف، وبالـIndex بيروح لمكانه على طول — زي فهرس الكتاب بدل ما تقرأ كل الصفحات.','Without an index, finding a student scans every row; with one it jumps straight there — like a book index instead of reading every page.'],
+[/view|stored procedure|trigger|cursor/i,'Views & Procedures','View باسم ActiveStudents بيوريك الطلبة الحاليين بس من غير ما يخزن نسخة جديدة من البيانات — نافذة على الجدول مش جدول جديد.','A view ActiveStudents shows only current students without storing a copy — a window on the table, not a new table.'],
+[/backup|recovery|security|permission|encrypt|integrity|constraint|CHECK|UNIQUE|NOT NULL/i,'Integrity & Security','قيد CHECK (Age >= 0) بيمنع إدخال سن سالب من الأساس، فالبيانات الغلط متدخلش أصلًا بدل ما نصلحها بعدين.','A CHECK (Age >= 0) constraint blocks a negative age at entry, so bad data never gets in instead of being fixed later.'],
+[/field|record|table|row|column|attribute|tuple|relation/i,'Tables','جدول Students: كل صف طالب واحد (Record)، وكل عمود معلومة عنه زي الاسم والسن (Field).','In Students, each row is one student (record) and each column is one fact about them, like name or age (field).'],
+[/tier|client|server|architecture|JSON|validation|frontend|backend|API/i,'3-Tier Architecture','المتصفح (Tier 1) بيرسم الشاشة وبيتحقق بسرعة من الإدخال عشان تجربة المستخدم، والسيرفر (Tier 2) بيعالج وبيبني JSON، وقاعدة البيانات (Tier 3) بتخزن. التحقق الحقيقي لازم يتعاد على السيرفر.','The browser (Tier 1) renders and validates quickly for UX, the server (Tier 2) processes and builds JSON, and the database (Tier 3) stores. Real validation must be repeated on the server.'],
+[/GEOMETRY|GEOGRAPHY|spatial|coordinates|map/i,'Spatial Types','موقع فرع على الخريطة بيتخزن GEOMETRY/GEOGRAPHY كنقطة بإحداثيات، فتقدر تسأل: إيه أقرب فرع ليا؟ بدل ما تخزن خط طول وعرض كنص.','A branch location is stored as GEOMETRY/GEOGRAPHY coordinates, so you can query the nearest branch instead of storing latitude/longitude as text.'],
+[/data|information|knowledge/i,'Data vs Information','الأرقام 5 و9 و2 لوحدها Data، لكن «مبيعات الشهر زادت 20%» دي Information لأنها منظمة وليها معنى للقرار.','The numbers 5, 9, 2 alone are data; “sales rose 20% this month” is information because it is organized and meaningful.']
+];
+function topicOf(q){
+ var hay=(q.q||'')+' '+(q.ansText||'')+' '+(q.answer||'');
+ for(var i=0;i<TOPICS.length;i++)if(TOPICS[i][0].test(hay))return TOPICS[i];
+ return [null,'Database','فكر فيها بمثال صغير: اكتب جدول من 3 صفوف وطبّق الفكرة عليه بإيدك، هتلاقي الإجابة بقت واضحة.','Think of a tiny example: write a 3-row table and apply the idea by hand — the answer becomes obvious.'];
+}
+function panelHTML(q){
+ var t=topicOf(q),label=t[1];
+ var isEssay=q.type==='essay';
+ var ans=isEssay?'':(q.ansText||'');
+ var distractors='';
+ if(q.opts&&!isEssay){distractors=q.opts.filter(function(o,i){return i!==q.ans}).join(' · ')}
+ var arWhy=q.explain||'';
+ var enWhy=isEssay
+   ? 'The model answer above is built around “'+label+'”: state the definition first, then the key points in order, and finish with a short example. That structure is what earns full marks.'
+   : 'The correct answer is “'+ans+'” because the question is testing '+label+', and this option is the one that matches its definition exactly.'+(distractors?' The other options ('+distractors+') describe different concepts, so they do not fit what the question asks.':'');
+ var arHow=isEssay
+   ? '<ol><li>ابدأ بالتعريف في سطر واحد.</li><li>اذكر النقاط الأساسية بالترتيب زي الإجابة اللي فوق.</li><li>اختم بمثال صغير يثبت إنك فاهم.</li></ol>'
+   : '<ol><li>حدد الكلمة المفتاحية في السؤال — هنا الفكرة هي <b>'+label+'</b>.</li><li>افتكر تعريفها بالظبط قبل ما تبص على الاختيارات.</li><li>استبعد أي اختيار بيوصف مفهوم تاني.</li><li>اللي يفضل وبيطابق التعريف هو الصح: <b>'+esc2(ans)+'</b>.</li></ol>';
+ var enHow=isEssay
+   ? '<ol><li>Open with a one-line definition.</li><li>List the key points in order, as in the model answer.</li><li>Close with a small example.</li></ol>'
+   : '<ol><li>Spot the keyword — here the idea is <b>'+label+'</b>.</li><li>Recall its exact definition before reading the options.</li><li>Eliminate options that describe a different concept.</li><li>The one matching the definition is correct: <b>'+esc2(ans)+'</b>.</li></ol>';
+ return '<div class="whyhow"><div class="wh-head">🧠 ليه وإزاي؟ · Why &amp; How</div><div class="wh-body">'
+  +'<h4>ليه دي الإجابة؟</h4><div>'+esc2(arWhy)+'</div>'
+  +'<h4>إزاي تحلها في الامتحان؟</h4>'+arHow
+  +'<div class="enbox en"><h4>Why is this the answer?</h4><div>'+esc2(enWhy)+'</div>'
+  +'<h4>How to solve it in the exam</h4>'+enHow+'</div></div>'
+  +'<button id="notUnderstand" type="button">🙋 مفهمتش — اديني مثال</button>'
+  +'<div class="examplebox" id="exampleBox"><b>💡 مثال على '+label+':</b><div>'+esc2(t[2])+'</div>'
+  +'<div class="exen en"><b>Example:</b> '+esc2(t[3])+'</div>'
+  +'<div style="margin-top:8px">ارجع للسؤال تاني دلوقتي وحاول تشرح لنفسك ليه الإجابة صح بالمثال ده 👆</div></div></div>';
+}
+function wirePanel(root){
+ var btn=root.querySelector('#notUnderstand'),box=root.querySelector('#exampleBox');
+ if(btn&&box)btn.onclick=function(){box.classList.toggle('show');
+  btn.textContent=box.classList.contains('show')?'✅ فهمت — اخفي المثال':'🙋 مفهمتش — اديني مثال';
+  if(box.classList.contains('show'))box.scrollIntoView({behavior:'smooth',block:'nearest'})};
+}
+function isSolved(q){return mode==='solved'||picked[view][q.n]!==undefined||revealed[view][q.n]}
+var _r=render;
+render=function(){
+ _r();
+ var card=document.getElementById('qcard');if(!card||card.querySelector('.whyhow'))return;
+ var list=curList(),q=list[idx];if(!q||!isSolved(q))return;
+ var div=document.createElement('div');div.innerHTML=panelHTML(q);
+ card.appendChild(div.firstChild);wirePanel(card);
+};
+/* exam wrong-review panels too */
+var _f=finishExam;
+finishExam=function(auto){
+ var wasDone=exam&&exam.done;_f(auto);
+ if(wasDone||!exam||!exam.done)return;
+ var all=D.a.concat(D.c);
+ document.querySelectorAll('#exam-result .diagram').forEach(function(dg){
+  if(dg.querySelector('.whyhow'))return;
+  var qEl=dg.querySelector('.q');if(!qEl)return;
+  var q=all.find(function(x){return x.q===qEl.textContent.trim()});
+  if(!q)return;
+  var div=document.createElement('div');div.innerHTML=panelHTML(q);
+  dg.appendChild(div.firstChild);wirePanel(dg);
+ });
+};
+render();
 })();
 </script>
 </body></html>
