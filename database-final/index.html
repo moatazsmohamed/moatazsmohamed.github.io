@@ -335,6 +335,54 @@ body.dark #view-understand table.u-table td:first-child{background:#0B3350}
 body.dark #view-understand .u-mini{color:#A9C6DE}
 @media(max-width:640px){#view-understand .u-grid,#view-understand .u-check{grid-template-columns:1fr}#view-understand .u-map span{flex:1 1 27%;padding:9px 6px;font-size:14px}#view-understand table.u-table{min-width:560px;font-size:13.5px}}
 </style>
+<style id="qaeda-mobile-fix-v8">
+/* QAEDA-MOBILE-FIX-V8: no clipping at 390px */
+@media(max-width:480px){
+html,body{max-width:100%;overflow-x:clip}
+.wrap{width:100%;max-width:100%;padding:10px 10px 84px}
+.brandbar{top:8px;padding:8px 10px;gap:8px;border-radius:18px}
+.logo{min-width:0;gap:9px}.logomark{width:44px;height:44px;flex-basis:44px;border-radius:13px}
+.logoname{font-size:22px;white-space:nowrap}.logotag{font-size:11.5px;white-space:nowrap}
+.brandmotto,.brandby{display:none!important}
+header{padding:18px 14px 18px;border-radius:24px}
+.hero-grid{grid-template-columns:minmax(0,1fr);gap:18px}
+.hero-grid>*,.hero-visual>*,.stats>*,.roadmap>*{min-width:0}
+.identity{gap:6px}.made{font-size:12.5px;padding:6px 11px}.badge{font-size:10.5px;padding:6px 9px;letter-spacing:.7px}
+.kicker{margin-top:16px;font-size:13px}
+h1 .qaeda{font-size:clamp(46px,14.5vw,58px);letter-spacing:-1.5px}
+h1 .arbrand{font-size:clamp(22px,6.4vw,27px)}
+.brandline{white-space:normal;overflow:visible;overflow-wrap:anywhere;word-break:break-word;line-height:1.75;font-size:12.5px;padding:11px 12px}
+.sub{font-size:16px;line-height:1.85}
+.uni{padding:12px}.uni .en-name{font-size:16px;overflow-wrap:anywhere}.uni .ar-name{font-size:16px}.uni .prog{font-size:13px;overflow-wrap:anywhere}
+.hero-visual{width:100%;max-width:100%;gap:12px}
+.sqlwin,.minitable{transform:none;width:100%;max-width:100%}
+.sqlhead{padding:9px 12px;font-size:12px;overflow-wrap:anywhere}
+.sqlbody{padding:14px;font-size:13.5px;line-height:1.8;overflow-wrap:anywhere;word-break:break-word}
+.mt-row{grid-template-columns:46px minmax(0,1fr) auto;gap:8px;padding:10px 12px;font-size:13px}
+.mt-row span{min-width:0;overflow-wrap:anywhere}
+.chips{gap:6px}.chips span{font-size:12px;padding:6px 11px}
+.stats{grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.stat{padding:10px 6px;font-size:13px;overflow-wrap:anywhere}.stat b{font-size:21px}
+#dash{padding:11px}#dash .drow{gap:8px}
+.brandstrip{gap:8px;letter-spacing:1.4px;font-size:11.5px;padding:0 4px}
+.roadmap{gap:9px}.road{padding:14px 11px}.road h3{font-size:16.5px;overflow-wrap:anywhere}.road p{font-size:13px}
+nav#tabs{top:76px;border-radius:22px;padding:6px;gap:4px}
+.tab{padding:9px 11px;font-size:14px}
+.card,.diagram{max-width:100%;overflow-wrap:anywhere}
+.diagram{padding:14px 12px}
+pre,code{max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+pre{padding:12px;font-size:13px}
+table{max-width:100%;table-layout:fixed}
+th,td{padding:6px 5px;font-size:12px;overflow-wrap:anywhere;word-break:break-word}
+#view-understand .u-wrap{overflow-x:visible}
+#view-understand table.u-table{min-width:0;width:100%;font-size:12.5px}
+.flow{gap:6px}.flow .box{flex:1 1 38%;min-width:0;padding:9px 7px;overflow-wrap:anywhere}
+.flow .arr{font-size:19px}
+img,svg{max-width:100%}
+#dock{max-width:calc(100vw - 16px);flex-wrap:wrap;justify-content:center}
+#dock button{padding:8px 11px}
+}
+</style>
 </head><body><div class="wrap">
 <div class="brandbar"><div class="logo"><span class="logomark"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="qg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00C2FF"/><stop offset="1" stop-color="#00D9A6"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#qg)"/><ellipse cx="50" cy="27" rx="29" ry="12" fill="#04101F"/><path d="M21 27v38c0 7 13 12 29 12s29-5 29-12V27" fill="none" stroke="#04101F" stroke-width="8" stroke-linecap="round"/><path d="M21 46c0 7 13 12 29 12s29-5 29-12" fill="none" stroke="#04101F" stroke-width="6"/><path d="M62 70l14 14" stroke="#FFD23F" stroke-width="10" stroke-linecap="round"/></svg></span><span class="logotext"><span class="logoname">QAEDA<b>.db</b></span><span class="logotag">قاعدة · Database Final</span></span></div><span class="brandmotto">QUERY · LEARN · PASS</span><span class="brandby">By Eng. Moataz Mohamed</span></div>
 <header>
