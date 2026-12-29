@@ -1,0 +1,381 @@
+<!-- frag-maps: mind maps & diagrams — inline SVG only, no external links/images -->
+<style>
+.fm-svg{display:block;width:100%;height:auto;direction:ltr}
+.fm-svg text{font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;fill:#e6f4ff}
+.fm-t{font-size:15px;font-weight:800;fill:#7df3ff}
+.fm-s{font-size:11.5px;fill:#c8e6f5}
+.fm-m{font-size:11px;fill:#a9cbe0}
+.fm-g{fill:#8affd8}.fm-a{fill:#ffe9a8}.fm-r{fill:#ffb3b3}
+.fm-box{fill:rgba(0,50,75,.55);stroke:rgba(0,229,255,.55);stroke-width:1.4}
+.fm-boxg{fill:rgba(0,60,45,.5);stroke:rgba(0,255,170,.6);stroke-width:1.4}
+.fm-boxr{fill:rgba(70,20,30,.45);stroke:rgba(255,140,140,.6);stroke-width:1.4}
+.fm-line{stroke:rgba(0,229,255,.65);stroke-width:1.6;fill:none}
+.fm-lineg{stroke:rgba(0,255,170,.7);stroke-width:1.6;fill:none}
+.fm-liner{stroke:rgba(255,140,140,.75);stroke-width:1.6;fill:none;stroke-dasharray:5 4}
+.fm-cap{text-align:left;color:#eaf7ff;margin:10px 0 4px}
+.fm-eg{color:#8affd8;font-weight:600;margin:6px 0}
+</style>
+
+<!-- 1 · Full course map -->
+<section class="sec card"><div class="sec-head"><span class="badge">M1</span><h4><bdi class="lat">Cyber Security — the full course map</bdi></h4><button type="button" class="tr-btn" onclick="toggleTr(this)">ترجم</button></div><div class="sec-body">
+<svg class="fm-svg" viewBox="0 0 360 452" role="img" aria-label="Course map: six parts of Cyber Security">
+<defs><marker id="fm-ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#00e5ff"/></marker></defs>
+<rect x="80" y="6" width="200" height="52" rx="16" class="fm-boxg"/>
+<text x="180" y="30" text-anchor="middle" class="fm-t" font-size="17">🛡 Cyber Security</text>
+<text x="180" y="49" text-anchor="middle" class="fm-m">concepts · ciphers · attacks</text>
+<path d="M180 58 V76 M92 76 H268 M92 76 V92 M268 76 V92" class="fm-line"/>
+<g>
+<rect x="8" y="92" width="168" height="104" rx="14" class="fm-box"/>
+<text x="20" y="116" class="fm-t">1 · Security basics</text>
+<text x="20" y="137" class="fm-s">• computer security</text>
+<text x="20" y="155" class="fm-s">• CIA triad · privacy</text>
+<text x="20" y="173" class="fm-s">• threat vs attack</text>
+<text x="20" y="191" class="fm-s">• mechanism · service</text>
+<rect x="184" y="92" width="168" height="104" rx="14" class="fm-boxr"/>
+<text x="196" y="116" class="fm-t fm-r">2 · Attacks</text>
+<text x="196" y="137" class="fm-s">• passive: read + traffic</text>
+<text x="196" y="155" class="fm-s">• active: masquerade,</text>
+<text x="196" y="173" class="fm-s">  replay, modify, DoS</text>
+<text x="196" y="191" class="fm-s">• malware · phishing</text>
+<path d="M92 196 V212 M268 196 V212" class="fm-line"/>
+<rect x="8" y="212" width="168" height="104" rx="14" class="fm-box"/>
+<text x="20" y="236" class="fm-t">3 · Categories</text>
+<text x="20" y="257" class="fm-s">• network · application</text>
+<text x="20" y="275" class="fm-s">• information</text>
+<text x="20" y="293" class="fm-s">• operational</text>
+<text x="20" y="311" class="fm-s">• disaster recovery</text>
+<rect x="184" y="212" width="168" height="104" rx="14" class="fm-box"/>
+<text x="196" y="236" class="fm-t">4 · Crypto basics</text>
+<text x="196" y="257" class="fm-s">• plaintext · ciphertext</text>
+<text x="196" y="275" class="fm-s">• key · encipher/decipher</text>
+<text x="196" y="293" class="fm-s">• cryptanalysis</text>
+<text x="196" y="311" class="fm-s">• symmetric model</text>
+<path d="M92 316 V332 M268 316 V332" class="fm-line"/>
+<rect x="8" y="332" width="168" height="104" rx="14" class="fm-boxg"/>
+<text x="20" y="356" class="fm-t fm-g">5 · Classical ciphers</text>
+<text x="20" y="377" class="fm-s">• substitution</text>
+<text x="20" y="395" class="fm-s">• transposition</text>
+<text x="20" y="413" class="fm-s">• mono / poly / polygram</text>
+<text x="20" y="431" class="fm-s">• Caesar · Vigenère · Hill</text>
+<rect x="184" y="332" width="168" height="104" rx="14" class="fm-boxg"/>
+<text x="196" y="356" class="fm-t fm-g">6 · Prevention</text>
+<text x="196" y="377" class="fm-s">• firewall · antivirus</text>
+<text x="196" y="395" class="fm-s">• updates · patches</text>
+<text x="196" y="413" class="fm-s">• strong passwords + MFA</text>
+<text x="196" y="431" class="fm-s">• backups · recovery</text>
+</g>
+</svg>
+<p class="fm-cap" dir="ltr">The subject has <b>three core parts</b> for the final — introduction, classical encryption, attacks &amp; prevention — broken here into <b>six blocks</b>. Learn the six in order and you own the whole map before opening any lecture.</p>
+<div class="tr ar"><p>المادة ٣ أجزاء أساسية للفاينال: المقدمة، التشفير الكلاسيكي، والهجمات والوقاية — متقسمة هنا ٦ بلوكات: أساسيات الأمن، الهجمات، الفئات، أساسيات التشفير، الشفرات الكلاسيكية، الوقاية.</p><p class="fm-eg">مصري: لو حفظت الستة دول بالترتيب، عندك خريطة كاملة للمادة قبل ما تفتح أي محاضرة.</p></div>
+</div></section>
+
+<!-- 2 · CIA triad -->
+<section class="sec card"><div class="sec-head"><span class="badge">M2</span><h4><bdi class="lat">CIA triad — the three goals of security</bdi></h4><button type="button" class="tr-btn" onclick="toggleTr(this)">ترجم</button></div><div class="sec-body">
+<svg class="fm-svg" viewBox="0 0 360 348" role="img" aria-label="CIA triad triangle: confidentiality, integrity, availability">
+<path d="M180 84 L92 238 M180 84 L268 238 M92 238 H268" class="fm-line" stroke-width="2.4"/>
+<circle cx="180" cy="186" r="34" class="fm-boxg"/>
+<text x="180" y="182" text-anchor="middle" font-size="22">🛡</text>
+<text x="180" y="204" text-anchor="middle" class="fm-m fm-g">secure</text>
+<circle cx="180" cy="72" r="64" class="fm-box"/>
+<text x="180" y="46" text-anchor="middle" font-size="24">🔒</text>
+<text x="180" y="70" text-anchor="middle" class="fm-t">Confidentiality</text>
+<text x="180" y="89" text-anchor="middle" class="fm-m">no unauthorized eyes</text>
+<text x="180" y="106" text-anchor="middle" class="fm-s fm-g">→ ENCRYPTION</text>
+<circle cx="86" cy="262" r="64" class="fm-box"/>
+<text x="86" y="236" text-anchor="middle" font-size="24">✓</text>
+<text x="86" y="260" text-anchor="middle" class="fm-t">Integrity</text>
+<text x="86" y="279" text-anchor="middle" class="fm-m">changed only if authorized</text>
+<text x="86" y="296" text-anchor="middle" class="fm-s fm-g">→ HASHING</text>
+<circle cx="274" cy="262" r="64" class="fm-box"/>
+<text x="274" y="236" text-anchor="middle" font-size="24">⏱</text>
+<text x="274" y="260" text-anchor="middle" class="fm-t">Availability</text>
+<text x="274" y="279" text-anchor="middle" class="fm-m">works on time, for</text>
+<text x="274" y="296" text-anchor="middle" class="fm-s fm-g">authorized users</text>
+<text x="180" y="342" text-anchor="middle" class="fm-m">Computer security = protection giving all three, together</text>
+</svg>
+<p class="fm-cap" dir="ltr"><b>Confidentiality</b> = confidential information is not made available to unauthorized persons (achieved by <b>encryption</b>). <b>Integrity</b> = information and programs are changed only in a specified, authorized manner (achieved by <b>hashing</b>). <b>Availability</b> = systems work on time and service is provided to authorized users.</p>
+<div class="tr ar"><p>السرية: عدم إتاحة المعلومات السرية لغير المصرح لهم، وتتحقق بالتشفير. السلامة: المعلومات والبرامج لا تُغيَّر إلا بطريقة محددة ومصرح بها، وتتحقق بالتجزئة (hashing). الإتاحة: الأنظمة تعمل في وقتها وتُقدَّم الخدمة للمصرح لهم.</p><p class="fm-eg">مصري: تلات حاجات — سرية (تشفير)، سلامة (hashing)، وإتاحة (الخدمة شغالة). ولو نسيت واحدة، الأمن ناقص.</p></div>
+</div></section>
+
+<!-- 3 · Passive vs active -->
+<section class="sec card"><div class="sec-head"><span class="badge">M3</span><h4><bdi class="lat">Passive vs active attacks</bdi></h4><button type="button" class="tr-btn" onclick="toggleTr(this)">ترجم</button></div><div class="sec-body">
+<svg class="fm-svg" viewBox="0 0 360 356" role="img" aria-label="Passive attacks only read, active attacks change or block">
+<rect x="8" y="8" width="168" height="292" rx="16" class="fm-box"/>
+<text x="92" y="46" text-anchor="middle" font-size="30">👁</text>
+<text x="92" y="76" text-anchor="middle" class="fm-t" font-size="17">PASSIVE</text>
+<text x="92" y="96" text-anchor="middle" class="fm-m">the attacker only reads</text>
+<text x="22" y="130" class="fm-s">• release of message</text>
+<text x="22" y="148" class="fm-s">  contents</text>
+<text x="22" y="176" class="fm-s">• traffic analysis</text>
+<text x="22" y="204" class="fm-s fm-g">• NO alteration of data</text>
+<text x="22" y="232" class="fm-s fm-a">• very hard to detect</text>
+<text x="92" y="276" text-anchor="middle" class="fm-m">goal: confidentiality</text>
+<rect x="184" y="8" width="168" height="292" rx="16" class="fm-boxr"/>
+<text x="268" y="46" text-anchor="middle" font-size="30">⚡</text>
+<text x="268" y="76" text-anchor="middle" class="fm-t fm-r" font-size="17">ACTIVE</text>
+<text x="268" y="96" text-anchor="middle" class="fm-m">changes or blocks</text>
+<text x="198" y="130" class="fm-s">• masquerade</text>
+<text x="198" y="148" class="fm-m">  pretend to be another</text>
+<text x="198" y="176" class="fm-s">• replay</text>
+<text x="198" y="194" class="fm-m">  resend captured data</text>
+<text x="198" y="222" class="fm-s">• modification of message</text>
+<text x="198" y="250" class="fm-s">• denial of service (DoS)</text>
+<text x="268" y="276" text-anchor="middle" class="fm-m">goal: integrity + availability</text>
+<rect x="58" y="310" width="244" height="38" rx="19" class="fm-boxg"/>
+<text x="180" y="334" text-anchor="middle" class="fm-s fm-g">reads only? passive · touches it? active</text>
+</svg>
+<p class="fm-cap" dir="ltr"><b>Passive</b> attacks are unauthorized reading of a message and traffic analysis; they do not alter data and are very difficult to detect. <b>Active</b> attacks modify messages or files or deny service: masquerade, replay, modification, and denial of service by disabling or overloading the network.</p>
+<div class="tr ar"><p>الهجمات السلبية قراءة غير مصرح بها للرسالة وتحليل حركة المرور، ولا تغيّر البيانات ويصعب جدًا كشفها. أما النشطة فتعدّل الرسائل أو الملفات أو تمنع الخدمة: التمثيل (انتحال كيان آخر)، إعادة الإرسال، تعديل الرسالة، وحجب الخدمة بتعطيل الشبكة أو إثقالها.</p><p class="fm-eg">مصري: السلبي بيقرأ بس ومش بيغيّر حاجة وصعب تكتشفه. النشط بيغيّر أو يمنع: تمثيل، إعادة إرسال، تعديل، وحجب خدمة.</p></div>
+</div></section>
+
+<!-- 4 · Five categories -->
+<section class="sec card"><div class="sec-head"><span class="badge">M4</span><h4><bdi class="lat">The five categories of cyber security</bdi></h4><button type="button" class="tr-btn" onclick="toggleTr(this)">ترجم</button></div><div class="sec-body">
+<svg class="fm-svg" viewBox="0 0 360 392" role="img" aria-label="Five categories: network, application, information, operational, disaster recovery">
+<g>
+<rect x="8" y="8" width="344" height="64" rx="14" class="fm-box"/>
+<circle cx="42" cy="40" r="20" class="fm-boxg"/><text x="42" y="47" text-anchor="middle" font-size="18">🌐</text>
+<text x="74" y="34" class="fm-t">1 · Network security</text>
+<text x="74" y="55" class="fm-s">protects the network from intruders</text>
+<rect x="8" y="82" width="344" height="64" rx="14" class="fm-box"/>
+<circle cx="42" cy="114" r="20" class="fm-boxg"/><text x="42" y="121" text-anchor="middle" font-size="18">📱</text>
+<text x="74" y="108" class="fm-t">2 · Application security</text>
+<text x="74" y="129" class="fm-s">keeps apps threat-free — starts in design</text>
+<rect x="8" y="156" width="344" height="64" rx="14" class="fm-box"/>
+<circle cx="42" cy="188" r="20" class="fm-boxg"/><text x="42" y="195" text-anchor="middle" font-size="18">🗄</text>
+<text x="74" y="182" class="fm-t">3 · Information security</text>
+<text x="74" y="203" class="fm-s">protects data in storage and in transit</text>
+<rect x="8" y="230" width="344" height="64" rx="14" class="fm-box"/>
+<circle cx="42" cy="262" r="20" class="fm-boxg"/><text x="42" y="269" text-anchor="middle" font-size="18">⚙</text>
+<text x="74" y="256" class="fm-t">4 · Operational security</text>
+<text x="74" y="277" class="fm-s">processes for handling data assets</text>
+<rect x="8" y="304" width="344" height="64" rx="14" class="fm-boxg"/>
+<circle cx="42" cy="336" r="20" class="fm-box"/><text x="42" y="343" text-anchor="middle" font-size="18">♻</text>
+<text x="74" y="330" class="fm-t fm-g">5 · Disaster recovery</text>
+<text x="74" y="351" class="fm-s">how you respond &amp; restore after an incident</text>
+</g>
+<text x="180" y="386" text-anchor="middle" class="fm-m">network → application → information → operational → recovery</text>
+</svg>
+<p class="fm-cap" dir="ltr">Five categories, in order: <b>network</b> security, <b>application</b> security (begins in the design), <b>information</b> security (data in storage and in transit), <b>operational</b> security, and <b>disaster recovery</b> &amp; business continuity.</p>
+<div class="tr ar"><p>الخمس فئات بالترتيب: أمن الشبكة، أمن التطبيقات (يبدأ من التصميم)، أمن المعلومات (البيانات في التخزين وأثناء النقل)، الأمن التشغيلي، والتعافي من الكوارث واستمرارية العمل. ملحوظة: بعض السلايدات تضيف سادسة — توعية المستخدم النهائي (end-user education).</p><p class="fm-eg">مصري: شبكة، تطبيقات، معلومات، تشغيل، تعافي — احفظها كده بالترتيب، ده سؤال امتحان جاهز.</p></div>
+</div></section>
+
+<!-- 5 · Cipher families -->
+<section class="sec card"><div class="sec-head"><span class="badge">M5</span><h4><bdi class="lat">Classical ciphers — substitution vs transposition</bdi></h4><button type="button" class="tr-btn" onclick="toggleTr(this)">ترجم</button></div><div class="sec-body">
+<svg class="fm-svg" viewBox="0 0 360 500" role="img" aria-label="Classical cipher family tree">
+<defs><marker id="fm-ar5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#00ffaa"/></marker></defs>
+<rect x="95" y="6" width="170" height="44" rx="14" class="fm-boxg"/>
+<text x="180" y="34" text-anchor="middle" class="fm-t fm-g" font-size="16">Classical cipher</text>
+<path d="M180 50 V68 M92 68 H268 M92 68 V84 M268 68 V84" class="fm-line"/>
+<rect x="8" y="84" width="168" height="52" rx="14" class="fm-box"/>
+<text x="92" y="108" text-anchor="middle" class="fm-t" font-size="16">SUBSTITUTION</text>
+<text x="92" y="127" text-anchor="middle" class="fm-m">replaces the letters</text>
+<rect x="184" y="84" width="168" height="52" rx="14" class="fm-box"/>
+<text x="268" y="108" text-anchor="middle" class="fm-t" font-size="16">TRANSPOSITION</text>
+<text x="268" y="127" text-anchor="middle" class="fm-m">reorders the letters</text>
+<path d="M92 136 V150" class="fm-line"/>
+<g>
+<rect x="8" y="150" width="168" height="76" rx="12" class="fm-box"/>
+<text x="20" y="172" class="fm-t">Monoalphabetic</text>
+<text x="20" y="192" class="fm-s">Caesar · ROT13 · Atbash</text>
+<text x="20" y="210" class="fm-s">Affine · Additive · Mult.</text>
+<rect x="8" y="234" width="168" height="64" rx="12" class="fm-box"/>
+<text x="20" y="256" class="fm-t">Polyalphabetic</text>
+<text x="20" y="276" class="fm-s">Vigenère (simple &amp; full)</text>
+<rect x="8" y="306" width="168" height="64" rx="12" class="fm-box"/>
+<text x="20" y="328" class="fm-t">Polygram</text>
+<text x="20" y="348" class="fm-s">Playfair · Hill</text>
+<rect x="8" y="378" width="168" height="64" rx="12" class="fm-box"/>
+<text x="20" y="400" class="fm-t">Homophonic</text>
+<text x="20" y="420" class="fm-s">one letter → several symbols</text>
+</g>
+<path d="M268 136 V150" class="fm-line"/>
+<rect x="184" y="150" width="168" height="148" rx="12" class="fm-boxg"/>
+<text x="268" y="176" text-anchor="middle" class="fm-t fm-g">same letters,</text>
+<text x="268" y="196" text-anchor="middle" class="fm-t fm-g">new order</text>
+<g font-size="15" font-weight="800" text-anchor="middle">
+<rect x="214" y="212" width="30" height="30" rx="7" class="fm-box"/><text x="229" y="233">H</text>
+<rect x="248" y="212" width="30" height="30" rx="7" class="fm-box"/><text x="263" y="233">E</text>
+<rect x="282" y="212" width="30" height="30" rx="7" class="fm-box"/><text x="297" y="233">L</text>
+<path d="M229 246 V256 M297 246 V256" class="fm-lineg" marker-end="url(#fm-ar5)"/>
+<rect x="214" y="260" width="30" height="30" rx="7" class="fm-boxg"/><text x="229" y="281">L</text>
+<rect x="248" y="260" width="30" height="30" rx="7" class="fm-boxg"/><text x="263" y="281">E</text>
+<rect x="282" y="260" width="30" height="30" rx="7" class="fm-boxg"/><text x="297" y="281">H</text>
+</g>
+<rect x="184" y="306" width="168" height="64" rx="12" class="fm-box"/>
+<text x="196" y="328" class="fm-t">Matrix of columns</text>
+<text x="196" y="348" class="fm-s">write in rows, read columns</text>
+<rect x="184" y="378" width="168" height="64" rx="12" class="fm-box"/>
+<text x="196" y="400" class="fm-t fm-a">Product system</text>
+<text x="196" y="420" class="fm-s">substitution + transposition</text>
+<text x="180" y="468" text-anchor="middle" class="fm-s fm-g">change the letter = substitution</text>
+<text x="180" y="488" text-anchor="middle" class="fm-s fm-g">change the order = transposition</text>
+</svg>
+<p class="fm-cap" dir="ltr">Classical ciphers transform plaintext by <b>substitution</b> (replaces letters: monoalphabetic — Caesar, ROT13, Atbash, affine, additive, multiplicative; polyalphabetic — Vigenère; polygram — Playfair, Hill; homophonic) or <b>transposition</b> (keeps the letters, changes their order with a matrix). A <b>product system</b> combines both.</p>
+<div class="tr ar"><p>الشفرات الكلاسيكية تحوّل النص الأصلي بالاستبدال أو النقل. الاستبدال يستبدل الحروف وأنواعه: أحادي الأبجدية (قيصر، ROT13، أتباش، أفاين، الجمعي، الضربي)، متعدد الأبجدية (فيجينير)، متعدد الحروف (بلايفير وهيل)، ومتماثل الصوت. أما النقل فيحتفظ بالحروف ويغيّر ترتيبها بمصفوفة، والنظام المركّب يجمع الاستبدال مع النقل.</p><p class="fm-eg">مصري: قسمين بس — استبدال (تغيّر الحرف) ونقل (تغيّر الترتيب)، والاستبدال له أربع عائلات.</p></div>
+</div></section>
+
+<!-- 6 · Caesar shift -->
+<section class="sec card"><div class="sec-head"><span class="badge">M6</span><h4><bdi class="lat">Caesar cipher — every letter shifts by 3</bdi></h4><button type="button" class="tr-btn" onclick="toggleTr(this)">ترجم</button></div><div class="sec-body">
+<svg class="fm-svg" viewBox="0 0 360 384" role="img" aria-label="Caesar shift: HELLO becomes KHOOR">
+<defs><marker id="fm-ar6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#00ffaa"/></marker></defs>
+<text x="180" y="24" text-anchor="middle" class="fm-m">plain alphabet</text>
+<g font-size="13" font-weight="800" text-anchor="middle">
+<rect x="18" y="34" width="36" height="36" rx="9" class="fm-box"/><text x="36" y="58">A</text>
+<rect x="62" y="34" width="36" height="36" rx="9" class="fm-box"/><text x="80" y="58">B</text>
+<rect x="106" y="34" width="36" height="36" rx="9" class="fm-box"/><text x="124" y="58">C</text>
+<rect x="150" y="34" width="36" height="36" rx="9" class="fm-box"/><text x="168" y="58">D</text>
+<rect x="194" y="34" width="36" height="36" rx="9" class="fm-box"/><text x="212" y="58">E</text>
+<rect x="238" y="34" width="36" height="36" rx="9" class="fm-box"/><text x="256" y="58">F</text>
+<text x="300" y="58" class="fm-m">… Z</text>
+</g>
+<path d="M36 76 C36 96 124 82 124 100" class="fm-lineg" marker-end="url(#fm-ar6)"/>
+<text x="180" y="92" text-anchor="middle" class="fm-s fm-g">shift +3 →</text>
+<g font-size="13" font-weight="800" text-anchor="middle">
+<rect x="18" y="106" width="36" height="36" rx="9" class="fm-boxg"/><text x="36" y="130" class="fm-g">D</text>
+<rect x="62" y="106" width="36" height="36" rx="9" class="fm-boxg"/><text x="80" y="130" class="fm-g">E</text>
+<rect x="106" y="106" width="36" height="36" rx="9" class="fm-boxg"/><text x="124" y="130" class="fm-g">F</text>
+<rect x="150" y="106" width="36" height="36" rx="9" class="fm-boxg"/><text x="168" y="130" class="fm-g">G</text>
+<rect x="194" y="106" width="36" height="36" rx="9" class="fm-boxg"/><text x="212" y="130" class="fm-g">H</text>
+<rect x="238" y="106" width="36" height="36" rx="9" class="fm-boxg"/><text x="256" y="130" class="fm-g">I</text>
+<text x="300" y="130" class="fm-m">… C</text>
+</g>
+<text x="180" y="162" text-anchor="middle" class="fm-m">cipher alphabet (A→D, B→E, … wraps Z→C)</text>
+<line x1="18" y1="178" x2="342" y2="178" class="fm-line"/>
+<text x="180" y="202" text-anchor="middle" class="fm-t">HELLO WORLD → KHOOR ZRUOG</text>
+<g font-size="16" font-weight="800" text-anchor="middle">
+<rect x="30" y="216" width="44" height="44" rx="11" class="fm-box"/><text x="52" y="245">H</text>
+<rect x="86" y="216" width="44" height="44" rx="11" class="fm-box"/><text x="108" y="245">E</text>
+<rect x="142" y="216" width="44" height="44" rx="11" class="fm-box"/><text x="164" y="245">L</text>
+<rect x="198" y="216" width="44" height="44" rx="11" class="fm-box"/><text x="220" y="245">L</text>
+<rect x="254" y="216" width="44" height="44" rx="11" class="fm-box"/><text x="276" y="245">O</text>
+<path d="M52 264 V280 M108 264 V280 M164 264 V280 M220 264 V280 M276 264 V280" class="fm-lineg" marker-end="url(#fm-ar6)"/>
+<text x="330" y="278" text-anchor="middle" class="fm-s fm-g">+3</text>
+<rect x="30" y="286" width="44" height="44" rx="11" class="fm-boxg"/><text x="52" y="315" class="fm-g">K</text>
+<rect x="86" y="286" width="44" height="44" rx="11" class="fm-boxg"/><text x="108" y="315" class="fm-g">H</text>
+<rect x="142" y="286" width="44" height="44" rx="11" class="fm-boxg"/><text x="164" y="315" class="fm-g">O</text>
+<rect x="198" y="286" width="44" height="44" rx="11" class="fm-boxg"/><text x="220" y="315" class="fm-g">O</text>
+<rect x="254" y="286" width="44" height="44" rx="11" class="fm-boxg"/><text x="276" y="315" class="fm-g">R</text>
+</g>
+<text x="180" y="352" text-anchor="middle" class="fm-s">ROT13 = shift 13 · Atbash = reverse (A↔Z)</text>
+<text x="180" y="372" text-anchor="middle" class="fm-m">Vigenère = many Caesar shifts chosen by a keyword</text>
+</svg>
+<p class="fm-cap" dir="ltr">The Caesar cipher shifts every letter by a fixed number, so <b>HELLO WORLD → KHOOR ZRUOG</b> with a shift of 3 (H→K, E→H, L→O, O→R). <b>ROT13</b> is Caesar with shift 13. <b>Atbash</b> reverses the alphabet (A↔Z). <b>Vigenère</b> applies many Caesar shifts chosen by a keyword, so the same letter encrypts differently each time.</p>
+<div class="tr ar"><p>شفرة قيصر تزيح كل حرف بعدد ثابت، فيصبح HELLO WORLD هو KHOOR ZRUOG بإزاحة ٣. وROT13 مثال على قيصر بإزاحة ١٣، وأتباش تعكس الأبجدية فيصبح A هو Z. وشفرة فيجينير تطبّق إزاحات قيصر كثيرة يحددها كلمة مفتاحية، فيتشفّر نفس الحرف بشكل مختلف كل مرة.</p><p class="fm-eg">مصري: قيصر = إزاحة ثابتة (٣ مثلًا)، ROT13 = إزاحة ١٣، أتباش = عكس الأبجدية، وفيجينير = إزاحات كتير بكلمة مفتاحية.</p></div>
+</div></section>
+
+<!-- 7 · Network security model -->
+<section class="sec card"><div class="sec-head"><span class="badge">M7</span><h4><bdi class="lat">Network security model — message flow</bdi></h4><button type="button" class="tr-btn" onclick="toggleTr(this)">ترجم</button></div><div class="sec-body">
+<svg class="fm-svg" viewBox="0 0 360 512" role="img" aria-label="Sender encrypts, ciphertext crosses the network, receiver decrypts with the same key">
+<defs><marker id="fm-ar7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#00e5ff"/></marker>
+<marker id="fm-ar7r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff8c8c"/></marker></defs>
+<rect x="70" y="6" width="220" height="56" rx="16" class="fm-box"/>
+<text x="180" y="32" text-anchor="middle" class="fm-t" font-size="16">👤 Sender</text>
+<text x="180" y="52" text-anchor="middle" class="fm-m">plaintext: “HELLO”</text>
+<path d="M180 62 V84" class="fm-line" marker-end="url(#fm-ar7)"/>
+<rect x="45" y="88" width="270" height="56" rx="16" class="fm-boxg"/>
+<text x="180" y="114" text-anchor="middle" class="fm-t fm-g" font-size="16">🔐 Encryption (encipher)</text>
+<text x="180" y="134" text-anchor="middle" class="fm-s">plaintext + secret key → ciphertext</text>
+<path d="M180 144 V166" class="fm-line" marker-end="url(#fm-ar7)"/>
+<rect x="45" y="170" width="270" height="84" rx="16" class="fm-box"/>
+<text x="180" y="196" text-anchor="middle" class="fm-t" font-size="16">🌐 Network channel</text>
+<text x="180" y="217" text-anchor="middle" class="fm-s fm-a">ciphertext travels: “KHOOR”</text>
+<text x="180" y="237" text-anchor="middle" class="fm-m">untrusted — anyone may watch it</text>
+<path d="M315 212 H338 V268" class="fm-liner" marker-end="url(#fm-ar7r)"/>
+<rect x="45" y="272" width="270" height="74" rx="16" class="fm-boxr"/>
+<text x="180" y="298" text-anchor="middle" class="fm-t fm-r" font-size="16">🕵 Attacker on the channel</text>
+<text x="180" y="319" text-anchor="middle" class="fm-s">passive: reads / traffic analysis</text>
+<text x="180" y="336" text-anchor="middle" class="fm-s">active: modifies · replays · blocks (DoS)</text>
+<path d="M180 346 V358" class="fm-line" marker-end="url(#fm-ar7)"/>
+<rect x="45" y="362" width="270" height="56" rx="16" class="fm-boxg"/>
+<text x="180" y="388" text-anchor="middle" class="fm-t fm-g" font-size="16">🔓 Decryption (decipher)</text>
+<text x="180" y="408" text-anchor="middle" class="fm-s">ciphertext + <bdi>the SAME key</bdi> → plaintext</text>
+<path d="M180 418 V440" class="fm-line" marker-end="url(#fm-ar7)"/>
+<rect x="70" y="444" width="220" height="56" rx="16" class="fm-box"/>
+<text x="180" y="470" text-anchor="middle" class="fm-t" font-size="16">👤 Receiver</text>
+<text x="180" y="490" text-anchor="middle" class="fm-m">plaintext again: “HELLO” ✓</text>
+</svg>
+<p class="fm-cap" dir="ltr">In the <b>symmetric cipher model</b> the same secret key encrypts the plaintext into ciphertext and decrypts it back. The ciphertext crosses an untrusted network where an attacker may read it (passive) or modify, replay or block it (active) — but without the key, cryptanalysis is the only way in. The key is known only to sender and receiver, and different keys give different outputs.</p>
+<div class="tr ar"><p>في نموذج التشفير المتماثل يستخدم نفس المفتاح السري لتشفير النص الأصلي إلى نص مشفر وفك تشفيره. النص المشفر يعبر شبكة غير موثوقة قد يقرأه مهاجم (سلبي) أو يعدّله أو يعيد إرساله أو يحجبه (نشط)، لكن بدون المفتاح لا سبيل إلا تحليل الشفرة. والمفتاح معروف للمرسل والمستقبل فقط، والمفاتيح المختلفة تعطي نواتج مختلفة.</p><p class="fm-eg">مصري: نفس المفتاح بيقفل ويفتح، والمفتاح سري بين الاتنين بس — اللي في النص يشوف كلام مشفر مالوش معنى.</p></div>
+</div></section>
+
+<!-- 8 · Prevention -->
+<section class="sec card"><div class="sec-head"><span class="badge">M8</span><h4><bdi class="lat">Prevention — every threat has a defence</bdi></h4><button type="button" class="tr-btn" onclick="toggleTr(this)">ترجم</button></div><div class="sec-body">
+<svg class="fm-svg" viewBox="0 0 360 452" role="img" aria-label="Threat to prevention mapping">
+<defs><marker id="fm-ar8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#00ffaa"/></marker></defs>
+<text x="88" y="24" text-anchor="middle" class="fm-t fm-r">THREAT</text>
+<text x="272" y="24" text-anchor="middle" class="fm-t fm-g">PREVENTION 🛡</text>
+<g>
+<rect x="8" y="36" width="160" height="66" rx="13" class="fm-boxr"/>
+<text x="20" y="60" class="fm-t fm-r">🦠 Malware</text>
+<text x="20" y="80" class="fm-m">virus · worm · trojan</text>
+<text x="20" y="95" class="fm-m">ransomware</text>
+<path d="M172 69 H188" class="fm-lineg" marker-end="url(#fm-ar8)"/>
+<rect x="192" y="36" width="160" height="66" rx="13" class="fm-boxg"/>
+<text x="204" y="60" class="fm-t fm-g">Antivirus</text>
+<text x="204" y="80" class="fm-s">+ updates &amp; patches</text>
+
+<rect x="8" y="114" width="160" height="66" rx="13" class="fm-boxr"/>
+<text x="20" y="138" class="fm-t fm-r">🎣 Phishing</text>
+<text x="20" y="158" class="fm-m">fake messages steal</text>
+<text x="20" y="173" class="fm-m">your credentials</text>
+<path d="M172 147 H188" class="fm-lineg" marker-end="url(#fm-ar8)"/>
+<rect x="192" y="114" width="160" height="66" rx="13" class="fm-boxg"/>
+<text x="204" y="138" class="fm-t fm-g">Training</text>
+<text x="204" y="158" class="fm-s">+ verify the sender</text>
+
+<rect x="8" y="192" width="160" height="66" rx="13" class="fm-boxr"/>
+<text x="20" y="216" class="fm-t fm-r">🌊 DoS</text>
+<text x="20" y="236" class="fm-m">flooding a service so it</text>
+<text x="20" y="251" class="fm-m">stops answering</text>
+<path d="M172 225 H188" class="fm-lineg" marker-end="url(#fm-ar8)"/>
+<rect x="192" y="192" width="160" height="66" rx="13" class="fm-boxg"/>
+<text x="204" y="216" class="fm-t fm-g">Firewall</text>
+<text x="204" y="236" class="fm-s">+ rate limiting</text>
+
+<rect x="8" y="270" width="160" height="66" rx="13" class="fm-boxr"/>
+<text x="20" y="294" class="fm-t fm-r">🔑 Weak passwords</text>
+<text x="20" y="314" class="fm-m">guessing / brute force</text>
+<text x="20" y="329" class="fm-m">the login</text>
+<path d="M172 303 H188" class="fm-lineg" marker-end="url(#fm-ar8)"/>
+<rect x="192" y="270" width="160" height="66" rx="13" class="fm-boxg"/>
+<text x="204" y="294" class="fm-t fm-g">Strong passwords</text>
+<text x="204" y="314" class="fm-s">+ MFA · least privilege</text>
+
+<rect x="8" y="348" width="160" height="66" rx="13" class="fm-boxr"/>
+<text x="20" y="372" class="fm-t fm-r">💾 Data loss</text>
+<text x="20" y="392" class="fm-m">deletion · ransomware</text>
+<text x="20" y="407" class="fm-m">hardware failure</text>
+<path d="M172 381 H188" class="fm-lineg" marker-end="url(#fm-ar8)"/>
+<rect x="192" y="348" width="160" height="66" rx="13" class="fm-boxg"/>
+<text x="204" y="372" class="fm-t fm-g">Backups</text>
+<text x="204" y="392" class="fm-s">+ disaster recovery plan</text>
+</g>
+<text x="180" y="440" text-anchor="middle" class="fm-m">technical + access + people + data — defence in layers</text>
+</svg>
+<p class="fm-cap" dir="ltr">Prevention works against each threat: <b>antivirus and updates</b> against malware, <b>training and verifying the sender</b> against phishing, <b>firewalls and rate limiting</b> against denial of service, <b>strong passwords with MFA</b> against credential attacks, and <b>backups with a disaster recovery plan</b> against data loss.</p>
+<div class="tr ar"><p>الوقاية تواجه كل تهديد: مضاد الفيروسات والتحديثات ضد البرمجيات الخبيثة، والتدريب والتحقق من المرسل ضد التصيد، والجدار الناري وتحديد المعدل ضد حجب الخدمة، وكلمات مرور قوية مع مصادقة متعددة العوامل ضد سرقة بيانات الدخول، والنسخ الاحتياطي مع خطة التعافي ضد فقد البيانات.</p><p class="fm-eg">مصري: لكل تهديد وقاية — أنتي فيرس وتحديثات، تدريب، فايروول، باسورد قوي مع MFA، وباك أب.</p></div>
+</div></section>
+
+<!-- 9 · Four terms ladder (bonus) -->
+<section class="sec card"><div class="sec-head"><span class="badge">M9</span><h4><bdi class="lat">Threat vs attack vs mechanism vs service</bdi></h4><button type="button" class="tr-btn" onclick="toggleTr(this)">ترجم</button></div><div class="sec-body">
+<svg class="fm-svg" viewBox="0 0 360 340" role="img" aria-label="Four key terms ladder">
+<defs><marker id="fm-ar9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#00e5ff"/></marker></defs>
+<rect x="8" y="8" width="344" height="68" rx="14" class="fm-boxr"/>
+<text x="22" y="36" class="fm-t fm-r" font-size="16">⚠ Threat</text>
+<text x="22" y="58" class="fm-s">a <bdi>potential</bdi> for violation of system security</text>
+<path d="M180 76 V92" class="fm-line" marker-end="url(#fm-ar9)"/>
+<rect x="8" y="96" width="344" height="68" rx="14" class="fm-boxr"/>
+<text x="22" y="124" class="fm-t fm-r" font-size="16">💥 Attack</text>
+<text x="22" y="146" class="fm-s">an assault on system security — it actually happens</text>
+<path d="M180 164 V180" class="fm-line" marker-end="url(#fm-ar9)"/>
+<rect x="8" y="184" width="344" height="68" rx="14" class="fm-boxg"/>
+<text x="22" y="212" class="fm-t fm-g" font-size="16">🛠 Security mechanism</text>
+<text x="22" y="234" class="fm-s">a process to detect, prevent or recover from attack</text>
+<path d="M180 252 V268" class="fm-line" marker-end="url(#fm-ar9)"/>
+<rect x="8" y="272" width="344" height="60" rx="14" class="fm-box"/>
+<text x="22" y="298" class="fm-t" font-size="16">✦ Security service</text>
+<text x="22" y="318" class="fm-s">a service that enhances security of systems &amp; transfers</text>
+</svg>
+<p class="fm-cap" dir="ltr">A <b>threat</b> is a potential for violation of system security, while an <b>attack</b> is an assault that actually happens. A <b>security mechanism</b> is a process designed to detect, prevent or recover from an attack, and a <b>security service</b> is a processing or communication service that enhances the security of data processing systems and information transfers.</p>
+<div class="tr ar"><p>التهديد احتمال لانتهاك أمن النظام، أما الهجوم فهو اعتداء على أمن النظام يحدث فعليًا. والوسيلة الأمنية عملية مصممة لكشف الهجوم أو منعه أو الاستعادة منه، والخدمة الأمنية خدمة معالجة أو اتصال تعزز أمن أنظمة معالجة البيانات ونقل المعلومات.</p><p class="fm-eg">مصري: التهديد احتمال، والهجوم بيحصل فعلًا، والوسيلة بتمنع أو تكشف، والخدمة بتحسّن الأمن.</p></div>
+</div></section>
